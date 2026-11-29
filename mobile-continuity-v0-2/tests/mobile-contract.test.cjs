@@ -28,7 +28,7 @@ check('Disclosures remembered per tab',()=>assert.match(js,/sessionStorage\.setI
 check('Legacy model execution stays disabled',()=>{assert.match(pos,/<button disabled id="run-standard"/);assert.match(pos,/<button disabled id="run-athena"/)});
 check('No authenticated resume claim',()=>assert.match(pos,/No authenticated work queue connected/));
 
-function gitBlobSha(text){const bytes=Buffer.from(text,'utf8');return crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\\0')).update(bytes).digest('hex')}
+function gitBlobSha(text){const bytes=Buffer.from(text,'utf8');return crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\0')).update(bytes).digest('hex')}
 check('Original Athena blob SHA byte-exact',()=>assert.equal(gitBlobSha(oldA),'8f2ed02e10741e08a4e19e8d509d24a747d289f8'));
 check('Original POS v4 blob SHA byte-exact',()=>assert.equal(gitBlobSha(oldP),'0429f1f687b64140ef3a04d2ebc97f7d07a54381'));
 function simulate(record,desktop=false){
