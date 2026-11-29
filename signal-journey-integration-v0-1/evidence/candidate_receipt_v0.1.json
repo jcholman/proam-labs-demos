@@ -1,0 +1,26 @@
+{
+  "schema": "proam.signalJourney.integration-evidence/v0.1",
+  "date": "2026-11-29",
+  "environment": "candidate development sandbox",
+  "repository": "jcholman/proam-labs-demos",
+  "branch": "candidate/athena-pos-signal-journey-v0-1",
+  "qualification": "PARTIAL_FRONTEND_CANDIDATE",
+  "observed": {
+    "source_inspection": "PASS",
+    "scripts_node_syntax": "PASS",
+    "static_route_checks": "PASS",
+    "browser_DOM_simulation": "PASS",
+    "browser_mobile_320_390": "PASS",
+    "browser_desktop_1512": "PASS",
+    "browser_js_errors": 0
+  },
+  "holds": [
+    "HOLD_REAL_SAME_ORIGIN_NAVIGATION_BROWSER_SANDBOX",
+    "HOLD_HUMAN_IPHONE_VISUAL_ACCEPTANCE",
+    "HOLD_ATHENA_CONTRACT_RUNTIME_BINDING",
+    "HOLD_THINKING_GRAPH_INTEGRATION",
+    "HOLD_AUTHENTICATED_FE_BE_ORCHESTRATION"
+  ],
+  "original_predecessors_unchanged": true,
+  "source_notes": "DOM fixture simulation is not a real page navigation or independent model qualification. No provider credentials or worker execution."
+}
