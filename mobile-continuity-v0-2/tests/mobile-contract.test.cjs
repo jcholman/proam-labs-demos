@@ -1,7 +1,7 @@
 /* Candidate v0.2 static contract regression; run in Node.js >=20.
    Source-preserving structural checks, not a mobile browser or independent qualification. */
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const root=path.resolve(__dirname,'../..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 const athena=read('athena-unified-intake-v0-1/index.html');
@@ -27,4 +27,33 @@ check('JS syntactically valid',()=>new Function(js));
 check('Disclosures remembered per tab',()=>assert.match(js,/sessionStorage\.setItem\(UI_KEY/));
 check('Legacy model execution stays disabled',()=>{assert.match(pos,/<button disabled id="run-standard"/);assert.match(pos,/<button disabled id="run-athena"/)});
 check('No authenticated resume claim',()=>assert.match(pos,/No authenticated work queue connected/));
+
+function gitBlobSha(text){const bytes=Buffer.from(text,'utf8');return crypto.createHash('sha1').update(Buffer.from('blob '+bytes.length+'\\0')).update(bytes).digest('hex')}
+check('Original Athena blob SHA byte-exact',()=>assert.equal(gitBlobSha(oldA),'8f2ed02e10741e08a4e19e8d509d24a747d289f8'));
+check('Original POS v4 blob SHA byte-exact',()=>assert.equal(gitBlobSha(oldP),'0429f1f687b64140ef3a04d2ebc97f7d07a54381'));
+function simulate(record,desktop=false){
+  const store={};if(record)store['proam.athena.usi.preview.state.v0.1']=JSON.stringify({state:record});
+  const nodes={};for(const id of ['ci-queue','ci-source-title','ci-source-subtitle','ci-next-action','ci-status-line','ci-warning','ci-inspect-source','ci-source-details','ci-workspace-details']){
+    nodes[id]={id,open:false,textContent:'',handlers:{},addEventListener(kind,fn){this.handlers[kind]=fn},scrollIntoView(){this.scrolled=true},querySelector(){return {focus(){}}}};
+  }
+  const document={getElementById:id=>nodes[id]||null,querySelectorAll:selector=>selector==='details[data-ci-disclosure]'?[nodes['ci-source-details'],nodes['ci-workspace-details']]:[]};
+  const sessionStorage={getItem:key=>store[key]||null,setItem(key,value){store[key]=value}};
+  const window={matchMedia:()=>({matches:desktop}),location:{assign(path){window.redirect=path}}};
+  new Function('document','sessionStorage','window',js)(document,sessionStorage,window);
+  return {nodes,store,window};
+}
+const fixture={schema:'proam.athena.usi.presentation/v0.1',entry_mode:'BRING_EXISTING',fixture_class:'DEIDENTIFIED_PUBLIC_FIXTURE',source:{id:'PUBLIC_FIXTURE_USI_02',title:'Committee decision conversation · public example',coverage:'PARTIAL',provider:'CHATGPT'},signal:null};
+const original={schema:'proam.athena.usi.presentation/v0.1',entry_mode:'BEGIN_NEW',source:{id:'LOCAL_CANDIDATE_NOT_PERSISTED',title:'New original observation',provider:'DIRECT_HUMAN'},signal:null};
+const existing=simulate(fixture),fresh=simulate(original),empty=simulate(null),wide=simulate(fixture,true);
+check('Actual public fixture renders title and correct pending step',()=>{assert.match(existing.nodes['ci-source-title'].textContent,/public example/);assert.equal(existing.nodes['ci-next-action'].textContent,'Verify Notebook connection')});
+check('PARTIAL coverage and semantic unknown retained',()=>{assert.match(existing.nodes['ci-warning'].textContent,/PARTIAL/);assert.match(existing.nodes['ci-warning'].textContent,/NOT EVALUATED/)});
+check('Mobile investigation hidden initially',()=>{assert.equal(existing.nodes['ci-source-details'].open,false);assert.equal(existing.nodes['ci-workspace-details'].open,false)});
+existing.nodes['ci-inspect-source'].handlers.click();
+check('Inspect explicitly expands and scrolls to Source',()=>{assert.equal(existing.nodes['ci-source-details'].open,true);assert.equal(existing.nodes['ci-source-details'].scrolled,true)});
+check('Expansion remembered within tab',()=>assert.equal(JSON.parse(existing.store['proam.athena.mobile-continuity.ui.v0.2'])['ci-source-details'],true));
+check('New observation remains unrecorded candidate',()=>assert.match(fresh.nodes['ci-status-line'].textContent,/No automatic recording/));
+check('No source shows honest empty state',()=>assert.equal(empty.nodes['ci-source-title'].textContent,'No Source selected'));
+empty.nodes['ci-inspect-source'].handlers.click();
+check('Empty source goes to Athena, never invents restoration',()=>assert.equal(empty.window.redirect,'../athena-unified-intake-v0-1/'));
+check('Desktop preserves expanded investigative layout',()=>{assert.equal(wide.nodes['ci-source-details'].open,true);assert.equal(wide.nodes['ci-workspace-details'].open,true)});
 console.log(passed+' mobile continuity contract checks passed (static / Node only)');
