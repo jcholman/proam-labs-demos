@@ -8,6 +8,14 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## Athena — Unified Intake Preview v0.1 · Mobile Review
+
+[**Start with Athena — Unified Intake (mobile)**](https://jcholman.github.io/proam-labs-demos/athena-unified-intake-v0-1/) · [**Open Unified POS-Lite directly**](https://jcholman.github.io/proam-labs-demos/pos-lite-unified-intake-v0-1/)
+
+**PUBLIC FRONTEND CANDIDATE — NOT ATHENA RUNTIME QUALIFICATION.** Preserves the accepted gold → white → teal Athena Front Porch and the original POS-Lite v4 observation/revision/comparison controls while introducing two choices: **Begin New**, using a fictional/public observation; or **Bring Existing**, using a deliberately de-identified source-status illustration grounded in a previously preserved Extract. The original real Extract, Drive IDs, attachments and private conversation are **not** included or fetched. A Source can be inspected without automatically selecting or qualifying a Signal. Seven stages of Signal Before Action and AQJ are orientation only; no model, NotebookLM, Finalizer, Thinking Graph or live worker executes.
+
+This page uses a browser-tab-local 15-minute same-origin handoff and should be tested on iPhone and desktop. [Integration contract, test harness and limitations](./unified-intake-preview-v0-1/README.md). Existing Athena, POS-Lite v4, Continuity Search, and POS-Lite v0.35 remain separate and unchanged.
+
 ## Athena × POS-Lite — Signal Journey v0.1 · Mobile Review Preview
 
 [**Open Athena → Signal Journey (start here on mobile)**](https://jcholman.github.io/proam-labs-demos/athena-signal-journey-v0-1/) · [**Open the POS-Lite Signal Journey directly**](https://jcholman.github.io/proam-labs-demos/pos-lite-signal-journey-v0-1/)
