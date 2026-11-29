@@ -13,7 +13,7 @@ function choose(mode){
  existingButton.classList.toggle('is-active',existing);newButton.classList.toggle('is-active',!existing);
  existingButton.setAttribute('aria-pressed',String(existing));newButton.setAttribute('aria-pressed',String(!existing));
  examplePanel.hidden=!existing;
- info.textContent=existing?'De-identified read-only illustration of a preserved Extract. No real account, document or NotebookLM access.':'Begin with your words. Existing Athena functions are still available; no model execution or automatic recording.';
+ info.textContent=existing?'Public example only. Private source connection pending.':'Begin with your words. No model or automatic recording.';
 }
 function beginNew(){
  const text=field.value.trim(),status=document.getElementById('athena-status');
@@ -34,7 +34,7 @@ function beginNew(){
 function bringExisting(){
  /* Only public presentation fields, never exact Google Drive IDs or private transcript. */
  const preview={schema:SCHEMA,entry_mode:'BRING_EXISTING',at:Date.now(),fixture_class:'DEIDENTIFIED_PUBLIC_FIXTURE',
-  source:{id:'PUBLIC_FIXTURE_USI_02',kind:'CONVERSATION_EXTRACT',provider:'CHATGPT',title:'Committee decision conversation · de-identified example',
+  source:{id:'PUBLIC_FIXTURE_USI_02',kind:'CONVERSATION_EXTRACT',provider:'CHATGPT',title:'Committee decision conversation · public example',
     original_text:null,coverage:'PARTIAL',preservation:'VERIFIED_HISTORICAL_RECEIPT',source_identity_verified:false,
     boundary:'10 attributed sections in an authorized private source; contents not included here',
     gaps:['Full authoritative conversation inventory not verified','Exact original timestamps unavailable','Original image binaries not independently archived']},
