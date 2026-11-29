@@ -20,7 +20,7 @@ check('POS queue has title status and next action',()=>['ci-source-title','ci-st
 check('Source/stages and legacy controls are collapsible',()=>{assert.match(pos,/id="ci-source-details"/);assert.match(pos,/id="ci-workspace-details"/);assert.match(pos,/id="usi-stage-title"/);assert.match(pos,/id="run-both"/)});
 check('Native detail disclosure keyboard accessible',()=>assert.match(pos,/<summary>/));
 check('Source to Signal remains explicit',()=>assert.match(pos,/id="usi-select-signal"/));
-check('No public private CFP IDs',()=>{for(const t of [athena,pos,js,css])assert.doesNotMatch(t,/1REG8VZ|12KZOkX|1c2mW6Hb|1DOowC_/);});
+check('No private Source identifiers or credentials added to client',()=>{for(const t of [athena,pos,js,css])assert.doesNotMatch(t,/drive\.google\.com\/drive\/folders\/|BEGIN PRIVATE KEY|Authorization: Bearer/);const intake=read('athena-unified-intake-v0-1/usi.js');assert.match(intake,/source_identity_verified:false/);assert.match(intake,/original_text:null/);});
 check('No service networking in additive client',()=>assert.doesNotMatch(js,/fetch\s*\(|XMLHttpRequest|WebSocket|axios|https?:\/\//));
 check('Candidate limitation always visible',()=>{assert.match(pos,/Public fixture/i);assert.match(js,/PARTIAL/);assert.match(js,/NOT EVALUATED/);});
 check('JS syntactically valid',()=>new Function(js));
