@@ -8,6 +8,14 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## Athena × POS-Lite — Signal Journey v0.1 · Mobile Review Preview
+
+[**Open Athena → Signal Journey (start here on mobile)**](https://jcholman.github.io/proam-labs-demos/athena-signal-journey-v0-1/) · [**Open the POS-Lite Signal Journey directly**](https://jcholman.github.io/proam-labs-demos/pos-lite-signal-journey-v0-1/)
+
+**NEW · CANDIDATE FRONTEND DEMO — NOT AGENT-EXECUTION QUALIFIED.** Start with a fictional or public observation on the Athena Front Porch, then explicitly continue into POS-Lite to inspect one Signal across **Signal → Clarity → Continuity → Actionability → Decision Readiness → Decision → Action**. Explore candidate Aletheia / Andreas / Athena perspectives, **Ψ(u)** purposes and **AQJ (Actionable, Qualified, Justified)**. The same experience is mobile-first and expands into a read-only operational control-center layout on desktop.
+
+The same-origin handoff preserves the person's original wording for review but **does not automatically record, submit, or qualify it**. Session telemetry is browser-tab-local and may be exported as candidate JSON. This preview does **not** run models, bind the Athena contract, connect to Google Drive/NotebookLM/Descript, or assimilate a Signal into the Thinking Graph. Existing Athena and POS-Lite v4 demos remain unchanged. **Mobile end-to-end acceptance pending.**
+
 ## Athena Integrity Agent v0.1 — Visual Front Porch candidate
 
 [**Open Athena Integrity Agent · Front Porch visual preview**](https://jcholman.github.io/proam-labs-demos/athena-integrity-agent-v0-1/) — A separate, Athena-branded copy of the original Front Porch for early human review. Enter a synthetic observation, copy it, and compare it later with a standard ChatGPT conversation. The candidate Athena track is deliberately **disabled** until the Agent Profile and Operating Contract are configured in an isolated, verified ChatGPT Project. Its Qualification Suite is reserved for independent evaluation. **Visual preview only; no contract binding, automatic ChatGPT handoff, or independently qualified agent behavior.**
