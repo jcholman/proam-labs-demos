@@ -27,6 +27,6 @@ At mobile entry, answer **What is this? Where did I leave off? What's next?** Ke
 6. No public private-case identifiers, passwords, API keys, provider requests, source retrieval or implied operational completion.
 
 ## Next separately authorized integration
-An authenticated, per-user, read-only Application Shell adapter should resolve real preserved Source/manifest IDs and *separate Operation receipts* into a private Continuity Queue. Only then should the person's actual title (e.g. Decisions and CFP Committee) appear from authorized private metadata. NotebookLM account/destination preflight and every external Notebook write remain distinct governed gates.
+An authenticated, per-user, read-only Application Shell adapter should resolve real preserved Source/manifest IDs and *separate Operation receipts* into a private Continuity Queue. Only then should the person's exact private Source title appear from authorized private metadata. NotebookLM account/destination preflight and every external Notebook write remain distinct governed gates.
 
 NO CHANGE → NO WORK. DELTA ONLY.
