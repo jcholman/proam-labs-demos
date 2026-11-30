@@ -1,5 +1,7 @@
-/* Stay Tuned · first embedded Signal Tuner, scoped to the Value-page hero. */
-.value-intro-tuner{display:grid;grid-template-columns:minmax(0,1.48fr) minmax(338px,.92fr);gap:34px;align-items:start}
+/* Stay Tuned · full-width Signal Tuner under the Value-page introduction. */
+.value-intro-tuner{display:block}
+.value-intro-copy{max-width:860px}
+.tuner-full-width{margin:4px 0 34px}
 .value-intro-tuner>.value-intro-copy,.stay-tuned-column{min-width:0}
 .stay-tuned-column{align-self:start}
 .stay-tuned-column .tuner-overline{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:#94713d;font-weight:750}
@@ -29,10 +31,12 @@
 .signal-tuner #tuner-dial::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;margin-top:-15px;width:18px;height:31px;border:1px solid #f8dfac;border-radius:4px;background:linear-gradient(90deg,#c3a66a,#fff2cc 50%,#b49458);box-shadow:0 0 0 3px #071d28,0 0 13px rgba(244,217,158,.5)}
 .signal-tuner #tuner-dial::-moz-range-thumb{width:18px;height:31px;border:1px solid #f8dfac;border-radius:4px;background:linear-gradient(90deg,#c3a66a,#fff2cc 50%,#b49458)}
 .signal-tuner #tuner-dial:focus-visible{outline:2px solid #f8db98;outline-offset:3px;border-radius:5px}
-.signal-tuner .tuner-stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+.signal-tuner .tuner-stations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .signal-tuner .tuner-station{appearance:none;display:block;min-width:0;min-height:70px;text-align:left;border:1px solid transparent;border-radius:6px;padding:7px 5px;background:transparent;color:#d7e0df;cursor:pointer;font:500 10px/1.3 system-ui,sans-serif}
 .signal-tuner .tuner-station:hover,.signal-tuner .tuner-station[aria-pressed=true]{color:#fff8e9;border-color:#a88b55;background:rgba(241,214,162,.07)}
 .signal-tuner .tuner-station .tuner-station-code{display:block;color:#d8b979;font:700 9px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.08em;margin-bottom:3px}
+.signal-tuner .tuner-station-label,.signal-tuner .tuner-station-label span{display:block}
+.signal-tuner .tuner-station-label span{white-space:nowrap}
 .signal-tuner .tuner-station:focus-visible,.signal-tuner button:focus-visible,.signal-tuner a:focus-visible{outline:2px solid #efd39a;outline-offset:2px}
 .signal-tuner .tuner-footer{display:flex;align-items:center;gap:9px;justify-content:space-between;flex-wrap:wrap;border-top:1px solid rgba(85,112,122,.6);margin-top:13px;padding-top:12px}
 .signal-tuner .tuner-sound{border:1px solid #b3955c;border-radius:100px;background:transparent;color:#e7d6b7;padding:6px 10px;font-size:10px;cursor:pointer}
@@ -51,6 +55,6 @@
 .signal-tuner iframe{display:block;width:100%;height:168px;background:#fff;border:0}
 .signal-tuner .tuner-player-details{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;background:#f9f6ee;color:#5e6665;font-size:10px}
 .signal-tuner .tuner-player-details a{color:#554625}
-@media(max-width:950px){.value-intro-tuner{grid-template-columns:1fr}.stay-tuned-column{width:100%;max-width:520px}.signal-tuner .tuner-now-title{min-height:0}}
-@media(max-width:480px){.signal-tuner{padding:15px 12px}.signal-tuner .tuner-display{padding:13px 9px}.signal-tuner .tuner-station{font-size:9px;padding:7px 3px}.signal-tuner .tuner-brand,.signal-tuner .tuner-status{font-size:8px}.signal-tuner iframe{height:158px}}
+@media(max-width:950px){.stay-tuned-column{width:100%;max-width:none}.signal-tuner .tuner-now-title{min-height:0}}
+@media(max-width:480px){.signal-tuner{padding:15px 12px}.signal-tuner .tuner-display{padding:13px 9px}.signal-tuner .tuner-stations{gap:3px}.signal-tuner .tuner-station{font-size:9px;padding:7px 2px}.signal-tuner .tuner-brand,.signal-tuner .tuner-status{font-size:8px}.signal-tuner iframe{height:158px}}
 @media(prefers-reduced-motion:reduce){.signal-tuner *{transition:none!important}}
