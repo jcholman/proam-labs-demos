@@ -3,7 +3,7 @@
 (()=>{
 'use strict';
 const $=id=>document.getElementById(id);
-const KEY='proam.athena.usi.preview.handoff.v0.1',STATE='proam.athena.usi.preview.state.v0.1',SCHEMA='proam.athena.usi.presentation/v0.1';
+const KEY='proam.athena.usi.preview.handoff.v0.2',STATE='proam.athena.usi.preview.state.v0.2',SCHEMA='proam.athena.usi.presentation/v0.2';
 const stages=[
  ['What was actually observed?','Inspect original source or source-backed matter, provenance, coverage and uncertainty.','Aletheia · source fidelity. No semantic qualification.'],
  ['What might it mean?','Explore candidate explanations, alternatives and possible intentions. No inference is promoted.','Aletheia + Andreas · candidate only.'],
@@ -49,11 +49,11 @@ $('usi-select-signal').addEventListener('click',()=>{
 $('usi-inspect-only').addEventListener('click',()=>{if(!state)return;const prev=selected;selected=null;if(!persist()){selected=prev;selection('Tab storage unavailable.');return;}render()});
 $('usi-export').addEventListener('click',()=>{
  if(!state)return;
- const payload={schema:'proam.athena.usi.public-demo-snapshot/v0.1',fixture_class:state.fixture_class,created_at:new Date().toISOString(),
+ const payload={schema:'proam.athena.usi.public-demo-snapshot/v0.2',fixture_class:state.fixture_class,created_at:new Date().toISOString(),
  source:state.source,entry_mode:state.entry_mode,signal_candidate:selected,semantic_understanding:'NOT_EVALUATED',thinking_graph:'NOT_CONNECTED',operations:[],
  authority:{notebook_create:false,notebook_import:false,publication:false,graph_promotion:false},qualification:'UNVERIFIED_PUBLIC_DEMO'};
  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);
- const a=document.createElement('a');a.href=url;a.download='athena-usi-candidate-snapshot-v0.1.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const a=document.createElement('a');a.href=url;a.download='athena-usi-candidate-snapshot-v0.2.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 renderStage();render();
 })();
