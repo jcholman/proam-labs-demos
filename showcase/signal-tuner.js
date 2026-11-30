@@ -17,7 +17,7 @@
     {position:75, code:'04', label:'Evidence Ledgers', title:'Why AI Agents Need Evidence Ledgers',
      note:'Evidence, accountability, and the conditions for trusting AI agents.', duration:'23:30',
      embed:'https://share.descript.com/embed/QdcPZ1jsEZV', share:'https://share.descript.com/view/QdcPZ1jsEZV'},
-    {position:100, code:'05', label:'Agent Trust Architecture', title:'Fixing AI Bottlenecks with Agent Trust Architecture',
+    {position:100, code:'05', label:'Agent Trust', title:'Fixing AI Bottlenecks with Agent Trust Architecture',
      note:'Truth, Trust, Practice, and knowing when a system should hold.', duration:'45:20',
      embed:'https://share.descript.com/embed/AhV3svZ7pmH', share:'https://share.descript.com/view/AhV3svZ7pmH'}
   ];
@@ -31,9 +31,13 @@
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'tuner-station';
     button.setAttribute('aria-pressed', String(index === 0));
+    button.setAttribute('aria-label', 'Channel ' + channel.code + ': ' + channel.title);
     const code = document.createElement('span');
     code.className = 'tuner-station-code'; code.textContent = 'CH ' + channel.code;
-    const label = document.createElement('span'); label.textContent = channel.label;
+    const label = document.createElement('span'); label.className = 'tuner-station-label';
+    channel.label.split(' ').forEach(word => {
+      const line = document.createElement('span'); line.textContent = word; label.append(line);
+    });
     button.append(code,label);
     button.addEventListener('click', () => { dial.value = channel.position; render(channel.position); stopNoise(); });
     stations.append(button);
