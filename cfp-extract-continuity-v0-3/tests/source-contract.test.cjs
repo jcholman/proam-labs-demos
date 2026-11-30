@@ -31,7 +31,7 @@ check('Source cannot self-certify graph or semantic understanding',()=>{assert.e
 check('Accepted Athena Front Porch predecessor unchanged',()=>assert.equal(hash(read('athena-integrity-agent-v0-1/index.html')),'8f2ed02e10741e08a4e19e8d509d24a747d289f8'));
 check('Accepted POS v4 predecessor unchanged',()=>assert.equal(hash(read('pos-lite-v4-0-shell/index.html')),'0429f1f687b64140ef3a04d2ebc97f7d07a54381'));
 check('v0.2 predecessor copy retained',()=>{assert.match(read('mobile-continuity-v0-2/README.md'),/v0.2/);assert.match(read('pos-lite-unified-intake-v0-2/index.html'),/v0.2/);});
-check('Versioned real-Extract routes configured',()=>{assert.match(athena,/pos-lite-unified-intake-v0-3/);assert.match(html,/cfp-extract-continuity-v0-3\/public-source.js/);});
+check('Versioned real-Extract routes configured',()=>{assert.match(scripts[3],/pos-lite-unified-intake-v0-3/);assert.match(html,/cfp-extract-continuity-v0-3\/public-source.js/);});
 check('Source case is visible and all five objects remain distinct',()=>{assert.match(html,/id="cfp-workbench"/);assert.match(html,/id="cfp-matter"/);assert.match(html,/id="cfp-evidence"/);assert.match(html,/id="cfp-purpose"/);assert.match(html,/id="cfp-preflight"/);});
 check('All workbench DOM dependencies exist',()=>{const script=scripts[0];const ids=[...new Set([...script.matchAll(/\bget\(['"]([^'"]+)['"]\)/g)].map(m=>m[1]))];for(const id of ids)assert.ok(html.includes('id="'+id+'"'),'Missing ID '+id);});
 check('Inherited POS recording, revision, disabled model controls remain',()=>{for(const id of ['record','revise','export','run-standard','run-athena','run-both'])assert.ok(html.includes('id="'+id+'"'));});
