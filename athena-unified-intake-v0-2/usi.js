@@ -5,7 +5,7 @@
 const app=document.getElementById('app-container'), field=document.getElementById('starting-context');
 const newButton=document.getElementById('usi-choose-new'), existingButton=document.getElementById('usi-choose-existing');
 const examplePanel=document.getElementById('usi-existing-panel'), info=document.getElementById('usi-choice-info'),legacy='proam.athena.posLiteV4.handoff.v0.1';
-const KEY='proam.athena.usi.preview.handoff.v0.1',SCHEMA='proam.athena.usi.presentation/v0.1';
+const KEY='proam.athena.usi.preview.handoff.v0.2',SCHEMA='proam.athena.usi.presentation/v0.2';
 if(!app||!field||!newButton||!existingButton) return;
 function choose(mode){
  const existing=mode==='BRING_EXISTING';
