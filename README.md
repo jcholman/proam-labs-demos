@@ -8,6 +8,14 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## Athena — Real Extract Continuation v0.3 · Work With the Actual Conversation
+
+[**Start with Athena v0.3**](https://jcholman.github.io/proam-labs-demos/athena-unified-intake-v0-3/) · [**Continue the actual CFP Extract in POS-Lite v0.3**](https://jcholman.github.io/proam-labs-demos/pos-lite-unified-intake-v0-3/)
+
+**PUBLIC, SOURCE-BACKED, INTERACTIVE CANDIDATE.** Alpha specifically approved public use of the preserved *Decisions and CFP Committee* conversation. This version loads the actual recovered M01–M10 conversation text instead of just showing its name and status. Search the messages, inspect original paragraphs, anchor evidence, write the matter you want to follow, choose a possible purpose and disposition, and export a source-backed continuity card. A separate button prepares a read-only NotebookLM preflight request; **no notebook is created or imported**.
+
+Original verified preservation and **PARTIAL** source coverage remain distinct; semantic understanding is NOT EVALUATED, and agent execution, NotebookLM, Finalizer and Thinking Graph are not connected. Earlier v0.1/v0.2 and accepted Athena/POS-Lite predecessor routes remain intact. [Source continuity, qualification and reviewer guide](./cfp-extract-continuity-v0-3/README.md).
+
 ## Athena — Unified Intake Preview v0.2 · Mobile Continuity (Review)
 
 [**Open Athena v0.2 (mobile)**](https://jcholman.github.io/proam-labs-demos/athena-unified-intake-v0-2/) · [**Open POS-Lite v0.2 directly**](https://jcholman.github.io/proam-labs-demos/pos-lite-unified-intake-v0-2/)

@@ -1,0 +1,57 @@
+
+/* Public case-based Source → Signal → Perspective → Continuity review. v0.3 */
+/* Additive to accepted Athena / POS-Lite mobile-continuity design. */
+#cfp-workbench{border-color:#407b75;background:linear-gradient(145deg,#123645,#081e2c)}
+#cfp-workbench .cfp-top{display:flex;gap:12px;align-items:start;justify-content:space-between}
+#cfp-workbench h2{font-size:1.22rem;margin:7px 0 4px}
+#cfp-workbench .cfp-meta{font-size:.75rem;color:#b9d5d7;line-height:1.5}
+#cfp-workbench .cfp-kicker{font-size:.67rem;color:#a8fce3;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+#cfp-workbench .cfp-badge{flex:0 0 auto;border:1px solid #b48d4b;color:#ffdfa2;border-radius:8px;padding:4px 7px;font-size:.64rem;line-height:1.3}
+#cfp-workbench .cfp-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+#cfp-workbench .cfp-stat{border:1px solid #456878;border-radius:9px;padding:8px;background:#0b2836}
+#cfp-workbench .cfp-stat small{display:block;font-size:.68rem;color:#bbd5d9}
+#cfp-workbench .cfp-stat strong{font-size:.78rem;color:#fff;overflow-wrap:anywhere}
+#cfp-workbench .cfp-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+#cfp-workbench .cfp-actions button,#cfp-workbench .cfp-actions a{min-height:40px}
+#cfp-workbench .cfp-browser{display:grid;grid-template-columns:minmax(190px,.72fr) minmax(0,1.5fr);gap:12px;margin-top:15px}
+#cfp-workbench .cfp-message-list{display:flex;flex-direction:column;gap:6px;max-height:400px;overflow:auto;min-width:0}
+#cfp-workbench .cfp-msg-button{border:1px solid #386577;background:#081e2e;text-align:left;padding:10px;color:#eff9fd;font-weight:600;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+#cfp-workbench .cfp-msg-button.active{border-color:#71e4cd;background:#124c50}
+#cfp-workbench .cfp-msg-button small{display:block;color:#acd0d2;font-weight:400;font-size:.72rem;margin-top:3px}
+#cfp-workbench .cfp-search{width:100%;min-height:43px;border:1px solid #507587;background:#081c2c;color:#fff;padding:10px;border-radius:9px;font:inherit;margin:7px 0}
+#cfp-workbench .cfp-message-content{min-width:0;max-height:540px;overflow:auto;padding:10px;background:#071b2a;border:1px solid #345c6b;border-radius:11px}
+#cfp-workbench .cfp-paragraph{border-bottom:1px solid rgba(143,206,208,.16);padding:10px 2px}
+#cfp-workbench .cfp-paragraph p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.87rem;line-height:1.55;margin:4px 0 8px;color:#dceaf0}
+#cfp-workbench .cfp-paragraph button{font-size:.73rem;min-height:34px;padding:6px 9px}
+#cfp-workbench .cfp-paragraph .cfp-locator{font-size:.68rem;color:#a8cbd3;font-weight:600}
+#cfp-workbench .cfp-builder{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:15px}
+#cfp-workbench .cfp-subpanel{border:1px solid #385b6e;background:#0a2434;border-radius:12px;padding:12px;min-width:0}
+#cfp-workbench .cfp-subpanel h3{font-size:1rem;margin:0 0 6px;color:#d7fff4}
+#cfp-workbench label{display:block;font-size:.79rem;font-weight:650;margin:9px 0 5px}
+#cfp-workbench input[type="text"],#cfp-workbench select,#cfp-workbench textarea{width:100%;min-height:40px;color:#eefcff;border:1px solid #4b7081;background:#071d2b;border-radius:8px;padding:9px;font:inherit;max-width:100%}
+#cfp-workbench textarea{min-height:90px}
+#cfp-workbench .cfp-evidence-pins{margin:8px 0;display:flex;flex-direction:column;gap:7px}
+#cfp-workbench .cfp-pin{padding:9px;border:1px solid #386b6a;border-radius:8px;background:#082732}
+#cfp-workbench .cfp-pin small{color:#a9d4d1;font-size:.7rem}
+#cfp-workbench .cfp-pin p{font-size:.8rem;white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0 8px;max-height:76px;overflow:auto}
+#cfp-workbench .cfp-pin button{font-size:.72rem;padding:4px 8px}
+#cfp-workbench .cfp-output{border:1px solid #498677;border-radius:10px;background:#0b323c;padding:12px;min-height:110px}
+#cfp-workbench .cfp-output pre{margin:5px 0;white-space:pre-wrap;overflow-wrap:anywhere;max-height:310px;font-size:.77rem;color:#e8fefa}
+#cfp-workbench .cfp-note{font-size:.75rem;color:#b4d1d4;line-height:1.5;margin:8px 0}
+#cfp-workbench .cfp-warn{color:#f5dda8;font-size:.78rem}
+#cfp-workbench [hidden]{display:none!important}
+#cfp-workbench a{color:#8ff5e2}
+#cfp-workbench button:focus-visible,#cfp-workbench select:focus-visible,#cfp-workbench input:focus-visible,#cfp-workbench textarea:focus-visible{outline:2px solid #a5ffe9;outline-offset:2px}
+@media(max-width:800px){
+ #cfp-workbench .cfp-browser,#cfp-workbench .cfp-builder{grid-template-columns:1fr}
+ #cfp-workbench .cfp-message-list{max-height:190px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cfp-workbench .cfp-message-content{max-height:480px}
+}
+@media(max-width:490px){
+ #cfp-workbench .cfp-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #cfp-workbench .cfp-message-list{grid-template-columns:1fr;max-height:176px}
+ #cfp-workbench .cfp-top{display:block}
+ #cfp-workbench .cfp-badge{display:inline-block;margin:6px 0}
+ #cfp-workbench .cfp-message-content{max-height:450px}
+}
+@media(prefers-reduced-motion:reduce){#cfp-workbench *{scroll-behavior:auto!important}}
