@@ -52,10 +52,10 @@
 .signal-tuner .tuner-player-name{font:700 13px/1.3 Georgia,serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .signal-tuner .tuner-close{appearance:none;display:grid;place-items:center;background:transparent;border:0;border-radius:5px;color:#112d3c;font:400 25px/1 system-ui;cursor:pointer;width:34px;height:34px}
 .signal-tuner .tuner-close:hover{background:#f2e9d8}
-.signal-tuner iframe{display:block;width:100%;height:168px;background:#fff;border:0}
+.signal-tuner iframe{display:block;width:100%;height:232px;background:#fff;border:0}
 .signal-tuner .tuner-player-details{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 11px;background:#f9f6ee;color:#5e6665;font-size:10px}
 .signal-tuner .tuner-player-details a{color:#554625}
 @media(max-width:950px){.stay-tuned-column{width:100%;max-width:none}.signal-tuner .tuner-now-title{min-height:0}}
-@media(max-width:480px){.signal-tuner{padding:15px 12px}.signal-tuner .tuner-display{padding:13px 9px}.signal-tuner .tuner-stations{gap:3px}.signal-tuner .tuner-station{font-size:9px;padding:7px 2px}.signal-tuner .tuner-brand,.signal-tuner .tuner-status{font-size:8px}.signal-tuner iframe{height:158px}}
+@media(max-width:480px){.signal-tuner{padding:15px 12px}.signal-tuner .tuner-display{padding:13px 9px}.signal-tuner .tuner-stations{gap:3px}.signal-tuner .tuner-station{font-size:9px;padding:7px 2px}.signal-tuner .tuner-brand,.signal-tuner .tuner-status{font-size:8px}.signal-tuner iframe{height:220px}}
 @media(max-width:360px){.signal-tuner .tuner-display{padding:12px 6px}.signal-tuner .tuner-stations{gap:2px}.signal-tuner .tuner-station{font-size:8px;padding:6px 1px}}
 @media(prefers-reduced-motion:reduce){.signal-tuner *{transition:none!important}}
