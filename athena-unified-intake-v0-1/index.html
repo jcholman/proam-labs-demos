@@ -694,7 +694,6 @@
 }
 </style>
 <link rel="stylesheet" href="./usi.css">
-<link rel="stylesheet" href="../mobile-continuity-v0-2/ui.css">
 </head>
 <body>
 
@@ -896,36 +895,26 @@
             <p class="subtitle">Begin where you are. Materialize your intent, with uncertainty and choice preserved.</p>
 
 <section id="usi-entry" aria-label="Unified Signal Intake entry options">
-  <div class="usi-eyebrow">UNIFIED INTAKE · CANDIDATE v0.2</div>
+  <div class="usi-eyebrow">UNIFIED INTAKE · CANDIDATE v0.1</div>
   <div class="usi-choice-row" role="group" aria-label="Choose how to begin">
     <button type="button" id="usi-choose-new" class="usi-choice is-active" aria-pressed="true">Begin new</button>
     <button type="button" id="usi-choose-existing" class="usi-choice" aria-pressed="false">Bring existing</button>
     <button type="button" class="usi-choice" disabled title="Authenticated cross-device persistence is not implemented">Resume · HOLD</button>
   </div>
-  <p class="usi-explainer" id="usi-choice-info">Start with your words. No model or automatic recording.</p>
+  <p class="usi-explainer" id="usi-choice-info">Your original observation stays yours. No model is connected, and nothing is automatically recorded or published.</p>
 </section>
-<section id="usi-existing-panel" hidden aria-label="Public existing-source preview">
+<section id="usi-existing-panel" hidden aria-label="Existing Extract source preview">
   <div class="usi-eyebrow">USI-02 · DE-IDENTIFIED PUBLIC FIXTURE</div>
-  <h2>Committee decision conversation · public example</h2>
-  <p class="ci-status-line">Extract saved (historical receipt) · Notebook pending</p>
-  <div class="ci-next"><small>Next step</small><strong>Verify Notebook connection</strong></div>
-  <p class="ci-caution">Coverage PARTIAL · Public example only</p>
-  <button type="button" id="usi-open-existing" class="athena-copy">Review in Unified POS-Lite</button>
-  <details class="ci-disclosure" id="ci-athena-detail" data-ci-disclosure>
-    <summary>Source and processing details</summary>
-    <div class="ci-extra">
-      <p>A historical Extract was preserved in private Google Drive. This public representation contains no private transcript, exact source IDs, credentials or live account connection.</p>
-      <div class="usi-status-grid">
-        <span>Preservation <b>VERIFIED · historical receipt</b></span>
-        <span>Source coverage <b>PARTIAL</b></span>
-        <span>Understanding <b>NOT EVALUATED</b></span>
-        <span>Notebook destination <b>CREATE NEW · HOLD preflight</b></span>
-        <span>Notebook create / import <b>NOT STARTED</b></span>
-        <span>Thinking Graph <b>NOT CONNECTED</b></span>
-      </div>
-      <p>An authenticated read-only adapter is required before the actual private Source can appear here. This demonstration makes no Google Drive or NotebookLM request.</p>
-    </div>
-  </details>
+  <h2>Bring a preserved conversation</h2>
+  <p>Explore a previously preserved committee-decision conversation as a <strong>Source</strong>—not a qualified Signal. No private transcript, Drive IDs, or credentials are embedded here.</p>
+  <div class="usi-status-grid">
+    <span>Preservation <b>VERIFIED · historical receipt</b></span>
+    <span>Source coverage <b>PARTIAL</b></span>
+    <span>Understanding <b>NOT EVALUATED</b></span>
+    <span>Notebook destination <b>HOLD</b></span>
+  </div>
+  <button type="button" id="usi-open-existing" class="athena-copy">Review de-identified Extract in POS-Lite</button>
+  <p class="usi-explainer">A real private Extract requires an authorized server-side source adapter. This public preview makes no Google Drive or NotebookLM request.</p>
 </section>
             <div class="input-wrapper">
               <input id="starting-context" type="text" aria-label="Synthetic test observation" placeholder="Describe an idea, concern, or question..." maxlength="4000" autocomplete="off"/>
@@ -935,8 +924,7 @@
               <button id="continue-pos" class="athena-copy" type="button">Continue to POS-Lite v4.0_shell</button>
               <button id="copy-observation" class="athena-copy" type="button" style="background:transparent;color:#64ffda;border:1px solid #64ffda">Copy observation (optional)</button>
               <div class="small-note">Use fictional or public information only. Your observation will be carried locally into POS-Lite for review; it will not be sent to an AI model.</div>
-              <details class="ci-disclosure" id="ci-athena-options" data-ci-disclosure><summary>Comparison & contract details</summary><div class="ci-extra">
-<div class="athena-tracks" aria-label="Comparison conditions">
+              <div class="athena-tracks" aria-label="Comparison conditions">
                 <section class="athena-track"><strong>A · Run Standard</strong><p>General assistant comparison within POS-Lite. Live model connection pending.</p><button type="button" disabled>Unbound</button></section>
                 <section class="athena-track"><strong>B · Run Athena / Run Both</strong><p>Frozen agent contracts and independent comparison will run inside POS-Lite.</p><button type="button" disabled>Binding pending</button></section>
               </div>
@@ -945,7 +933,6 @@
                 <a href="https://docs.google.com/document/d/1YcBM_5bBRJe3Wb7kGzwpK9sxJnXiQpKZ3mUOtJro3fM/edit" target="_blank" rel="noopener noreferrer">Operating Contract</a>
                 <a href="https://docs.google.com/document/d/1Hfdkd-mnurGvScptlhWF5VrdBWWNsRbZ-UodpW9GGxA/edit" target="_blank" rel="noopener noreferrer">Evaluator Suite</a>
               </nav>
-</div></details>
               <p id="athena-status" role="status" aria-live="polite">POS-Lite shell is available. Live model execution and contract binding are not yet active.</p>
               <div class="examples">
                 <button type="button" class="example-prompt">I have an idea for helping neighbors, but I don't know how to start.</button>
@@ -1135,6 +1122,5 @@ reconcile();
 }());
 </script>
 <script src="./usi.js"></script>
-<script src="../mobile-continuity-v0-2/ui.js"></script>
 </body>
 </html>
