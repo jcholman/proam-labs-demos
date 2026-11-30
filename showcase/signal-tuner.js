@@ -1,17 +1,20 @@
-/* Stay Tuned v0.1 — only episode references live here; Descript remains the audio host. */
+/* Stay Tuned v0.2 — only episode references live here; Descript remains the audio host. */
 (() => {
   'use strict';
   const root = document.getElementById('stay-tuned');
   if (!root) return;
   // Add each newly approved episode here. No duplicates of audio files or transcripts.
   const channels = [
-    {position:0, code:'01', label:'Undecided Users', title:'Why AI Must Respect Undecided Users',
+    {position:0, code:'01', label:'Human Judgment', title:'Building AI to Strengthen Human Judgment',
+     note:'How AI can strengthen human judgment while preserving human agency.', duration:'17:04',
+     embed:'https://share.descript.com/embed/ymELI444JWB', share:'https://share.descript.com/view/ymELI444JWB'},
+    {position:33, code:'02', label:'Undecided Users', title:'Why AI Must Respect Undecided Users',
      note:'The choice to wait — and why trustworthy AI should respect it.', duration:'25:03',
      embed:'https://share.descript.com/embed/bh4rw9XWpwD', share:'https://share.descript.com/view/bh4rw9XWpwD'},
-    {position:50, code:'02', label:'Evidence Ledgers', title:'Why AI Agents Need Evidence Ledgers',
+    {position:67, code:'03', label:'Evidence Ledgers', title:'Why AI Agents Need Evidence Ledgers',
      note:'Evidence, accountability, and the conditions for trusting AI agents.', duration:'23:30',
      embed:'https://share.descript.com/embed/QdcPZ1jsEZV', share:'https://share.descript.com/view/QdcPZ1jsEZV'},
-    {position:100, code:'03', label:'Agent Trust Architecture', title:'Fixing AI Bottlenecks with Agent Trust Architecture',
+    {position:100, code:'04', label:'Agent Trust Architecture', title:'Fixing AI Bottlenecks with Agent Trust Architecture',
      note:'Truth, Trust, Practice, and knowing when a system should hold.', duration:'45:20',
      embed:'https://share.descript.com/embed/AhV3svZ7pmH', share:'https://share.descript.com/view/AhV3svZ7pmH'}
   ];
