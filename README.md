@@ -8,6 +8,16 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## Athena — Unified Intake Preview v0.2 · Mobile Continuity (Review)
+
+[**Open Athena v0.2 (mobile)**](https://jcholman.github.io/proam-labs-demos/athena-unified-intake-v0-2/) · [**Open POS-Lite v0.2 directly**](https://jcholman.github.io/proam-labs-demos/pos-lite-unified-intake-v0-2/)
+
+**PUBLIC DEMO · NOT LIVE ACCOUNT INTEGRATION.** The mobile-first Continuity card shows the actual user-approved case name **Decisions and CFP Committee**, a historically verified preserved Extract, **PARTIAL** source coverage, and the unresolved Gemini Notebook adapter preflight. The Notebook has **not been created or imported**. The title and bounded processing-status facts are displayed with Alpha's approval, while the full transcript, exact private Drive identities, original image binaries and credentials are not published. This is a reference projection, not authenticated retrieval or cross-device persistence. Source inspection, seven stages and original POS-Lite v4 tools are available under compact chevrons; model execution remains disabled.
+
+The earlier v0.1 pages and accepted predecessors remain available and unchanged. [v0.2 implementation notes](./mobile-continuity-v0-2/README.md).
+
+---
+
 ## Athena — Unified Intake Preview v0.1 · Mobile Review
 
 [**Start with Athena — Unified Intake (mobile)**](https://jcholman.github.io/proam-labs-demos/athena-unified-intake-v0-1/) · [**Open Unified POS-Lite directly**](https://jcholman.github.io/proam-labs-demos/pos-lite-unified-intake-v0-1/)
