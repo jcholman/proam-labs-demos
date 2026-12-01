@@ -17,9 +17,15 @@ for(const msg of view.coverage.exceptions){
  const li=document.createElement('li');li.textContent=msg;$('hv-exceptions').append(li);
 }
 $('hv-next').textContent=view.next;
-if(!handoff||handoff.entry_mode!=='BRING_EXISTING'){
- for(const b of document.querySelectorAll('[data-hv-option]'))b.disabled=true;
- return;
+// A missing Athena handoff must never disable *design-path selection*.
+// It only prevents preparing an actionable Work request without a source.
+const hasSourceHandoff=!!(handoff&&handoff.entry_mode==='BRING_EXISTING'&&view.title);
+function sourceRequired(){
+ $('hv-execution-status').textContent='Your path is selected, but no conversation was handed off. Start from Athena, enter the thread title, and return here. No Work or Notebook action occurred.';
+ const a=document.createElement('a');
+ a.href='../athena-unified-intake-v0-4-3/';
+ a.textContent='Start from Athena v0.4.3';
+ $('hv-execution-status').append(' ',a);
 }
 let selected=null,instruction='';
 const PICK='proam.fieldnote.choice.v0.4.3';
@@ -84,6 +90,7 @@ function makeRequest(operation){
 }
 $('hv-continue').addEventListener('click',()=>{
  const dec=model.choice(selected,view);
+ if(!hasSourceHandoff){sourceRequired();return;}
  if(dec.kind==='LOCAL_ONLY'){
   $('hv-execution-status').textContent='Preserve-only selected. No Notebook transfer or new Drive file occurred. Your choice is stored only in this tab.';
   $('hv-instruction').textContent='No Work operation requested.';$('hv-copy').disabled=true;return;
