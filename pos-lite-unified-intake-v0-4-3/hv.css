@@ -36,3 +36,32 @@
 #hv-workbench .hv-fact{padding:10px;min-height:135px}
 #hv-workbench .hv-fact strong{font-size:.82rem}}
 @media(max-width:370px){#hv-workbench .hv-options,#hv-workbench .hv-facts{grid-template-columns:1fr}}
+
+/* Field Note choices — explicit one-of-four selection and teal discoverability */
+#hv-workbench .hv-option{
+  position:relative;cursor:pointer;
+  transition:background-color 160ms ease,border-color 160ms ease,box-shadow 160ms ease,transform 160ms ease;
+}
+#hv-workbench .hv-option:hover:not(:disabled){
+  background:#15505b;
+  border-color:#62e6d0;
+  box-shadow:0 0 0 1px rgba(100,255,218,.5),0 0 18px rgba(65,222,200,.36),inset 0 0 12px rgba(72,255,221,.12);
+  transform:translateY(-1px);
+}
+#hv-workbench .hv-option[aria-checked="true"]{
+  outline:2px solid #64ffda;outline-offset:1px;background:#14515b;
+  border-color:#79ffe5;
+  box-shadow:0 0 14px rgba(100,255,218,.25);
+}
+#hv-workbench .hv-option[aria-checked="true"]::after{
+  content:"✓";position:absolute;right:12px;top:8px;color:#a1ffe8;
+  font-size:1.1rem;font-weight:700;
+}
+#hv-workbench .hv-option:focus-visible{
+  outline:3px solid #a1ffe8;outline-offset:3px;
+  box-shadow:0 0 0 1px #69efda,0 0 22px rgba(100,255,218,.44);
+}
+@media(prefers-reduced-motion:reduce){
+  #hv-workbench .hv-option{transition:none;}
+  #hv-workbench .hv-option:hover:not(:disabled){transform:none;}
+}

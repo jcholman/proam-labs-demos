@@ -73,22 +73,22 @@ footer{max-width:1100px;margin:auto;padding:0 15px 24px;color:var(--muted);font-
   </section>
   <section class="hv-section" aria-labelledby="hv-choice-title">
     <h3 id="hv-choice-title">What would you like to do with this Field Note?</h3>
-    <p class="hint">Each choice leads to a different outcome. Preserving it without a Notebook is a valid result.</p>
-    <div class="hv-options" role="group" aria-label="Choose a Field Note outcome">
-      <button type="button" class="hv-option" data-hv-option="CREATE" aria-pressed="false">
+    <p class="hint">Choose exactly one path. Selecting a different option replaces your previous choice. Preserving your Field Note without a Notebook is a valid result.</p>
+    <div class="hv-options" role="radiogroup" aria-label="Choose one Field Note path" aria-describedby="hv-choice-explanation">
+      <button type="button" class="hv-option" data-hv-option="CREATE" role="radio" aria-checked="false" tabindex="0">
         <strong>Create new Notebook</strong><span>Use this Field Note to start a new Gemini Notebook</span>
       </button>
-      <button type="button" class="hv-option" data-hv-option="ADD" aria-pressed="false">
+      <button type="button" class="hv-option" data-hv-option="ADD" role="radio" aria-checked="false" tabindex="-1">
         <strong>Add to existing Notebook</strong><span>Find the right Notebook and add this source only once</span>
       </button>
-      <button type="button" class="hv-option" data-hv-option="PRESERVE" aria-pressed="false">
+      <button type="button" class="hv-option" data-hv-option="PRESERVE" role="radio" aria-checked="false" tabindex="-1">
         <strong>Preserve Field Note only</strong><span>Keep your saved work without transferring anything</span>
       </button>
-      <button type="button" class="hv-option" data-hv-option="REVIEW" aria-pressed="false">
+      <button type="button" class="hv-option" data-hv-option="REVIEW" role="radio" aria-checked="false" tabindex="-1">
         <strong>Review or improve first</strong><span>Check whether missing details matter to your purpose</span>
       </button>
     </div>
-    <p class="hint" id="hv-choice-explanation" role="status">Choose an outcome. No transfer has occurred.</p>
+    <p class="hint" id="hv-choice-explanation" role="status">Select one path. Only the selected path can continue; no transfer has occurred.</p>
     <button type="button" id="hv-continue" class="primary" disabled>Continue with my choice</button>
     <p id="hv-execution-status" class="hint" role="status">This public preview prepares a Work handoff; it does not execute Gemini Notebook operations.</p>
     <details id="hv-instruction-details"><summary>Inspect or copy the Work handoff</summary>

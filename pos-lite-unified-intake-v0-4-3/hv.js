@@ -25,18 +25,36 @@ let selected=null,instruction='';
 const PICK='proam.fieldnote.choice.v0.4.3';
 try{const old=JSON.parse(sessionStorage.getItem(PICK)||'null');if(old?.title===view.title)selected=old.option||null}catch(_){}
 const choices=[...document.querySelectorAll('[data-hv-option]')];
+const validOptions=new Set(choices.map(b=>b.dataset.hvOption));
+if(!validOptions.has(selected))selected=null;
 function update(){
- for(const b of choices)b.setAttribute('aria-pressed',String(b.dataset.hvOption===selected));
+ for(const [i,b] of choices.entries()){
+  b.setAttribute('aria-checked',String(b.dataset.hvOption===selected));
+  b.tabIndex=selected? (b.dataset.hvOption===selected?0:-1):(i===0?0:-1);
+ }
  const dec=model.choice(selected,view);
  $('hv-continue').disabled=!selected;
  $('hv-continue').textContent=dec.kind==='LOCAL_ONLY'?'Keep Field Note as-is':dec.kind==='READ_ONLY'?'Prepare review':'Prepare Work handoff';
- $('hv-choice-explanation').textContent=dec.message;
+ $('hv-choice-explanation').textContent=selected?'Selected one path: '+dec.message:'Choose one path; selecting another replaces the prior choice. No transfer occurs until separately authorized.';
 }
-for(const b of choices)b.addEventListener('click',()=>{
- selected=b.dataset.hvOption;
+function choose(value,focus){
+ if(!validOptions.has(value))return;
+ selected=value;
  try{sessionStorage.setItem(PICK,JSON.stringify({title:view.title,option:selected,at:Date.now()}))}catch(_){}
  instruction='';$('hv-instruction').textContent='No request prepared.';$('hv-copy').disabled=true;update();
-});
+ if(focus){const b=choices.find(x=>x.dataset.hvOption===selected);b?.focus();}
+}
+for(const [index,b] of choices.entries()){
+ b.addEventListener('click',()=>choose(b.dataset.hvOption,false));
+ b.addEventListener('keydown',event=>{
+  const k=event.key;
+  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Home','End'].includes(k))return;
+  event.preventDefault();
+  const next=k==='Home'?0:k==='End'?choices.length-1:
+   (index+(k==='ArrowRight'||k==='ArrowDown'?1:-1)+choices.length)%choices.length;
+  choose(choices[next].dataset.hvOption,true);
+ });
+}
 update();
 function makeRequest(operation){
  const review=operation==='REVIEW_FIELD_NOTE',add=operation==='ADD_TO_EXISTING_NOTEBOOK';
