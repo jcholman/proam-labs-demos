@@ -1,0 +1,23 @@
+
+/* Additive unified intake panels, preserving every original POS-Lite v4 control. */
+.usi-zone{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+.usi-source-card,.usi-journey-card{min-width:0}
+.usi-flag{padding:11px 12px;background:#092d38;border:1px solid #2a6371;border-radius:9px;font-size:.85rem;line-height:1.5}
+.usi-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:12px 0}
+.usi-fact{border:1px solid #315367;border-radius:9px;background:#071c29;padding:9px;min-width:0}
+.usi-fact span{display:block;color:#9bb4c1;font-size:.72rem}.usi-fact strong{display:block;margin-top:3px;color:#d9f9f2;font-size:.81rem;overflow-wrap:anywhere}
+.usi-source-question{margin:12px 0}.usi-source-question label{display:block;margin-bottom:4px}
+.usi-stage-rail{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:11px 0 14px;-webkit-overflow-scrolling:touch}
+.usi-stage-rail button{scroll-snap-align:start;white-space:nowrap;flex:0 0 auto;padding:10px 12px;border:1px solid #356276;border-radius:10px;color:#d8eff1;background:#061d2b;min-height:42px;font-family:inherit;cursor:pointer}
+.usi-stage-rail button.active{background:#126e68;color:#fff;border-color:#87eddb;font-weight:700}
+.usi-stage-rail button:focus-visible{outline:2px solid #a4ffee;outline-offset:2px}
+.usi-stage-detail{border:1px solid #315365;background:#071b29;border-radius:12px;padding:13px;min-height:136px}
+.usi-stage-title{font-size:1rem;font-weight:750;color:#d7fff4}
+.usi-stage-detail p{margin:8px 0;line-height:1.5}
+.usi-note{font-size:.77rem;color:#a8d7cf}
+.usi-checks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:11px 0}
+.usi-checks span{border:1px solid #315668;border-radius:10px;padding:8px 6px;font-size:.68rem;line-height:1.35;min-width:0}
+.usi-checks b{color:#99efdf;font-size:.88rem}
+.usi-continuity-links{margin-bottom:14px}
+@media(min-width:850px){.usi-zone{grid-template-columns:1fr 1fr;align-items:start}}
+@media(max-width:420px){.usi-facts{grid-template-columns:1fr 1fr}.usi-fact{padding:7px}.usi-checks span{font-size:.6rem;padding:7px 4px}}
