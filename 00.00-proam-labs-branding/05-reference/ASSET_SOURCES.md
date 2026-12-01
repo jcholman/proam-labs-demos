@@ -1,0 +1,1 @@
+See `00-standards/BRAND_REGISTER.md`. Existing public assets are referenced in place. The private local ZIP retains the supplied `NIGHT_THEME_BACKGROUND.webp` and current Front Porch screenshot with SHA-256. No user-provided asset has been released publicly in this candidate.

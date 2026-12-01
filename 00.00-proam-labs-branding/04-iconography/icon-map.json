@@ -1,0 +1,27 @@
+{
+  "schema": "proam.brand.iconography/v0.1",
+  "status": "CANDIDATE",
+  "library": {
+    "name": "Lucide",
+    "url": "https://lucide.dev/icons/"
+  },
+  "field_note_choices": {
+    "create_new_notebook": "book-plus",
+    "add_to_existing_notebook": "library",
+    "preserve_field_note": "archive",
+    "review_or_improve": "file-search"
+  },
+  "continuity": {
+    "origin": "messages-square",
+    "field_note": "notebook-pen",
+    "source_coverage": "file-check-2",
+    "coverage_exception": "file-warning",
+    "destination": "book-open-check"
+  },
+  "rules": [
+    "Keep meaningful text labels",
+    "Do not equate theme color with evidence status",
+    "Do not silently replace accepted agent marks",
+    "Verify license and icon version before packaging standalone SVG sources"
+  ]
+}

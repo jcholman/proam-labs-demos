@@ -1,0 +1,1 @@
+Night-time is the existing Front Porch v1.0 navy, teal and grid style. Its current background remains `front-porch-v1-0/assets/final-grid-background.jpg`; the separately supplied `.webp` is retained as a private/local reference, not silently published or applied.

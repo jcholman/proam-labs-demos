@@ -1,0 +1,1 @@
+Day-time is the existing Continuity Search v0.1 paper, navy and gold style. Original live CSS remains in `continuity-search-v0-1/index.html`. Source tokens in the paired CSS file are candidate reusable mappings.
