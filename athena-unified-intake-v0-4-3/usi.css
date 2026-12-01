@@ -1,0 +1,27 @@
+
+/* Athena Unified Signal Intake candidate layer. Base v0.5 visual contract preserved. */
+#usi-entry,#usi-existing-panel{border:1px solid rgba(117,195,202,.28);border-radius:13px;background:rgba(4,23,36,.78);color:#e9f8f5;text-align:left;padding:12px;margin:12px 0;box-sizing:border-box}
+#usi-entry .usi-eyebrow,#usi-existing-panel .usi-eyebrow{font-size:.67rem;color:#80f4d8;letter-spacing:.12em;font-weight:800;margin-bottom:8px}
+.usi-choice-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.usi-choice{min-width:0;border:1px solid rgba(108,181,194,.4);background:rgba(7,41,58,.85);color:#ecfafa;padding:10px 6px;border-radius:10px;font-size:.76rem;font-family:inherit;cursor:pointer}
+.usi-choice.is-active{background:#126c67;border-color:#75e6d5;font-weight:700}
+.usi-choice:disabled{opacity:.57;cursor:not-allowed}
+.usi-choice:focus-visible,#usi-open-existing:focus-visible,#usi-open-new:focus-visible{outline:2px solid #a5ffec;outline-offset:2px}
+.usi-explainer{font-size:.75rem;line-height:1.5;color:#d0e7e4;margin:8px 0 0}
+#usi-existing-panel h2{font-size:1rem;color:#fff;line-height:1.25;margin:5px 0}
+#usi-existing-panel p{font-size:.79rem;line-height:1.5;color:#d1ebe9}
+.usi-status-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}
+.usi-status-grid span{border:1px solid rgba(108,181,194,.22);border-radius:9px;padding:8px;font-size:.68rem;line-height:1.45}
+.usi-status-grid b{display:block;font-size:.69rem;color:#95f3de;overflow-wrap:anywhere}
+#usi-open-new,#usi-open-existing{width:100%;white-space:normal;min-height:43px;font-size:.82rem}
+#app-container.usi-mode-existing #ui-stage > .input-wrapper,
+#app-container.usi-mode-existing #ui-stage > .athena-workflow{display:none!important}
+#app-container.usi-mode-existing #ui-stage #usi-existing-panel{display:block!important}
+#app-container.usi-mode-existing #ui-stage #usi-entry{display:block!important}
+@media(max-width:600px){
+ #usi-entry,#usi-existing-panel{padding:10px;margin:9px 0}
+ .usi-choice{font-size:.68rem;padding:10px 3px}
+ .usi-status-grid{grid-template-columns:1fr 1fr;gap:5px}
+ .usi-status-grid span{font-size:.65rem}
+}
+@media(max-width:370px){.usi-status-grid{grid-template-columns:1fr}.usi-choice{font-size:.62rem}}
