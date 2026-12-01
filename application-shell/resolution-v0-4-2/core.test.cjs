@@ -1,0 +1,18 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),core=require('./core.js');
+const name='Synthetic Neighborhood Discussion';
+const validSource={status:'LOADED',title:name,exportLocated:true,manifestReadback:'PASS',preservation:'PASS',coverage:'PARTIAL',receiptRef:'synthetic-receipt-1',sourceFingerprint:'sha256:synthetichash'};
+const validNb={status:'READY',accountVerified:true,inventoryComplete:true,sourceScanComplete:true,receiptRef:'synthetic-nb-readback',disposition:'CREATE_NOTEBOOK_CANDIDATE'};
+test('title input without backend does not claim source loaded',()=>assert.equal(core.source(name,null).status,'HOLD'));
+test('source must match exact requested title',()=>assert.equal(core.source(name,{...validSource,title:'Different'}).code,'SOURCE_IDENTITY_MISMATCH'));
+test('incomplete source evidence HOLD',()=>assert.equal(core.source(name,{...validSource,manifestReadback:'NOT_VERIFIED'}).status,'HOLD'));
+test('qualified source is LOADED while coverage remains PARTIAL',()=>{const x=core.source(name,validSource);assert.equal(x.status,'LOADED');assert.equal(x.coverage,'PARTIAL')});
+test('notebook cannot be READY without source',()=>assert.equal(core.notebook(core.source(name,null),validNb).status,'HOLD'));
+test('Notebook OAuth adapter absent HOLD',()=>assert.equal(core.notebook(core.source(name,validSource),null).status,'HOLD'));
+test('Notebook incomplete inventory HOLD',()=>assert.equal(core.notebook(core.source(name,validSource),{...validNb,sourceScanComplete:false}).status,'HOLD'));
+test('matching notebook ready for single import',()=>{const x=core.notebook(core.source(name,validSource),{...validNb,disposition:'REUSE_NOTEBOOK_CANDIDATE',notebookTitle:name});assert.equal(x.mode,'IMPORT_ONE')});
+test('existing imported source opens without duplicate import',()=>{const x=core.notebook(core.source(name,validSource),{...validNb,disposition:'ALREADY_IMPORTED_CONFIRMED',notebookTitle:name});assert.equal(x.mode,'OPEN_EXISTING')});
+test('qualified empty account enables candidate create only',()=>{const x=core.notebook(core.source(name,validSource),validNb);assert.equal(x.mode,'CREATE_ONE_AND_IMPORT_ONE')});
+test('unsupported disposition HOLD',()=>assert.equal(core.notebook(core.source(name,validSource),{...validNb,disposition:'AMBIGUOUS'}).status,'HOLD'));
+test('summary does not claim readiness from a thread title',()=>{const x=core.summary({source:{title:name}});assert.equal(x.thread.status,'LOADED');assert.equal(x.source.status,'HOLD');assert.equal(x.notebook.status,'HOLD')});
+test('summary shows LOADED and READY only from qualified receipts',()=>{const s=core.source(name,validSource),n=core.notebook(s,validNb);const x=core.summary({source:{title:name},resolution:{source:s,notebook:n}});assert.equal(x.source.status,'LOADED');assert.equal(x.coverage.value,'PARTIAL');assert.equal(x.notebook.status,'READY')});
