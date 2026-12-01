@@ -1,0 +1,1 @@
+Future releases need version, SHA-256 manifest, asset rights/provenance, human approval and independent readback. This GitHub starter is a public-safe subset of the more complete portable local/Drive archive; they are not a live two-way sync.

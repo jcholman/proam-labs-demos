@@ -1,0 +1,14 @@
+/* Night-time: extracted existing Front Porch v1.0 palette. Candidate shared tokens. */
+[data-proam-theme="night-time"] {
+  color-scheme:dark;
+  --proam-canvas:#051021;
+  --proam-surface:#0B151F;
+  --proam-surface-soft:#123144;
+  --proam-ink:#FFFFFF;
+  --proam-muted:#8892B0;
+  --proam-line:rgba(136,146,176,.27);
+  --proam-accent:#64FFDA;
+  --proam-accent-ink:#0B151F;
+  --proam-focus:#64FFDA;
+  --proam-grid:rgba(136,146,176,.14);
+}

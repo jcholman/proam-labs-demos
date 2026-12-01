@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>proAM Labs — Day-time & Night-time Branding</title>
+<link rel="stylesheet" href="01-day-time/day-time.css">
+<link rel="stylesheet" href="02-night-time/night-time.css">
+<link rel="stylesheet" href="03-shared-components/components.css">
+<style>
+.proam-theme-demo[data-proam-theme="night-time"]{background-image:repeating-linear-gradient(0deg,transparent 0 39px,var(--proam-grid) 40px 41px),repeating-linear-gradient(90deg,transparent 0 39px,var(--proam-grid) 40px 41px),radial-gradient(circle at 58% 100%,rgba(33,69,112,.32),transparent 52%)}
+.proam-theme-demo h1{font-size:clamp(28px,4vw,43px);line-height:1.14;letter-spacing:-.02em}
+.proam-theme-demo .choice{font-size:1rem;font-weight:700}
+</style>
+</head><body class="proam-theme-demo" data-proam-theme="night-time"><main class="wrap">
+<div class="eyebrow">00.00 proAM Labs Branding components · candidate</div>
+<h1>One brand. Two lighting conditions.</h1>
+<p class="muted">Day-time follows Continuity Search; Night-time follows Front Porch. This standalone preview does not update either existing demo.</p>
+<div class="theme-controls" role="group" aria-label="Theme switcher"><button class="theme-toggle" type="button" id="day" aria-pressed="false">Day-time</button><button class="theme-toggle" type="button" id="night" aria-pressed="true">Night-time</button></div>
+<section class="panel"><div class="eyebrow">Shared component semantics</div><h2>What are we going to do, now?</h2><p class="muted">Same meaning, different presentation. Human intent, evidence qualification and authorization remain unchanged.</p>
+<div class="cards">
+<div class="card"><strong>Field Note continuity</strong><p class="muted">Origin and preserved understanding remain discoverable.</p></div>
+<div class="card"><strong>Optional destination</strong><p class="muted">Gemini Notebook is one possible next step—not an obligation.</p></div>
+<button type="button" class="button" id="example" aria-pressed="false"><span class="choice">Preserve Field Note only</span><p class="muted">No Notebook transfer requested</p></button>
+<div class="card"><div class="eyebrow">Design boundary</div><p class="muted">No provider calls or external writes occur in this theme demonstration.</p></div>
+</div></section>
+<p class="muted"><a href="../continuity-search-v0-1/">Day-time source</a> · <a href="../front-porch-v1-0/">Night-time source</a> · <a href="README.md">Register</a></p>
+</main><script>(function(){const b=document.body,d=document.getElementById('day'),n=document.getElementById('night'),e=document.getElementById('example');function set(t){b.dataset.proamTheme=t;d.setAttribute('aria-pressed',String(t==='day-time'));n.setAttribute('aria-pressed',String(t==='night-time'));}d.onclick=()=>set('day-time');n.onclick=()=>set('night-time');e.onclick=()=>e.setAttribute('aria-pressed',String(e.getAttribute('aria-pressed')!=='true'));})();</script></body></html>

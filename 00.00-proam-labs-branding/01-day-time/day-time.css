@@ -1,0 +1,14 @@
+/* Day-time: extracted existing Continuity Search v0.1 palette. Candidate shared tokens. */
+[data-proam-theme="day-time"] {
+  color-scheme: light;
+  --proam-canvas:#f6f5f1;
+  --proam-surface:#ffffff;
+  --proam-surface-soft:#e9f1f7;
+  --proam-ink:#132a42;
+  --proam-muted:#697681;
+  --proam-line:#dfe4e6;
+  --proam-accent:#b68c40;
+  --proam-accent-ink:#132a42;
+  --proam-focus:#b68c40;
+  --proam-grid:rgba(19,42,66,.065);
+}

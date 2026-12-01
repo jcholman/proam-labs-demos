@@ -1,0 +1,1 @@
+Existing Athena, Andreas, Aletheia and Alex marks remain at their original verified source locations. Source-to-approved-master reconciliation is required before copying/replacing any mark. Preserve the user-accepted Athena forward-facing helmet design and existing agent aesthetics.
