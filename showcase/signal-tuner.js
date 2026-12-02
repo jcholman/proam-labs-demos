@@ -1,4 +1,4 @@
-/* Stay Tuned v0.2 — only episode references live here; Descript remains the audio host. */
+/* Stay Tuned v0.3 — six approved audio channels; Descript remains the preview host. */
 (() => {
   'use strict';
   const root = document.getElementById('stay-tuned');
@@ -8,16 +8,19 @@
     {position:0, code:'01', label:'Human Judgment', title:'Building AI to Strengthen Human Judgment',
      note:'How AI can strengthen human judgment while preserving human agency.', duration:'17:04',
      embed:'https://share.descript.com/embed/ymELI444JWB', share:'https://share.descript.com/view/ymELI444JWB'},
-    {position:25, code:'02', label:'Decision Integrity', title:'Decision Integrity When Evidence Changes',
+    {position:20, code:'02', label:'Decision Integrity', title:'Decision Integrity When Evidence Changes',
      note:'When new evidence challenges an earlier decision, how should we respond?', duration:'11:36',
      embed:'https://share.descript.com/embed/y8jR8FlWx79', share:'https://share.descript.com/view/y8jR8FlWx79'},
-    {position:50, code:'03', label:'Undecided Users', title:'Why AI Must Respect Undecided Users',
+    {position:40, code:'03', label:'Undecided Users', title:'Why AI Must Respect Undecided Users',
      note:'The choice to wait — and why trustworthy AI should respect it.', duration:'25:03',
      embed:'https://share.descript.com/embed/bh4rw9XWpwD', share:'https://share.descript.com/view/bh4rw9XWpwD'},
-    {position:75, code:'04', label:'Evidence Ledgers', title:'Why AI Agents Need Evidence Ledgers',
+    {position:60, code:'04', label:'Evidence Ledgers', title:'Why AI Agents Need Evidence Ledgers',
      note:'Evidence, accountability, and the conditions for trusting AI agents.', duration:'23:30',
      embed:'https://share.descript.com/embed/QdcPZ1jsEZV', share:'https://share.descript.com/view/QdcPZ1jsEZV'},
-    {position:100, code:'05', label:'Agent Trust', title:'Fixing AI Bottlenecks with Agent Trust Architecture',
+    {position:80, code:'05', label:'Agent Roles', title:'Why AI Needs Roles, Not RAM',
+     note:'Why AI agents need separated responsibilities, independent checks, and human authority.', duration:'25:43',
+     embed:'https://share.descript.com/embed/v12NJ2d0Wqs', share:'https://share.descript.com/view/v12NJ2d0Wqs'},
+    {position:100, code:'06', label:'Agent Trust', title:'Fixing AI Bottlenecks with Agent Trust Architecture',
      note:'Truth, Trust, Practice, and knowing when a system should hold.', duration:'45:20',
      embed:'https://share.descript.com/embed/AhV3svZ7pmH', share:'https://share.descript.com/view/AhV3svZ7pmH'}
   ];
