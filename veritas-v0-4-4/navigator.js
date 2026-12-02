@@ -14,6 +14,7 @@ var projects=[
 ];
 var selected=null;
 try{var saved=sessionStorage.getItem(navKey);if(projects.some(function(p){return p.id===saved}))selected=saved}catch(_){}
+if(!isAthena){try{var sourceState=JSON.parse(sessionStorage.getItem('proam.athena.usi.preview.state.v0.4.4')||'null');var handoffTitle=sourceState&&sourceState.state&&sourceState.state.source&&sourceState.state.source.title;if(handoffTitle&&(!selected||!projects.some(function(p){return p.id===selected&&p.title===handoffTitle}))){selected=null;sessionStorage.removeItem(navKey)}}catch(_){}}
 host.className='veritas-navigator';
 host.setAttribute('aria-label','Veritas browseable Project Navigator demo');
 host.innerHTML='<div class="veritas-eyebrow">VERITAS · PROJECT NAVIGATOR v0.4.4</div>'+
