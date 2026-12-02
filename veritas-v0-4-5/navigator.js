@@ -67,7 +67,7 @@ if(!projects.some(function(p){return p.id===id}))return;
 if(!isAthena&&selected!==id&&hasDraft()&&!window.confirm('You have local text in this project. Changing projects will leave this tab\'s current draft. Continue?')){list();return;}
 if(!isAthena&&selected!==id){
  // Invalidate old handoff and operation eligibility before reloading into a source-unverified preview.
- try{['proam.athena.usi.preview.handoff.v0.4.5','proam.athena.usi.preview.state.v0.4.5','proam.fieldnote.choice.v0.4.5','proam.fieldnote.continuity-feedback.v0.4.5'].forEach(function(k){sessionStorage.removeItem(k)});sessionStorage.setItem(navKey,id)}
+ try{['proam.athena.usi.preview.handoff.v0.4.5','proam.athena.usi.preview.state.v0.4.5','proam.fieldnote.choice.v0.4.5','proam.fieldnote.continuity-feedback.v0.4.5','proam.veritas.local-fieldnote.v0.4.5'].forEach(function(k){sessionStorage.removeItem(k)});sessionStorage.setItem(navKey,id)}
  catch(_){document.getElementById('veritas-context-note').textContent='Browser tab storage unavailable. Project context was not switched.';list();return}
  location.reload();return;
 }
