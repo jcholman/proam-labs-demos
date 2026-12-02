@@ -39,13 +39,13 @@ function update(){
   b.tabIndex=selected? (b.dataset.hvOption===selected?0:-1):(i===0?0:-1);
  }
  const dec=model.choice(selected,view);
- const remote=dec.kind==='WORK',hasFieldNote=!!(handoff&&handoff.source&&handoff.source.title);
- $('hv-continue').disabled=!selected||remote||(dec.kind==='LOCAL_ONLY'&&!hasFieldNote);
+ const remote=dec.kind==='WORK',canPreserveLocally=!!(handoff?.entry_mode==='BEGIN_NEW'&&handoff?.source?.original_text),hasVerifiedSource=view.sourceReady;
+ $('hv-continue').disabled=!selected||remote||(dec.kind==='LOCAL_ONLY'&&!canPreserveLocally&&!hasVerifiedSource);
  $('hv-continue').textContent=remote?(selected==='CREATE'?'Create Notebook · unavailable':'Add to Notebook · unavailable'):
-  dec.kind==='LOCAL_ONLY'?'Keep my Field Note locally':dec.kind==='READ_ONLY'?'Review this Field Note':'Choose a path';
+  dec.kind==='LOCAL_ONLY'?(hasVerifiedSource?'Keep verified Field Note as-is':'Preserve new observation locally'):dec.kind==='READ_ONLY'?'Review source status':'Choose a path';
  $('hv-choice-explanation').textContent=!selected?'Choose one of four paths. Veritas will handle eligible work inside the application.':
   remote?'This operation is on HOLD: no authenticated Notebook identity, source qualification or authorized execution connection. Veritas cannot perform it here yet.':
-  dec.kind==='LOCAL_ONLY'&&!hasFieldNote?'No Field Note is loaded. Start with Athena before preserving locally.':
+  dec.kind==='LOCAL_ONLY'&&!canPreserveLocally&&!hasVerifiedSource?'Source content is not verified or loaded. A title alone cannot be preserved as a complete Field Note.':
   'Selected one path: '+dec.message;
 }
 function choose(value,focus){
@@ -75,7 +75,8 @@ $('hv-continue').addEventListener('click',()=>{
  if(!selected||dec.kind==='NONE')return;
  if(dec.kind==='WORK'){$('hv-execution-status').textContent='HOLD · Secure Veritas execution is not connected. No Notebook operation occurred.';return}
  if(dec.kind==='LOCAL_ONLY'){
-  if(!handoff?.source?.title){$('hv-execution-status').textContent='No Field Note was loaded; nothing was preserved.';return}
+  if(view.sourceReady){$('hv-execution-status').textContent='Verified preserved Field Note kept as-is. No new copy, Notebook transfer or external operation occurred.';return}
+  if(!(handoff?.entry_mode==='BEGIN_NEW'&&handoff?.source?.original_text)){$('hv-execution-status').textContent='A thread title alone is not a Field Note. No new content was preserved.';return}
   const record={schema:'proam.veritas.fieldnote-local/v0.4.5',title:handoff.source.title,
    source:handoff.source,recordedAt:new Date().toISOString(),
    sourceCoverage:view.coverage.state,notebook:'NOT_EXECUTED',storage:'BROWSER_TAB_ONLY'};
