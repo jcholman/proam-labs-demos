@@ -1,0 +1,18 @@
+'use strict';
+const test=require('node:test'),assert=require('node:assert/strict'),api=require('./field-note.js');
+const title='Synthetic Neighborhood Notes';
+const source={status:'LOADED',preservation:'PASS',coverage:'PARTIAL',receiptRef:'synthetic-source',sourceFingerprint:'synthetic-hash',exceptions:['Images represented by references']};
+const packet={source:{title},resolution:{source,notebook:{status:'HOLD',code:'NO_ADAPTER'}}};
+test('title alone is not a qualified source',()=>assert.equal(api.state({source:{title}}).sourceReady,false));
+test('qualified source is ready even when Notebook is not',()=>{const x=api.state(packet);assert.equal(x.sourceReady,true);assert.equal(x.notebookReady,false)});
+test('PARTIAL is explained for human purpose',()=>assert.match(api.state(packet).coverage.explanation,/exact quotations/));
+test('PARTIAL preserves actual exception',()=>assert.equal(api.state(packet).coverage.exceptions.length,1));
+test('disconnected source is not falsely called complete',()=>assert.equal(api.state({source:{title}}).coverage.state,'NOT CHECKED'));
+test('NOT VERIFIED does not imply missing content',()=>assert.match(api.coverage({...source,coverage:'NOT_VERIFIED'}).explanation,/does not mean information is missing/));
+test('source readback without receipt is not ready',()=>{const x=api.state({source:{title},resolution:{source:{...source,receiptRef:''}}});assert.equal(x.sourceReady,false)});
+test('Notebook READY does not mean transferred',()=>{const x=api.state({source:{title},resolution:{source,notebook:{status:'READY',receiptRef:'nbreceipt',mode:'IMPORT_ONE'}}});assert.equal(x.rows[7].status,'NOT EXECUTED')});
+test('preserve-only has no remote operation',()=>assert.equal(api.choice('PRESERVE',api.state(packet)).kind,'LOCAL_ONLY'));
+test('review is read-only',()=>assert.equal(api.choice('REVIEW',api.state(packet)).kind,'READ_ONLY'));
+test('new Notebook has distinct operation',()=>assert.equal(api.choice('CREATE',api.state(packet)).operation,'CREATE_NEW_NOTEBOOK'));
+test('add-existing has distinct operation',()=>assert.equal(api.choice('ADD',api.state(packet)).operation,'ADD_TO_EXISTING_NOTEBOOK'));
+test('no choice is inert',()=>assert.equal(api.choice(null,api.state(packet)).kind,'NONE'));
