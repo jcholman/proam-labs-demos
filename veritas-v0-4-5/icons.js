@@ -1,4 +1,4 @@
-/* Lucide Icons v0.456.0 — bundled source shapes; MIT license, https://lucide.dev/license.
+/* Lucide Icons v0.456.0 — bundled source shapes; ISC license (Feather-derived portions MIT), https://lucide.dev/license.
  * Canonical proAM mapping: 00.00-proam-labs-branding/04-iconography/icon-map.json
  * Icon+text, never a substitute for evidence status.
  */
