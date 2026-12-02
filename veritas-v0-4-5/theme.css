@@ -101,3 +101,12 @@ html[data-proam-theme="day"] #hv-workbench pre,html[data-proam-theme="day"] #hv-
 .veritas-navigator .veritas-select-group{order:1}
 .veritas-navigator .veritas-search-group{order:2}
 .veritas-navigator .veritas-controls{display:flex;flex-direction:column}
+
+/* Orientation tax: concise facts first, explanations only when requested. */
+#hv-workbench .hv-fact-short{font-size:.78rem;color:#bfd3dd;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hv-workbench .hv-fact-explanation{margin:6px 0 0!important;padding:3px 0!important;border:0!important;background:transparent!important;width:100%}
+#hv-workbench .hv-fact-explanation summary{font-size:.72rem;cursor:pointer;color:#a4e7db;font-weight:650}
+#hv-workbench .hv-fact-explanation p{font-size:.74rem;line-height:1.48;margin:7px 0 0!important;color:#c5d8df!important}
+html[data-proam-theme="day"] #hv-workbench .hv-fact-short{color:#456073!important}
+html[data-proam-theme="day"] #hv-workbench .hv-fact-explanation summary{color:#75572b!important}
+html[data-proam-theme="day"] #hv-workbench .hv-fact-explanation p{color:#334d61!important}
