@@ -1,0 +1,15 @@
+/* Lucide Icons v0.456.0 — bundled source shapes; ISC license (Feather-derived portions MIT), https://lucide.dev/license.
+ * Canonical proAM mapping: 00.00-proam-labs-branding/04-iconography/icon-map.json
+ * Icon+text, never a substitute for evidence status.
+ */
+(function(){'use strict';
+const shapes={"book-plus":"<path d=\"M12 7v6\" />\n  <path d=\"M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20\" />\n  <path d=\"M9 10h6\" />","library":"<path d=\"m16 6 4 14\" />\n  <path d=\"M12 6v14\" />\n  <path d=\"M8 8v12\" />\n  <path d=\"M4 4v16\" />","archive":"<rect width=\"20\" height=\"5\" x=\"2\" y=\"3\" rx=\"1\" />\n  <path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8\" />\n  <path d=\"M10 12h4\" />","file-search":"<path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />\n  <path d=\"M4.268 21a2 2 0 0 0 1.727 1H18a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v3\" />\n  <path d=\"m9 18-1.5-1.5\" />\n  <circle cx=\"5\" cy=\"14\" r=\"3\" />","messages-square":"<path d=\"M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z\" />\n  <path d=\"M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1\" />","notebook-pen":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" />\n  <path d=\"M2 6h4\" />\n  <path d=\"M2 10h4\" />\n  <path d=\"M2 14h4\" />\n  <path d=\"M2 18h4\" />\n  <path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />","file-check-2":"<path d=\"M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4\" />\n  <path d=\"M14 2v4a2 2 0 0 0 2 2h4\" />\n  <path d=\"m3 15 2 2 4-4\" />","file-warning":"<path d=\"M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z\" />\n  <path d=\"M12 9v4\" />\n  <path d=\"M12 17h.01\" />","book-open-check":"<path d=\"M12 21V7\" />\n  <path d=\"m16 12 2 2 4-4\" />\n  <path d=\"M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3\" />"};
+const choiceNames={CREATE:'book-plus',ADD:'library',PRESERVE:'archive',REVIEW:'file-search'};
+const statusNames=['messages-square','notebook-pen','archive','file-check-2','file-warning','book-open-check','library','book-open-check'];
+function icon(name){if(!Object.prototype.hasOwnProperty.call(shapes,name))return null;const box=document.createElement('span');box.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" class="veritas-lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+shapes[name]+'</svg>';return box.firstElementChild}
+function apply(){document.querySelectorAll('#hv-facts .hv-fact').forEach((item,index)=>{let label=item.querySelector('small');if(!label||label.querySelector('svg'))return;const svg=icon(statusNames[index]);if(svg)label.prepend(svg)});
+ document.querySelectorAll('.hv-option[data-hv-option]').forEach(item=>{if(item.querySelector('svg'))return;const svg=icon(choiceNames[item.dataset.hvOption]);if(svg)item.prepend(svg)});
+}
+window.PROAM_V45_ICON={icon,apply};
+apply();
+}());

@@ -8,6 +8,12 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## NEW · Veritas / Athena / POS-Lite v0.4.5 — Browse-First Navigator + Direct-Action Review
+
+[**Start with Athena v0.4.5**](https://jcholman.github.io/proam-labs-demos/athena-unified-intake-v0-4-5/) · [**Open POS-Lite v0.4.5 directly**](https://jcholman.github.io/proam-labs-demos/pos-lite-unified-intake-v0-4-5/) · [**v0.4.5 review guide**](./pos-lite-unified-intake-v0-4-5/README.md)
+
+**PUBLIC FRONTEND REVIEW CANDIDATE · NOT LIVE PROVIDER INTEGRATION.** Preserves earlier v0.4.3 and v0.4.4 routes, including the accepted **Day-time / Night-time** theme toggle and the four Field Note choices. Refines the Veritas Project Navigator with a **Parent Project dropdown first**, optional search underneath, and **newest-first ordering of fictional demo folders**. Adds recognizable **Lucide icons** and more concise two-column status cards, retaining expandable evidence explanations and **What might be missing?**. Removes the prompt-copy/ChatGPT Work handoff panel: eligible local Review/Preserve actions occur inside the interface, while Notebook create/add remain clearly **HOLD** until authenticated, qualified execution exists. No actual Drive projects or images are retrieved; independent human mobile/visual acceptance remains pending.
+
 ## NEW · Veritas / Athena / POS-Lite v0.4.4 — Project Navigator + Day-time / Night-time
 
 [**Start with Athena v0.4.4**](https://jcholman.github.io/proam-labs-demos/athena-unified-intake-v0-4-4/) · [**Open POS-Lite v0.4.4 directly**](https://jcholman.github.io/proam-labs-demos/pos-lite-unified-intake-v0-4-4/) · [**v0.4.4 review and acceptance guide**](./pos-lite-unified-intake-v0-4-4/README.md)

@@ -1,0 +1,112 @@
+/* Veritas v0.4.5 visual layer. Preserves the inherited v0.4.3 Night-time layout. */
+/* Theme controls presentation only. No qualified state, authorization, or receipt is modified. */
+:root{--proam-v44-focus:#64ffda}
+header .head{flex-wrap:wrap}
+header .head .veritas-theme-control{margin-left:auto}
+.veritas-theme-control{display:inline-flex;align-items:center;gap:5px;background:rgba(8,28,41,.92);border:1px solid #5e8a96;color:#eff9fb;padding:8px 11px;border-radius:10px;font:700 .78rem/1.3 system-ui,sans-serif;cursor:pointer;min-height:38px;white-space:nowrap}
+.veritas-theme-control:focus-visible{outline:3px solid #64ffda;outline-offset:3px}
+.veritas-theme-control:hover{border-color:#64ffda}
+.veritas-theme-mode{font-size:.72rem;opacity:.9;white-space:nowrap}
+#dev-controls .veritas-theme-control{font-size:.7rem;min-height:33px;padding:5px 8px}
+#dev-controls{flex-wrap:wrap;justify-content:flex-end;max-width:calc(100vw - 28px)}
+/* Shared Project Navigator styling: no positional changes to inherited 2x2 quadrant layout. */
+.veritas-navigator{margin:14px 0;padding:14px;border:1px solid #476f7d;border-radius:12px;background:linear-gradient(135deg,rgba(15,51,66,.95),rgba(7,28,43,.92));color:#edf8fa;text-align:left;min-width:0}
+.veritas-navigator h3{margin:0 0 5px!important;border:0!important;padding:0!important;color:#d8fff2!important;font-size:1rem}
+.veritas-navigator .veritas-eyebrow{font-size:.69rem;letter-spacing:.1em;font-weight:800;color:#7aead2;text-transform:uppercase;margin:0 0 7px}
+.veritas-navigator label{display:block;margin:9px 0 4px;font-size:.77rem;font-weight:700;color:#e9f4f8}
+.veritas-navigator select,.veritas-navigator input{width:100%!important;min-height:43px!important;max-width:100%;border-radius:8px!important;border:1px solid #598994!important;background:#092635!important;color:#fff!important;padding:8px 11px!important;font:inherit!important;box-sizing:border-box}
+.veritas-navigator select:focus-visible,.veritas-navigator input:focus-visible,.veritas-navigator button:focus-visible{outline:3px solid #64ffda;outline-offset:2px}
+.veritas-navigator .veritas-disclosure{font-size:.75rem;color:#bdccd7;margin:6px 0}
+.veritas-navigator .veritas-summary{display:grid;grid-template-columns:120px minmax(0,1fr);gap:12px;margin-top:12px;align-items:start}
+.veritas-navigator .veritas-image{display:flex;align-items:center;justify-content:center;border:1px solid #507385;border-radius:9px;min-height:80px;overflow:hidden;background:#0a2433;cursor:default}
+.veritas-navigator .veritas-image img{display:block;width:100%;height:auto;cursor:zoom-in}
+.veritas-navigator .veritas-placeholder{font-size:.73rem;text-align:center;color:#cadce2;padding:10px}
+.veritas-navigator .veritas-summary strong{display:block;color:#fff;font-size:.93rem;line-height:1.28}
+.veritas-navigator .veritas-desc{margin:6px 0!important;color:#d4e4ec!important;font-size:.83rem!important;line-height:1.52!important}
+.veritas-navigator .veritas-state{margin:6px 0!important;color:#e8ce99!important;font-size:.76rem!important;font-weight:700}
+.veritas-navigator .veritas-asset{display:block;color:#bdcfd9;font-size:.73rem}
+.veritas-navigator .veritas-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.veritas-navigator button{border:1px solid #6b8f9c;background:#133c4e;color:#fff;border-radius:8px;padding:7px 9px;min-height:35px;font-size:.75rem;cursor:pointer}
+.veritas-navigator button[hidden]{display:none}
+.veritas-preview-dialog{max-width:min(850px,94vw);background:#0a2636;color:#e9f6fa;border:1px solid #628b97;border-radius:12px;padding:16px}
+.veritas-preview-dialog::backdrop{background:#000b}
+.veritas-preview-dialog img{width:100%;max-height:68vh;object-fit:contain}
+.veritas-preview-dialog button{padding:8px 14px}
+.veritas-preview-dialog p{font-size:.82rem;color:#c4d9e2}
+#usi-existing-panel .veritas-navigator{margin:8px 0 14px;padding:10px}
+#usi-existing-panel .veritas-navigator p{margin:5px 0!important}
+#usi-existing-panel .veritas-navigator h3{font-size:.9rem}
+/* Day-time: Continuity Search's paper/white, navy, gold vocabulary. Night-time = inherited Satin Navy. */
+html[data-proam-theme="day"]{color-scheme:light;--proam-v44-focus:#8a6a32}
+html[data-proam-theme="day"] body{background:radial-gradient(circle at 50% -8%,#fffdf4,#f4efe5 70%)!important;color:#173245!important}
+html[data-proam-theme="day"] header{background:#f8f4e9!important;border-color:#cab88f!important;color:#173245!important}
+html[data-proam-theme="day"] .brand strong,html[data-proam-theme="day"] header strong,html[data-proam-theme="day"] .intro h1{color:#173245!important}
+html[data-proam-theme="day"] .brand small,html[data-proam-theme="day"] .intro p{color:#476176!important}
+html[data-proam-theme="day"] .eyebrow{color:#8a6a32!important}
+html[data-proam-theme="day"] .card{background:linear-gradient(150deg,#fffdf8,#f3eee4)!important;color:#173245!important;border-color:#caba95!important;box-shadow:0 7px 20px #423a2b16}
+html[data-proam-theme="day"] .card h2,html[data-proam-theme="day"] .card h3{color:#173245!important}
+html[data-proam-theme="day"] .hint,html[data-proam-theme="day"] .small,html[data-proam-theme="day"] footer,html[data-proam-theme="day"] .card p{color:#496074!important}
+html[data-proam-theme="day"] .notice{background:#fff5da!important;color:#3b3630!important;border-left-color:#a77b3d!important}
+html[data-proam-theme="day"] .hv-fact,html[data-proam-theme="day"] .hv-facts>div,html[data-proam-theme="day"] .result,html[data-proam-theme="day"] .mode,html[data-proam-theme="day"] .usi-zone,html[data-proam-theme="day"] .history-item{background:#fffaf0!important;border-color:#c9b890!important;color:#173245!important}
+html[data-proam-theme="day"] #hv-workbench .hv-fact strong,html[data-proam-theme="day"] .result strong,html[data-proam-theme="day"] .mode h3{color:#173245!important}
+html[data-proam-theme="day"] #hv-workbench .hv-fact .hv-detail,html[data-proam-theme="day"] #hv-workbench .hv-facts small{color:#4b6171!important}
+html[data-proam-theme="day"] #hv-workbench .hv-option{background:#fffaf1!important;border-color:#bcac89!important;color:#173245!important}
+html[data-proam-theme="day"] #hv-workbench .hv-option span{color:#4c6172!important}
+html[data-proam-theme="day"] #hv-workbench .hv-option:hover:not(:disabled){background:#ffefcc!important;box-shadow:0 0 0 1px #bd9658,inset 0 0 8px #ffe2b0!important;transform:translateY(-1px)}
+html[data-proam-theme="day"] #hv-workbench .hv-option[aria-checked="true"]{background:#f4e3bf!important;outline:2px solid #967037!important;border-color:#987038!important;box-shadow:0 0 12px #bba16b6b!important}
+html[data-proam-theme="day"] #hv-workbench .hv-option[aria-checked="true"]::after{color:#785021!important}
+html[data-proam-theme="day"] #hv-workbench .hv-option:focus-visible{outline:3px solid #8a6a32!important}
+html[data-proam-theme="day"] button.primary{background:#8a6a32!important;border-color:#8a6a32!important;color:#fff!important}
+html[data-proam-theme="day"] .chip{color:#173245!important;border-color:#b9a77f!important}
+html[data-proam-theme="day"] #hv-workbench a,html[data-proam-theme="day"] a{color:#315a7c}
+html[data-proam-theme="day"] #hv-workbench select,html[data-proam-theme="day"] #hv-workbench input,html[data-proam-theme="day"] textarea{background:#fffdf7!important;color:#173245!important;border-color:#a79a7f!important}
+html[data-proam-theme="day"] .veritas-theme-control{background:#fff9e9!important;color:#173245!important;border-color:#967035!important}
+html[data-proam-theme="day"] .veritas-theme-control:focus-visible{outline-color:#8a6a32}
+html[data-proam-theme="day"] .veritas-navigator{background:linear-gradient(135deg,#fcf9ef,#f3e9d6)!important;border-color:#b9a077!important;color:#173245!important}
+html[data-proam-theme="day"] .veritas-navigator .veritas-eyebrow,html[data-proam-theme="day"] .veritas-navigator h3{color:#8a6a32!important}
+html[data-proam-theme="day"] .veritas-navigator label,html[data-proam-theme="day"] .veritas-navigator .veritas-summary strong{color:#173245!important}
+html[data-proam-theme="day"] .veritas-navigator .veritas-desc,html[data-proam-theme="day"] .veritas-navigator .veritas-disclosure,html[data-proam-theme="day"] .veritas-navigator .veritas-asset{color:#455d70!important}
+html[data-proam-theme="day"] .veritas-navigator .veritas-state{color:#805b28!important}
+html[data-proam-theme="day"] .veritas-navigator select,html[data-proam-theme="day"] .veritas-navigator input{background:#fffdf8!important;color:#173245!important;border-color:#b99b65!important}
+html[data-proam-theme="day"] .veritas-navigator button{background:#e3d3ab;color:#1d3647;border-color:#a58b5d}
+html[data-proam-theme="day"] .veritas-navigator .veritas-image{background:#f2ebd9;border-color:#bda779}
+html[data-proam-theme="day"] #app-container{background:#f6f1e7!important}
+html[data-proam-theme="day"] #app-container #ui-stage h1{color:#193347!important}
+html[data-proam-theme="day"] #app-container #ui-stage .subtitle{color:#4a6073!important}
+html[data-proam-theme="day"] #usi-entry,html[data-proam-theme="day"] #usi-existing-panel{background:rgba(255,253,245,.96)!important;border-color:#c6ac7d!important;color:#173245!important}
+html[data-proam-theme="day"] #usi-entry .usi-eyebrow,html[data-proam-theme="day"] #usi-existing-panel .usi-eyebrow,html[data-proam-theme="day"] #usi-existing-panel h2{color:#8a6a32!important}
+html[data-proam-theme="day"] #usi-entry p,html[data-proam-theme="day"] #usi-existing-panel p{color:#43576a!important}
+html[data-proam-theme="day"] .usi-choice{background:#f4ecda!important;color:#203949!important;border-color:#beaa80!important}
+html[data-proam-theme="day"] .usi-choice.is-active{background:#e6d4a7!important;color:#18364a!important;border-color:#937035!important}
+html[data-proam-theme="day"] #usi-existing-panel .hv-entry label{color:#203949!important}
+html[data-proam-theme="day"] #usi-existing-panel .hv-entry input{background:#fffdf8!important;color:#173245!important;border-color:#ae956d!important}
+html[data-proam-theme="day"] #dev-controls{background:#f3eadbd9!important;border-color:#c1a978!important}
+html[data-proam-theme="day"] .dev-btn{color:#244254!important;border-color:#9c8c70!important}
+html[data-proam-theme="day"] #athena-brand .athena-header-copy,html[data-proam-theme="day"] #athena-brand .athena-name{color:#193749!important}
+html[data-proam-theme="day"] .athena-copy{background:#8a6a32!important;color:#fff!important}
+@media(max-width:560px){#dev-controls{gap:3px;padding:5px;top:7px;right:7px}#dev-controls .dev-btn{font-size:.58rem;padding:5px}.veritas-navigator .veritas-summary{grid-template-columns:98px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#hv-workbench .hv-option{transition:none!important}}
+
+/* v0.4.5 — icon-first orientation in inherited two-column facts and choice cards. */
+#hv-workbench .hv-fact small{display:flex;align-items:center;gap:8px;font-size:.79rem;font-weight:650}
+#hv-workbench .veritas-lucide{display:inline-block;width:21px;height:21px;flex:0 0 21px;color:#8eeadb}
+#hv-workbench .hv-option .veritas-lucide{width:26px;height:26px;flex-basis:26px}
+#hv-workbench .hv-option strong{margin-top:2px}
+html[data-proam-theme="day"] #hv-workbench .veritas-lucide{color:#8a6a32!important}
+/* Day-time source / code panels must remain readable even when expanded. */
+html[data-proam-theme="day"] #hv-workbench pre,html[data-proam-theme="day"] #hv-workbench code,html[data-proam-theme="day"] .card pre,html[data-proam-theme="day"] .card code{
+ color:#1b3546!important;background:#fff9ec!important;border:1px solid #c5ad7f!important;white-space:pre-wrap;overflow-wrap:anywhere
+}
+/* Keep dropdown first in the navigation flow. */
+.veritas-navigator .veritas-select-group{order:1}
+.veritas-navigator .veritas-search-group{order:2}
+.veritas-navigator .veritas-controls{display:flex;flex-direction:column}
+
+/* Orientation tax: concise facts first, explanations only when requested. */
+#hv-workbench .hv-fact-short{font-size:.78rem;color:#bfd3dd;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hv-workbench .hv-fact-explanation{margin:6px 0 0!important;padding:3px 0!important;border:0!important;background:transparent!important;width:100%}
+#hv-workbench .hv-fact-explanation summary{font-size:.72rem;cursor:pointer;color:#a4e7db;font-weight:650}
+#hv-workbench .hv-fact-explanation p{font-size:.74rem;line-height:1.48;margin:7px 0 0!important;color:#c5d8df!important}
+html[data-proam-theme="day"] #hv-workbench .hv-fact-short{color:#456073!important}
+html[data-proam-theme="day"] #hv-workbench .hv-fact-explanation summary{color:#75572b!important}
+html[data-proam-theme="day"] #hv-workbench .hv-fact-explanation p{color:#334d61!important}
