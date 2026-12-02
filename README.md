@@ -8,6 +8,14 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## NEW · Veritas / Athena / POS-Lite v0.4.4 — Project Navigator + Day-time / Night-time
+
+[**Start with Athena v0.4.4**](https://jcholman.github.io/proam-labs-demos/athena-unified-intake-v0-4-4/) · [**Open POS-Lite v0.4.4 directly**](https://jcholman.github.io/proam-labs-demos/pos-lite-unified-intake-v0-4-4/) · [**v0.4.4 review and acceptance guide**](./pos-lite-unified-intake-v0-4-4/README.md)
+
+**PUBLIC FRONTEND REVIEW CANDIDATE · NOT LIVE ACCOUNT INTEGRATION.** Preserves the accepted **v0.4.3** Athena Front Porch, two-column Field Note workbench, four mutually exclusive Notebook/Field Note choices and status boundaries **without overwriting v0.4.3**. Introduces a **browseable Parent Project dropdown** (no title/search recall required), optional search, description/status preview, optional synthetic banner preview, and a **top-right Day-time / Night-time CSS theme toggle**. Night-time Satin Navy remains the default; Day-time uses paper/white, navy and gold. The list contains **fictional demo folders, not a scan of your private Drive folders**. No private source or image, Supabase/CFP-01 authentication, Gemini Notebook operation, audio or Work execution is connected. Human visual and mobile acceptance pending.
+
+
+
 ## Athena — Real Extract Continuation v0.3 · Work With the Actual Conversation
 
 [**Start with Athena v0.3**](https://jcholman.github.io/proam-labs-demos/athena-unified-intake-v0-3/) · [**Continue the actual CFP Extract in POS-Lite v0.3**](https://jcholman.github.io/proam-labs-demos/pos-lite-unified-intake-v0-3/)
