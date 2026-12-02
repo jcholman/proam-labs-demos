@@ -96,7 +96,8 @@ function fillList(){
  $('project-select').replaceChildren();
  if(!found.length){var empty=document.createElement('option');empty.value='';empty.textContent='No matching example projects';$('project-select').append(empty);$('project-select').disabled=true}
  else{found.forEach(function(p){var opt=document.createElement('option');opt.value=p.id;opt.textContent=p.name;$('project-select').append(opt)});$('project-select').disabled=false}
- if(found.length&&!found.some(function(p){return p.id===chosen})){var hint=document.createElement('option');hint.value='';hint.textContent='Choose a matching project';hint.selected=true;$('project-select').insertBefore(hint,$('project-select').firstChild)}\n $('project-select').value=found.some(function(p){return p.id===chosen})?chosen:'';
+ if(found.length&&!found.some(function(p){return p.id===chosen})){var hint=document.createElement('option');hint.value='';hint.textContent='Choose a matching project';hint.selected=true;$('project-select').insertBefore(hint,$('project-select').firstChild)}
+ $('project-select').value=found.some(function(p){return p.id===chosen})?chosen:'';
  $('inventory-hint').textContent='Synthetic preview only · '+found.length+' of '+examples.length+' example folders shown · no provider connection';
 }
 function paint(){
