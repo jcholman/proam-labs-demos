@@ -5,9 +5,14 @@ let handoff=null;
 try{handoff=JSON.parse(sessionStorage.getItem('proam.athena.usi.preview.state.v0.4.5')||'null')?.state}catch(_){}
 const view=model.state(handoff);
 for(const r of view.rows){
- const box=document.createElement('div'),label=document.createElement('small'),value=document.createElement('strong'),note=document.createElement('p');
- box.className='hv-fact';box.dataset.state=r.status;label.textContent=r.name;value.textContent=r.status+' · '+r.value;
- note.className='hv-detail';note.textContent=r.explanation;box.append(label,value,note);$('hv-facts').append(box);
+ const box=document.createElement('div'),label=document.createElement('small'),value=document.createElement('strong'),
+  short=document.createElement('span'),details=document.createElement('details'),summary=document.createElement('summary'),note=document.createElement('p');
+ box.className='hv-fact';box.dataset.state=r.status;
+ label.textContent=r.name;
+ value.textContent=r.status+(r.name==='Conversation'?' · '+r.value:'');
+ short.className='hv-fact-short';short.textContent=r.name==='Conversation'?'':r.value;
+ details.className='hv-fact-explanation';summary.textContent='Why this status?';note.className='hv-detail';note.textContent=r.explanation;
+ details.append(summary,note);box.append(label,value,short,details);$('hv-facts').append(box);
 }
 $('hv-status').textContent=view.title?'Thread LOADED: '+view.title+'. Field Note '+(view.sourceReady?'source READY.':'source not verified here.')+' Notebook '+(view.notebookReady?'destination READY.':'destination not checked.'):'No conversation selected. Return to Athena.';
 $('hv-coverage-title').textContent=view.coverage.title;
