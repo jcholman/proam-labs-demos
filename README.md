@@ -8,6 +8,12 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## NEW · Genesis v0.4.5 — Non-Destructive Import & Merge (Review Demo)
+
+[**Open the Fixed Genesis Workbench — Import & Merge Preview**](https://jcholman.github.io/proam-labs-demos/genesis-merge-preview/) · [**Open the current Genesis Workbench**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**Review implementation PR #67**](https://github.com/jcholman/proam-labs-demos/pull/67)
+
+**PUBLIC BROWSER-LOCAL REVIEW CANDIDATE — NOT CLOUD SYNC.** Import a mobile JSON export without replacing existing desktop canvases. Preserve divergent same-ID canvases as separate versions, inspect older locally saved canvases, and use guarded **Undo Last Import** with pre-import backups. The preview uses separate browser storage and does not modify the current Genesis workbench. Automated cross-device synchronization, independent live acceptance, and private cloud storage are **not yet implemented**. Use non-sensitive test content.
+
 ## NEW · Veritas / Athena / POS-Lite v0.4.5 — Browse-First Navigator + Direct-Action Review
 
 [**Start with Athena v0.4.5**](https://jcholman.github.io/proam-labs-demos/athena-unified-intake-v0-4-5/) · [**Open POS-Lite v0.4.5 directly**](https://jcholman.github.io/proam-labs-demos/pos-lite-unified-intake-v0-4-5/) · [**v0.4.5 review guide**](./pos-lite-unified-intake-v0-4-5/README.md)
