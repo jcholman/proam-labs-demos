@@ -90,5 +90,66 @@
     validate(result);
     return {document:result,summary};
   }
-  return {SCHEMA,canonical,fingerprint,validate,preview,merge};
+
+  // Stage a recoverable pre-import image before writing any merged library data.
+  function commit(storage, config) {
+    const {key,pointerKey,backupPrefix,current,next}=config;
+    validate(current);validate(next);
+    const stored=storage.getItem(key);
+    if(stored && canonical(JSON.parse(stored))!==canonical(current)) throw new Error("Workbench changed in another tab; reload before importing");
+    const before=stored||JSON.stringify(current);
+    const backupKey=backupPrefix+Date.now()+"-"+fingerprint(current).slice(0,8);
+    const previousPointer=storage.getItem(pointerKey);
+    // Backup failure is fail-closed: the active library hasn't been touched.
+    storage.setItem(backupKey,before);
+    let applied=false;
+    try {
+      const serial=JSON.stringify(next);
+      storage.setItem(key,serial);applied=true;
+      const readback=storage.getItem(key);
+      if(!readback||canonical(JSON.parse(readback))!==canonical(next)) throw new Error("Merged library readback mismatch");
+      storage.setItem(pointerKey,JSON.stringify({backupKey,afterFingerprint:fingerprint(next),at:new Date().toISOString()}));
+      return {backupKey,readback:true};
+    } catch(err) {
+      try {
+        if(applied) {
+          if(stored===null) storage.removeItem(key);
+          else storage.setItem(key,stored);
+        }
+        if(previousPointer===null) storage.removeItem(pointerKey);
+        else storage.setItem(pointerKey,previousPointer);
+      } catch(rollbackError) {
+        throw new Error("Import failed; rollback also failed. Recover from "+backupKey+". "+rollbackError.message);
+      }
+      throw new Error("Import aborted and prior browser library retained. "+err.message);
+    }
+  }
+  function undoImport(storage,config) {
+    const {key,pointerKey,backupPrefix,current}=config;
+    const raw=storage.getItem(pointerKey);
+    if(!raw) throw new Error("No recent import transaction to undo");
+    const pointer=JSON.parse(raw);
+    const after=storage.getItem(key);
+    if(!after || fingerprint(JSON.parse(after))!==pointer.afterFingerprint || canonical(JSON.parse(after))!==canonical(current)) {
+      throw new Error("Workbench changed after import; export your work and reconcile rather than undo");
+    }
+    const before=storage.getItem(pointer.backupKey);
+    if(!before) throw new Error("Pre-import backup unavailable");
+    const restored=JSON.parse(before);validate(restored);
+    const currentBackup=backupPrefix+"pre-undo-"+Date.now()+"-"+fingerprint(current).slice(0,8);
+    // Keep a second recovery point before removing any imported work.
+    storage.setItem(currentBackup,after);
+    try {
+      storage.setItem(key,before);
+      if(canonical(JSON.parse(storage.getItem(key)))!==canonical(restored)) throw new Error("Restore readback failed");
+      storage.removeItem(pointerKey);
+      return {restored,backupOfImported:currentBackup};
+    }catch(err) {
+      try {storage.setItem(key,after);storage.setItem(pointerKey,raw);} catch(e) {
+        throw new Error("Undo failed and rollback failed; recovery backup: "+currentBackup);
+      }
+      throw new Error("Undo aborted and imported library retained. "+err.message);
+    }
+  }
+  return {SCHEMA,canonical,fingerprint,validate,preview,merge,commit,undoImport};
 });
