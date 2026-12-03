@@ -1068,7 +1068,7 @@
             sessionStorage.setItem('proam.genesis.frontPorch.handoff.v0.1',JSON.stringify(packet));
             const stored=JSON.parse(sessionStorage.getItem('proam.genesis.frontPorch.handoff.v0.1')||'null');
             if(stored?.text!==packet.text)throw new Error('Handoff readback failed');
-            window.location.assign('../genesis-v0-4-3/');
+            window.location.assign('../genesis/');
           }catch(error){
             status.textContent='Local handoff unavailable. Use Copy observation and paste it into a Genesis glass context brick.';
           }
