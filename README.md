@@ -8,6 +8,12 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## Athena Front Porch → Genesis — Integrated Handoff Demo
+
+[**Open Athena Front Porch + Genesis (Integrated)**](https://jcholman.github.io/proam-labs-demos/athena-to-genesis-v0-3/) · [**Open Genesis Workbench**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**Open Genesis Import & Merge Preview**](https://jcholman.github.io/proam-labs-demos/genesis-merge-preview/)
+
+**BROWSER-LOCAL INTEGRATION CANDIDATE.** Start with a thought in Athena's Front Porch, select **Continue in Genesis · Workbench**, and review the proposed same-browser handoff in Genesis. The handoff uses short-lived \`sessionStorage\` (15-minute freshness), not authenticated cross-device persistence or a live AI model. **The current integrated handoff opens the permanent \`/genesis/\` workbench, not the separate Import & Merge preview.** The safe JSON Import & Merge correction is available in the separately linked preview pending acceptance.
+
 ## NEW · Genesis v0.4.5 — Non-Destructive Import & Merge (Review Demo)
 
 [**Open the Fixed Genesis Workbench — Import & Merge Preview**](https://jcholman.github.io/proam-labs-demos/genesis-merge-preview/) · [**Open the current Genesis Workbench**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**Review implementation PR #67**](https://github.com/jcholman/proam-labs-demos/pull/67)
