@@ -16,4 +16,41 @@ test("Preview exposes new and conflicting counts without mutation",()=>{const b=
 test("Existing and incoming event histories survive, duplicates deduplicated",()=>{const b=doc(canvas("A")),i=doc(canvas("B"));b.events=[{type:"SOURCE",id:"1"}];i.events=[{type:"SOURCE",id:"1"},{type:"SOURCE",id:"2"}];const r=merge(b,i).document;assert.equal(r.events.filter(x=>x.type==="SOURCE").length,2);});
 test("Round trip JSON retains inventory and source identities",()=>{const r=merge(doc(canvas("A")),doc(canvas("B"))).document;const copy=JSON.parse(JSON.stringify(r));validate(copy);assert.deepEqual(copy.canvases.map(c=>c.id),["A","B"]);assert.equal(fingerprint(r),fingerprint(copy));});
 test("Conflicting imported edges remain valid in separate canvas namespace",()=>{const a=canvas("A","first"),b=canvas("A","second");b.nodes.push({id:"n2",position:{x:2,y:3},size:{w:3,h:4},revisions:[]});b.edges=[{id:"e1",from:"n1",to:"n2"}];const r=merge(doc(a),doc(b)).document;validate(r);assert.equal(r.canvases[1].edges[0].to,"n2");});
+function browserStorage(initial,failOnKey){
+  const values=new Map(initial||[]);
+  return {getItem:k=>values.has(k)?values.get(k):null,setItem:(k,v)=>{if(k===failOnKey)throw Error("SIMULATED_STORAGE_FAILURE");values.set(k,v)},removeItem:k=>values.delete(k)};
+}
+const tx={key:"live",pointerKey:"lastImport",backupPrefix:"backups/"};
+test("Transaction creates pre-import backup and verifies merged readback",()=>{
+  const before=doc(canvas("A")),after=merge(before,doc(canvas("B"))).document;
+  const storage=browserStorage([["live",JSON.stringify(before)]]);
+  const receipt=require("./merge.js").commit(storage,{...tx,current:before,next:after});
+  assert.equal(receipt.readback,true);
+  assert.equal(JSON.parse(storage.getItem("live")).canvases.length,2);
+  assert.equal(storage.getItem(receipt.backupKey),JSON.stringify(before));
+});
+test("Rollback on quota failure preserves live library",()=>{
+  const before=doc(canvas("A")),after=merge(before,doc(canvas("B"))).document;
+  const storage=browserStorage([["live",JSON.stringify(before)]],"live");
+  assert.throws(()=>require("./merge.js").commit(storage,{...tx,current:before,next:after}));
+  assert.equal(storage.getItem("live"),JSON.stringify(before));
+});
+test("Undo restores pre-import library while backing up imported state",()=>{
+  const before=doc(canvas("A")),after=merge(before,doc(canvas("B"))).document;
+  const storage=browserStorage([["live",JSON.stringify(before)]]);
+  require("./merge.js").commit(storage,{...tx,current:before,next:after});
+  const result=require("./merge.js").undoImport(storage,{...tx,current:after});
+  assert.deepEqual(result.restored,before);
+  assert.equal(JSON.parse(storage.getItem(result.backupOfImported)).canvases.length,2);
+  assert.equal(storage.getItem("lastImport"),null);
+});
+test("Undo refuses to erase modifications made after import",()=>{
+  const before=doc(canvas("A")),after=merge(before,doc(canvas("B"))).document;
+  const storage=browserStorage([["live",JSON.stringify(before)]]);
+  require("./merge.js").commit(storage,{...tx,current:before,next:after});
+  const edited=merge(after,doc(canvas("C"))).document;
+  storage.setItem("live",JSON.stringify(edited));
+  assert.throws(()=>require("./merge.js").undoImport(storage,{...tx,current:edited}));
+  assert.equal(JSON.parse(storage.getItem("live")).canvases.length,3);
+});
 console.log(count+" deterministic merge tests passed.");
