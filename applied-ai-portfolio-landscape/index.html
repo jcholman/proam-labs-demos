@@ -25,15 +25,24 @@ body{margin:0;background:#e9ecef;color:#263b4a;font:14px/1.45 system-ui,-apple-s
 .card h2{font-size:15px;color:var(--navy);margin:0 0 3px}
 .card p{font-size:10.5px;margin:5px 0}
 .card .link{font-weight:800;color:var(--gold)}
+.genesis-feature{display:grid;grid-template-columns:minmax(0,1fr) 218px;gap:11px;border:1px solid #bcd4d5;background:#f0f7f5;padding:9px 11px;margin:8px 0 10px;break-inside:avoid}
+.genesis-feature h2{font-size:15px;line-height:1.2;margin:2px 0 4px;color:var(--navy)}
+.genesis-feature p{font-size:10.7px;line-height:1.38;margin:2px 0 3px}
+.genesis-eyebrow{font-size:9px;font-weight:800;letter-spacing:.07em;color:#4e7880}
+.genesis-links{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px}
+.genesis-links .link{font-weight:800;font-size:11px;color:#1c6278}
+.genesis-links .latest{border:1px solid #b4d1d5;border-radius:5px;background:#fff;padding:8px 9px;text-decoration:none}
+.genesis-links .hint{font-size:9px;color:#4d6875;line-height:1.3}
+.genesis-links .basic-link{font-size:10px}
 .label{font-weight:800;color:var(--muted)}
 .maturity{font-size:9.5px!important;font-weight:800;color:var(--gold)}
 .bottom{background:#eef3f5;padding:8px 10px;margin-top:10px;font-size:10.5px}
 a{color:#245a74;text-underline-offset:2px}
 .actions{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
 .actions button,.actions a{border:1px solid #cbd5db;background:white;padding:7px 10px;border-radius:6px;text-decoration:none;color:var(--navy);font-weight:700;font-size:11px}
-@media(max-width:760px){.top,.grid{grid-template-columns:1fr}.sheet{width:100%;margin:0;min-height:0;padding:16px}.tag{padding:10px}.card{min-height:0}}
+@media(max-width:760px){.top,.grid,.genesis-feature{grid-template-columns:1fr}.sheet{width:100%;margin:0;min-height:0;padding:16px}.tag{padding:10px}.card{min-height:0}.genesis-links{flex-direction:row;flex-wrap:wrap}}
 @page{size:landscape letter;margin:.28in}
-@media print{body{background:white}.sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:0}.actions{display:none}.card{break-inside:avoid}}
+@media print{body{background:white}.sheet{width:auto;min-height:0;margin:0;box-shadow:none;padding:0}.actions,body>nav{display:none}.card,.genesis-feature{break-inside:avoid}.card{min-height:0;padding:8px 9px}.card p{font-size:9.5px;line-height:1.32;margin:3px 0}.card h2{font-size:14px}.summary p{font-size:10px}.genesis-feature{padding:7px 9px;margin:6px 0 8px}.genesis-feature p{font-size:9.8px}.genesis-links .latest{padding:6px 8px}.bottom{font-size:9.5px}}
 </style>
 </head>
 <body>
@@ -61,6 +70,19 @@ a{color:#245a74;text-underline-offset:2px}
 <a href="../showcase/">proAM Labs Website</a> ·
 <a href="../">Interactive Demo Library</a>
 </div>
+<section class="genesis-feature" aria-labelledby="genesis-title">
+<div>
+  <div class="genesis-eyebrow">FEATURED · LATEST GENESIS WORK FROM THE BASIC DEMO PAGE</div>
+  <h2 id="genesis-title">Genesis Workbench — Explorer · Experimenter · Architect</h2>
+  <p>An experimental applied-AI workbench for building and revisiting work through movable glass context bricks. Explorer, Experimenter and Architect provide distinct canvas views and workspaces, supporting the evolution of ideas into inspectable artifacts and decisions.</p>
+  <p><span class="label">Demonstrates:</span> Human-directed workbench design · context continuity · workspace isolation · versioned experimentation. The featured build is a <b>browser-local review candidate</b>, not authenticated cloud sync, live agent execution or a production evidence graph.</p>
+</div>
+<div class="genesis-links">
+  <a class="link latest" id="genesis-latest-link" data-featured-genesis href="https://jcholman.github.io/proam-labs-demos/" target="_blank" rel="noopener noreferrer">Open latest featured Genesis ↗</a>
+  <span id="genesis-link-state" class="hint" role="status" aria-live="polite">Checking the featured Genesis demo on the Basic Demo Page…</span>
+  <a class="basic-link" href="https://jcholman.github.io/proam-labs-demos/" target="_blank" rel="noopener noreferrer">See Basic Demo Page ↗</a>
+</div>
+</section>
 <section class="grid">
 <article class="card">
 <h2>Resume-to-Submission (RTS) v0.3</h2>
@@ -95,7 +117,44 @@ a{color:#245a74;text-underline-offset:2px}
 <p class="maturity">WORKING INTERACTIVE MODEL — ILLUSTRATIVE, NOT MEASURED ROI</p>
 </article>
 </section>
-<div class="bottom"><b>PORTFOLIO CONTEXT</b> — This landscape version is an alternate presentation of the Applied AI Portfolio Supplement. It complements — but does not replace — the role-specific resume, canonical evidence, or employer-specific qualification process.</div>
+<div class="bottom"><b>PORTFOLIO CONTEXT</b> — Genesis opens the latest featured Basic Demo build when this webpage is online; a printed PDF preserves the resolved link at print time.  — This landscape version is an alternate presentation of the Applied AI Portfolio Supplement. It complements — but does not replace — the role-specific resume, canonical evidence, or employer-specific qualification process.</div>
 </main>
+<script>
+/* Latest is an editorial selection on the Basic Demo Page, not a version-number guess.
+ * Its README is the only source. On a failed read, point to the Basic Demo Page itself
+ * rather than silently opening an obsolete fixed-version Genesis build.
+ */
+(function(){
+'use strict';
+var link=document.getElementById('genesis-latest-link');
+var status=document.getElementById('genesis-link-state');
+var latestSource='https://raw.githubusercontent.com/jcholman/proam-labs-demos/main/README.md';
+var safeFallback='https://jcholman.github.io/proam-labs-demos/';
+link.href=safeFallback;
+window.__portfolioGenesisResolution={resolved:false,href:safeFallback,source:'basic-demo-fallback'};
+function resolve(markdown){
+  var heading=/^##\s+(?:NEW\s*[·•-]\s+)?Genesis\s+v(\d+(?:\.\d+)+)[^\n]*$/m.exec(markdown);
+  if(!heading)throw Error('No featured Genesis section');
+  var section=markdown.slice(heading.index+heading[0].length);
+  var next=section.search(/\n##\s/);
+  if(next>=0)section=section.slice(0,next);
+  var match=/\[\*\*Open Genesis[^\]]*\*\*\]\((https:\/\/jcholman\.github\.io\/proam-labs-demos\/genesis[^)\s]*)\)/i.exec(section);
+  if(!match)throw Error('No approved featured demo URL');
+  var uri=new URL(match[1]);
+  if(uri.origin!=='https://jcholman.github.io'||!/^\/proam-labs-demos\/genesis[-\w/]*\/$/.test(uri.pathname))throw Error('Nonapproved target');
+  link.href=uri.href;
+  status.textContent='Basic Demo featured: Genesis v'+heading[1]+( /Review Demo|review candidate|preview/i.test(heading[0]+section)?' · review candidate':' · featured build');
+  window.__portfolioGenesisResolution={resolved:true,href:uri.href,version:heading[1],source:'basic-demo-readme'};
+}
+fetch(latestSource+'?portfolio_read='+Date.now(),{cache:'no-store'})
+ .then(function(r){if(!r.ok)throw Error('Source unavailable');return r.text();})
+ .then(resolve)
+ .catch(function(){
+   link.href=safeFallback;
+   status.textContent='Live feature link unavailable · browse the Basic Demo Page for the current Genesis build.';
+   window.__portfolioGenesisResolution={resolved:false,href:safeFallback,source:'basic-demo-fallback'};
+ });
+})();
+</script>
 </body>
 </html>
