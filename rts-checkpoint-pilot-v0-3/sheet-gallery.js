@@ -8,6 +8,7 @@
   var root=document.getElementById('rtsSheetGallery'); if(!root)return;
   var el=function(id){return document.getElementById(id);};
   var snapshot=[],cases=[],selected=null,source='loading',lastChecked='',inFlight=false;
+  var packageRecords={},packageInFlight=false,packageStatus='unavailable';
   var status=el('sgStatus'),track=el('sgTrack'),detail=el('sgDetail'),position=el('sgPosition');
   var filters={search:'',type:'all'};
   var preferredCase=(new URLSearchParams(window.location.search).get('case')||'').trim();
@@ -32,6 +33,18 @@
     try{var url=new URL(input);return url.protocol==='https:'?url.href:null;}catch(e){return null;}
   }
   function key(x){return [x.company||'',x.requisition||x.role||''].join('|');}
+  function safePackageUrl(raw){
+    var u=safeUrl(raw);
+    if(!u)return null;
+    try{
+      var p=new URL(u);
+      return (p.hostname==='drive.google.com'&&/^\/file\/d\/[-\w]+\/view/.test(p.pathname))?p.href:null;
+    }catch(e){return null;}
+  }
+  function currentPackage(requisition){
+    return source==='live'&&packageStatus==='live'&&packageRecords[requisition]||null;
+  }
+
   function output(name,value,klass){
     var e=document.createElement(name);if(value!=null)e.textContent=str(value);if(klass)e.className=klass;return e;
   }
@@ -218,6 +231,12 @@
       addAction('Detailed alignment evidence',x.alignmentUrl,'Preserved source-grounded requirement analysis','clipboard-check');
     if(safeUrl(x.resumeUrl)&&!(x.company==='Advantage Tech'&&x.role==='Sr. AI Context Engineer'))
       addAction(source==='live'?'Latest tracker-linked resume':'Resume in dated snapshot',x.resumeUrl,source==='live'?'Working draft · factual and presentation review pending':'Dated fallback · inspect current RTS tracker','file-user');
+    var pkg=currentPackage(x.requisition);
+    if(pkg&&safePackageUrl(pkg.url)){
+      addAction('Alpha application review package',pkg.url,
+        'Resume Word/PDF · purpose-led cover letter · optional QA checklist · '+pkg.status+' · CP6 '+(pkg.cp6||'NOT VERIFIED'),
+        'folder');
+    }
     if(safeUrl(x.folderUrl))addAction('Canonical opportunity folder',x.folderUrl,'Full source and derivative inventory','folder');
     addAction('Proof of work · printable overview','./proof-of-work.html?case='+encodeURIComponent(x.requisition||x.company+'|'+x.role),'Review preserved evidence and resume history','book-open',true);
     addAction('Trinity professional expressions','../showcase/trinity/','Master and three professional expressions · approved public previews','book-open',true);
@@ -295,6 +314,41 @@
       '&range=A4:AB500&headers=1&tqx='+encodeURIComponent(tqx)+'&_='+Date.now();
     document.head.append(script);
   }
+
+  // Secondary governed register: package URL and readiness status are distinct from the latest resume pointer.
+  // Public read-only metadata; never creates a package or authorizes CP5/CP6.
+  function refreshPackages(){
+    if(packageInFlight)return;packageInFlight=true;
+    var handler='__proamRtsApplicationPackages',script=document.createElement('script'),done=false;
+    var timeout=setTimeout(function(){finish(null);},11000);
+    function cell(v){return v==null?'':String(v.f!=null?v.f:v.v!=null?v.v:'').trim();}
+    function finish(payload){
+      if(done)return;done=true;clearTimeout(timeout);packageInFlight=false;script.remove();
+      try{delete window[handler];}catch(e){window[handler]=undefined;}
+      try{
+        if(!payload||payload.status!=='ok'||!payload.table||!Array.isArray(payload.table.rows))throw Error('unavailable');
+        var seen={};
+        payload.table.rows.forEach(function(row){
+          var c=(row.c||[]).map(cell),req=c[2],url=safePackageUrl(c[10]);
+          if(!req||!url||!/^(?:CANDIDATE_REVIEW|READY_FOR_REVIEW|APPROVED)$/.test(c[9]))return;
+          seen[req]={url:url,status:c[9],packageId:c[0],cp5:c[13],cp6:c[14]};
+        });
+        packageRecords=seen;packageStatus='live';
+        if(cases.length)render();
+      }catch(e){
+        // Never show old package links under a live-current label after source error.
+        packageStatus='unavailable';packageRecords={};if(cases.length)render();
+      }
+    }
+    window[handler]=finish;script.onerror=function(){finish(null);};
+    script.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?gid=2026120403'+
+      '&range=A1:S200&headers=1&tqx='+encodeURIComponent('out:json;responseHandler:'+handler)+'&_='+Date.now();
+    document.head.append(script);
+  }
+  refreshPackages();
+  setInterval(function(){if(!document.hidden)refreshPackages();},60000);
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshPackages();});
+
   el('sgSearch').addEventListener('input',function(e){filters.search=e.target.value;render();});
   el('sgFilter').addEventListener('change',function(e){filters.type=e.target.value;render();});
   el('sgRefresh').addEventListener('click',refresh);
