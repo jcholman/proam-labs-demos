@@ -8,19 +8,18 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
-## NEW · Genesis v0.4.6 — Device Clock & Three Workspaces (Review Demo)
+## FEATURED · Genesis v0.4.6 — Current Accepted Workbench
 
-[**Open Genesis v0.4.6 — Explorer / Experimenter / Architect**](https://jcholman.github.io/proam-labs-demos/genesis-v0-4-6-preview/) · [**View requirement #68**](https://github.com/jcholman/proam-labs-demos/issues/68) · [**Current Genesis workbench**](https://jcholman.github.io/proam-labs-demos/genesis/)
+[**Open Genesis v0.4.6 — Explorer / Experimenter / Architect**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**v0.4.6 Review Archive**](https://jcholman.github.io/proam-labs-demos/genesis-v0-4-6-preview/) · [**Release requirement #68**](https://github.com/jcholman/proam-labs-demos/issues/68)
 
-**BROWSER-ONLY HUMAN ACCEPTANCE CANDIDATE.** Adds a persistent, microwave-inspired seven-segment clock and device-local date in a bottom workbench bar, alongside sheet-like **EXPLORER / EXPERIMENTER / ARCHITECT** tabs. Each tab retains separate glass bricks, relationships, and viewport within the same canvas; prior work initializes in Explorer. Device time is explicitly **not externally verified**. Genesis is the only indicated active app; temperature and external application usage history are not live. Preview uses isolated browser storage and preserves earlier demos. No authenticated sync, agent execution, or canonical Thinking Graph writes.
-
+**ALPHA-ACCEPTED BROWSER-LOCAL RELEASE.** The permanent Genesis URL now serves v0.4.6: device-local LED clock and date, three independently saved **EXPLORER / EXPERIMENTER / ARCHITECT** surfaces, **Save & Open** tab switching, non-destructive Import & Merge, and recovery controls. On first visit, saved canvases from the v0.4.6 preview and older local versions are copied and reconciled, retaining original browser records. Divergent versions are kept separately. The Front Porch **Continue in Genesis** handoff opens this permanent route. **Not cloud sync:** device time remains unverified; no authenticated cross-device sync, live AI model, temperature feed, external app usage monitoring, or canonical Thinking Graph writes. Export JSON for a portable backup.
 ## Athena Front Porch → Genesis — Integrated Handoff Demo
 
 [**Open Athena Front Porch + Genesis (Integrated)**](https://jcholman.github.io/proam-labs-demos/athena-to-genesis-v0-3/) · [**Open Genesis Workbench**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**Open Genesis Import & Merge Preview**](https://jcholman.github.io/proam-labs-demos/genesis-merge-preview/)
 
-**BROWSER-LOCAL INTEGRATION CANDIDATE.** Start with a thought in Athena's Front Porch, select **Continue in Genesis · Workbench**, and review the proposed same-browser handoff in Genesis. The handoff uses short-lived \`sessionStorage\` (15-minute freshness), not authenticated cross-device persistence or a live AI model. **The current integrated handoff opens the permanent \`/genesis/\` workbench, not the separate Import & Merge preview.** The safe JSON Import & Merge correction is available in the separately linked preview pending acceptance.
+**BROWSER-LOCAL INTEGRATION CANDIDATE.** Start with a thought in Athena's Front Porch, select **Continue in Genesis · Workbench**, and review the proposed same-browser handoff in Genesis. The handoff uses short-lived \`sessionStorage\` (15-minute freshness), not authenticated cross-device persistence or a live AI model. **The integrated handoff opens the same permanent \`/genesis/\` v0.4.6 workbench featured above.** The permanent Genesis route now incorporates the qualified Import & Merge correction. The separately linked preview remains as a historical review archive.
 
-## NEW · Genesis v0.4.5 — Non-Destructive Import & Merge (Review Demo)
+## ARCHIVE · Genesis v0.4.5 — Non-Destructive Import & Merge (Historical Review Demo)
 
 [**Open the Fixed Genesis Workbench — Import & Merge Preview**](https://jcholman.github.io/proam-labs-demos/genesis-merge-preview/) · [**Open the current Genesis Workbench**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**Review implementation PR #67**](https://github.com/jcholman/proam-labs-demos/pull/67)
 
