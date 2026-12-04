@@ -1,4 +1,4 @@
-# RTS — Final Application Package / Alpha handoff v0.2
+# RTS — Final Application Package / Alpha handoff v0.3
 
 **Status:** initial UPS candidate package completed December 4, 2026. This closes the **pre-submission packaging substep of CP5**, not CP5/CP6 themselves.
 
@@ -56,3 +56,26 @@ This is a static, read-only display of governed package state. Automatic package
 6. After Alpha finishes the optional review, surface the exact **original source ATS link** already recorded in Opportunity Inventory column AA. For UPS: https://hcmportal.wd5.myworkdayjobs.com/Search/job/US---AIR-GROUP-BUILDING-KYARP/AI-Governance--Senior-Product-Manager_R26025132. Opening it does not authorize or prove submission.
 7. The new `CP5 Review Decisions` tab (`gid=2026120404`) is initially empty. Record a candidate receipt there only after separately verified user action in an authorized channel. CP5, CP6, CP7 are distinct.
 8. This public page is read-only and has no authentication or canonical write capability. Candidate selections export a locally generated, explicitly **noncanonical** JSON receipt, which Alpha can copy or download and provide for controlled recording.
+
+## v0.3 — Conditional instructions and governed request handoff (December 4, 2026)
+
+**Decision recorded:** Alpha prefers interactive CP5 choices with a conditional precise instruction field for each APPLY and a Submit button for the selected proposals. This is request submission, not blanket editing authorization.
+
+### Interaction contract
+- **No action** remains the default for all five suggestions. A suggestion selected as **APPLY** reveals a required target-document selector and required, candidate-authored instruction. The instruction is linked exclusively to its suggestion ID.
+- An instruction describes the precise permissible proposal and any exclusions. The controlling boundary **always** prohibits unrelated changes to text, punctuation, dates, metrics, section order, layout, styling, page breaks, presentation contract, filenames and other files.
+- **REQUEST_SCOPED_CHANGES** becomes the only outcome eligible for a Submit selected improvements request button. For each proposal, both target and instructions must be populated; keep/hold cannot be mixed with outstanding APPLY items.
+- **SUBMIT** supports a *user-initiated* handoff to a prefilled GitHub issue in this repository, which is public. The page displays a public-content disclosure and requires a separate user consent checkbox before opening the issue draft. The candidate must log into GitHub if needed and select **Submit new issue** there; opening the draft is not proof of submission.
+- For private context, the candidate may instead use **Prepare private decision receipt**, copy the complete structured JSON (including instructions and boundaries), and submit it to the existing RTS conversation. No public transmission is required in that path.
+- The issue or private JSON is a **change request only**. It carries frozen baseline hashes and authorized_changes=[]; a subsequent governed worker may prepare the exact text/format patch **only as a reviewable proposed diff**. Alpha must separately approve that exact diff. 
+- **Only after** that human approval may a bounded versioned derivative be produced, with a complete allowed-diff/structural/render comparison against the immutable baseline. If any unrelated change appears, HOLD and discard the unauthorized result. After successful QA, create the *next* package version with resume and cover letter in Word/PDF and checklist launcher at ZIP root. The previous package and source copies are never overwritten.
+- The original UPS Workday link is available after preparing the decision, but CP6 Ready to Submit and CP7 receipt remain separate approval/verification steps.
+
+### UPS ZIP structure
+- Current candidate interface package is v0.3, with root-level OPTIONAL_IMPROVEMENTS.html, START_HERE_v0.3.txt, and PACKAGE_MANIFEST_v0.3.json.
+- Word and PDF resume/cover letter are inside Documents/ under the ZIP root, **byte-for-byte the same four source binaries as v0.2**.
+- The checklist has **no Word or PDF version** in the new ZIP; its root-level HTML launcher opens the governed interactive CP5 review.
+- The v0.1/v0.2 historical ZIPs remain available; package v0.3 does not imply a new resume content or presentation version.
+
+### Explicitly not implemented
+The static GitHub Pages frontend cannot securely authenticate candidate-owned Google Drive / workbook writes, open an internal worker session, autonomously edit documents or produce a new package following a public issue submission. Those are future, separately governed integration capabilities. The safe current path is an explicit submitted request → human review / exact diff approval → bounded artifact production and new package, never unscoped asynchronous execution.
