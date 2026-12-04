@@ -46,7 +46,7 @@ For a yellow or unsupported requirement, the candidate may optionally contribute
 - where supporting evidence lives or candidate self-attestation if it is not yet independently corroborated;
 - proposed Master section and any potential duplicate outcome from that employer.
 
-**Land ≠ canonization:** a candidate-supplied field note or downloaded JSON is `CANDIDATE_DRAFT_PENDING_EVIDENCE_QA`, not verified truth and not permission to edit the Master. No external/public disclosure of private source materials. A governed reviewer must identify the existing Master version, assess whether evidence is already represented, compare role chronology and source support, and prepare an exact proposed delta. Alpha must accept that delta before it becomes a new Master version. Re-run the alignment only after the approved Master change is persisted and read back. Existing derived resumes and already-submitted applications remain unchanged unless separately authorized.
+**Candidate evidence proposals are NOT Master updates.** **Land ≠ canonization:** a candidate-supplied field note or downloaded JSON is `CANDIDATE_DRAFT_PENDING_EVIDENCE_QA`, not verified truth and not permission to edit the Master. No external/public disclosure of private source materials. A governed reviewer must identify the existing Master version, assess whether evidence is already represented, compare role chronology and source support, and prepare an exact proposed delta. Alpha must accept that delta before it becomes a new Master version. Re-run the alignment only after the approved Master change is persisted and read back. Existing derived resumes and already-submitted applications remain unchanged unless separately authorized.
 
 ## Bounded UPS retrospective pilot
 
