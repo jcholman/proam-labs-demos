@@ -33,6 +33,24 @@
 #rtsTrackerMirror .tm-step.tm-reported .tm-number{background:#fcf3e8;color:#90652d;border-color:#e4cdaa}
 #rtsTrackerMirror .tm-step.tm-history .tm-number{background:#edf0f5}
 #rtsTrackerMirror .tm-step strong{font-size:12px}
+/* Lucide checkpoint glyphs: visible status + step text remain authoritative. */
+#rtsTrackerMirror .tm-step-content{flex:1;min-width:0}
+#rtsTrackerMirror .tm-step-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:25px}
+#rtsTrackerMirror .tm-lucide{width:18px;height:18px;flex:0 0 18px;color:#657c8d;stroke:currentColor}
+#rtsTrackerMirror .tm-step-heading strong{flex:1;min-width:100px;line-height:1.35}
+#rtsTrackerMirror .tm-step.tm-accepted .tm-lucide{color:#226b48}
+#rtsTrackerMirror .tm-step.tm-recorded .tm-lucide{color:#2c637a}
+#rtsTrackerMirror .tm-step.tm-history .tm-lucide{color:#748096}
+#rtsTrackerMirror .tm-step.tm-hold .tm-lucide{color:#aa7026}
+#rtsTrackerMirror .tm-step.tm-reported .tm-lucide{color:#8e722d}
+#rtsTrackerMirror .tm-step.tm-accepted .tm-marker{color:#226b48;font-weight:800}
+#rtsTrackerMirror .tm-marker{margin-left:auto;white-space:nowrap}
+@media(max-width:430px){
+  #rtsTrackerMirror .tm-step-heading{gap:6px}
+  #rtsTrackerMirror .tm-step-heading strong{min-width:0}
+  #rtsTrackerMirror .tm-marker{margin-left:26px}
+}
+
 #rtsTrackerMirror .tm-step p{font-size:10px;line-height:1.4;color:#687d8d;margin:3px 0 0}
 #rtsTrackerMirror .tm-marker{font-size:10px;margin-left:7px;color:#6e8391;font-weight:600}
 #rtsTrackerMirror .tm-warning{background:#fff7ec;color:#785220;border:1px solid #f1dfbf;border-radius:8px;margin:11px 0;padding:9px 11px;font-size:11px}
