@@ -26,7 +26,10 @@
 
   function str(x){return x==null?'':String(x).trim();}
   function safeUrl(value){
-    try{var url=new URL(str(value),window.location.href);return url.protocol==='https:'?url.href:null;}catch(e){return null;}
+    // An empty or relative value is NOT a receipt. Never resolve missing evidence to this page.
+    var input=str(value);
+    if(!input || input.slice(0,8).toLowerCase()!=='https://')return null;
+    try{var url=new URL(input);return url.protocol==='https:'?url.href:null;}catch(e){return null;}
   }
   function key(x){return [x.company||'',x.requisition||x.role||''].join('|');}
   function output(name,value,klass){
@@ -63,7 +66,8 @@
     // The tracker may carry either a durable receipt URL OR a governed VERIFIED placement state with an exact submission date.
     var state=str(x.application);
     var datedVerified=/^verified$/i.test(state)&&!!str(x.submissionDate);
-    var receiptVerified=!!safeUrl(x.receiptUrl)&&/submission.verified|receipt verified|verified/i.test(state);
+    // Require an affirmative state. "NOT VERIFIED" and "RECEIPT NOT VERIFIED" are not evidence.
+    var receiptVerified=!!safeUrl(x.receiptUrl)&&/^(verified|submission verified|receipt verified)$/i.test(state);
     return datedVerified||receiptVerified;
   }
   function usableResume(x){
