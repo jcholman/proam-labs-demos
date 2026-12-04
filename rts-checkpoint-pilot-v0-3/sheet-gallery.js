@@ -207,7 +207,7 @@
     if(safeUrl(x.sourceUrl))addAction('Original job description',x.sourceUrl,'Employer source record','file-text');
     if(safeUrl(x.alignmentUrl))addAction('Candidate alignment document',x.alignmentUrl,'Evidence matrix and disposition','clipboard-check');
     if(safeUrl(x.resumeUrl)&&!(x.company==='Advantage Tech'&&x.role==='Sr. AI Context Engineer'))
-      addAction('Resume in current tracker',x.resumeUrl,'Working derivative · verify exact version before use','file-user');
+      addAction(source==='live'?'Latest tracker-linked resume':'Resume in dated snapshot',x.resumeUrl,source==='live'?'Working derivative from current RTS record · review and approval are separate':'Fallback link may be older · inspect the source tracker for the latest version','file-user');
     if(safeUrl(x.receiptUrl))addAction('Recorded receipt reference',x.receiptUrl,'Check receipt provenance and verification status','receipt');
     if(safeUrl(x.employerAtsUrl))addAction('Employer ATS'+(x.atsUsed?' · '+x.atsUsed:''),x.employerAtsUrl,'Open the employer application system','external-link');
     if(!links.children.length)actions.append(output('p','No available source links are recorded for this opportunity.','sg-placeholder'));
