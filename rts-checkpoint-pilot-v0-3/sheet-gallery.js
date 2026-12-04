@@ -12,10 +12,12 @@
   var status=el('sgStatus'),track=el('sgTrack'),detail=el('sgDetail'),position=el('sgPosition');
   var filters={search:'',type:'all'};
   var preferredCase=(new URLSearchParams(window.location.search).get('case')||'').trim();
+  var explicitInitialCase=Boolean(preferredCase),userNavigated=false;
   function applyRequestedSelection(){
     var match=cases.find(function(x){return preferredCase && (x.requisition===preferredCase || key(x)===preferredCase);});
-    if(!match && !selected) match=filtered()[0]||null; // select most recently worked case
-    if(match && (!selected || preferredCase)){selected=key(match);preferredCase='';}
+    var autoNewest=source==='live'&&!explicitInitialCase&&!userNavigated;
+    if(!match && (!selected||autoNewest)) match=filtered()[0]||null; // latest confirmed work first
+    if(match && (!selected || preferredCase || autoNewest)){selected=key(match);preferredCase='';}
   }
   window.__RTS_GALLERY_READ_ONLY__={
     getCurrent:function(){return cases.find(function(x){return key(x)===selected;})||null;},
@@ -141,7 +143,7 @@
     ];
   }
   function ownerReported(x){return /user.reported.submitted/i.test(str(x.application));}
-  function stateName(x){return submissionVerified(x)?'Submission verified':/blocked/i.test(x.package)?'Artifact blocked':ownerReported(x)?'Owner reports submitted · receipt pending':/not authorized/i.test(x.authorization)?'Readiness not authorized':x.lifecycle||'Status not recorded';}
+  function stateName(x){return submissionVerified(x)?(x.requisition==='R26025132'?'Submitted · Workday Pending':'Submission verified'):/blocked/i.test(x.package)?'Artifact blocked':ownerReported(x)?'Owner reports submitted · receipt pending':/not authorized/i.test(x.authorization)?'Readiness not authorized':x.lifecycle||'Status not recorded';}
   function validDate(s){return /^20\d{2}-(?:0[1-9]|1[0-2])-(?:[0-2]\d|3[01])$/.test(str(s))?str(s):'';}
   function byRecentActivity(a,b){
     // The authoritative activity date is explicitly maintained in the RTS tracker.
@@ -188,6 +190,7 @@
     window.dispatchEvent(new CustomEvent('rts:sheet-opportunity-selected',{detail:{record:candidate,source:source,checkedAt:lastChecked}}));
   }
   function select(x){
+    userNavigated=true;
     selected=key(x);
     // Keep the shareable deep link aligned with the case a person actually selected.
     // This changes navigation only; it is not an RTS state or evidence write.
@@ -286,7 +289,7 @@
     var liveResume=safeUrl(x.resumeUrl) && !(x.company==='Advantage Tech'&&x.role==='Sr. AI Context Engineer');
     stateGrid.append(stateCard('Tracker resume',liveResume?x.requisition==='R26025132'&&submissionVerified(x)?'PDF v0.4.2 · candidate accepted; ATS file checksum not inspected':'Linked · review status in tracker':'No supported live resume link'));
     stateGrid.append(stateCard('Readiness',x.authorization||'NOT VERIFIED'));
-    stateGrid.append(stateCard('Submission',submissionVerified(x)?'VERIFIED':(x.application||'NOT VERIFIED')));
+    stateGrid.append(stateCard('Submission',submissionVerified(x)?(x.requisition==='R26025132'?'VERIFIED · 2026-12-04 · Workday Pending':'VERIFIED'):(x.application||'NOT VERIFIED')));
     qa.append(stateGrid);
     var versions=output('div',null,'sg-archive-links');
     (x.archives||[]).forEach(function(a){
