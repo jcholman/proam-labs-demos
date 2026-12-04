@@ -238,7 +238,11 @@
     // JD -> decision-first alignment -> supporting evidence -> resume -> onward workflow.
     if(safeUrl(x.sourceUrl))addAction('Original job description',x.sourceUrl,'Start with the employer source and requirements','file-text');
     if(x.company==='UPS' && x.requisition==='R26025132'){
-      addAction('Visual alignment assessment','../showcase/trinity/ups-r26025132/','Accepted visual fit snapshot · review requirements and supporting evidence','chart-no-axes-combined',true);
+      addAction('Visual alignment · Claim Fidelity','../showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html',
+        '7 / 2 / 1 coverage plus ten evidence qualifiers · capture genuine missing experience for Master review',
+        'chart-no-axes-combined',true);
+      addAction('Prior alignment snapshot · v0.2','../showcase/trinity/ups-r26025132/',
+        'Preserved historical candidate fit snapshot — unchanged', 'history',true);
     }else if(safeUrl(x.alignmentUrl)){
       // Until a governed graphical summary is published for this case, its alignment record is the first decision artifact.
       addAction('Candidate alignment assessment',x.alignmentUrl,'Candidate-facing opportunity fit · evidence and disposition','clipboard-check');
