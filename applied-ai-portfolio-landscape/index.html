@@ -78,8 +78,8 @@ a{color:#245a74;text-underline-offset:2px}
   <p><span class="label">Demonstrates:</span> Human-directed workbench design · context continuity · workspace isolation · versioned experimentation. The featured build is a <b>browser-local review candidate</b>, not authenticated cloud sync, live agent execution or a production evidence graph.</p>
 </div>
 <div class="genesis-links">
-  <a class="link latest" id="genesis-latest-link" data-featured-genesis href="https://jcholman.github.io/proam-labs-demos/" target="_blank" rel="noopener noreferrer">Open latest featured Genesis ↗</a>
-  <span id="genesis-link-state" class="hint" role="status" aria-live="polite">Checking the featured Genesis demo on the Basic Demo Page…</span>
+  <a class="link latest" id="genesis-latest-link" data-featured-genesis href="https://jcholman.github.io/proam-labs-demos/genesis/" target="_blank" rel="noopener noreferrer">Open latest featured Genesis ↗</a>
+  <span id="genesis-link-state" class="hint" role="status" aria-live="polite">Current accepted Genesis Workbench · live link (checking featured release…)</span>
   <a class="basic-link" href="https://jcholman.github.io/proam-labs-demos/" target="_blank" rel="noopener noreferrer">See Basic Demo Page ↗</a>
 </div>
 </section>
@@ -120,40 +120,58 @@ a{color:#245a74;text-underline-offset:2px}
 <div class="bottom"><b>PORTFOLIO CONTEXT</b> — Genesis opens the latest featured Basic Demo build when this webpage is online; a printed PDF preserves the resolved link at print time. This landscape version is an alternate presentation of the Applied AI Portfolio Supplement. It complements — but does not replace — the role-specific resume, canonical evidence, or employer-specific qualification process.</div>
 </main>
 <script>
-/* Latest is an editorial selection on the Basic Demo Page, not a version-number guess.
- * Its README is the only source. On a failed read, point to the Basic Demo Page itself
- * rather than silently opening an obsolete fixed-version Genesis build.
+/* Two reliable paths:
+ *  1. The accepted Genesis route is a stable live destination, usable immediately.
+ *  2. Online Basic Demo README feature metadata can override it with newer featured work.
+ * A failed external metadata request must NEVER send a visitor to the demo homepage.
  */
 (function(){
 'use strict';
 var link=document.getElementById('genesis-latest-link');
 var status=document.getElementById('genesis-link-state');
-var latestSource='https://raw.githubusercontent.com/jcholman/proam-labs-demos/main/README.md';
-var safeFallback='https://jcholman.github.io/proam-labs-demos/';
-link.href=safeFallback;
-window.__portfolioGenesisResolution={resolved:false,href:safeFallback,source:'basic-demo-fallback'};
+var safeLive='https://jcholman.github.io/proam-labs-demos/genesis/';
+var rawSource='https://raw.githubusercontent.com/jcholman/proam-labs-demos/main/README.md';
+var apiSource='https://api.github.com/repos/jcholman/proam-labs-demos/readme';
+link.href=safeLive;
+status.textContent='Current accepted Genesis Workbench · live link';
+window.__portfolioGenesisResolution={resolved:true,href:safeLive,source:'accepted-live-route'};
 function resolve(markdown){
-  var heading=/^##\s+(?:NEW\s*[·•-]\s+)?Genesis\s+v(\d+(?:\.\d+)+)[^\n]*$/m.exec(markdown);
-  if(!heading)throw Error('No featured Genesis section');
-  var section=markdown.slice(heading.index+heading[0].length);
-  var next=section.search(/\n##\s/);
-  if(next>=0)section=section.slice(0,next);
-  var match=/\[\*\*Open Genesis[^\]]*\*\*\]\((https:\/\/jcholman\.github\.io\/proam-labs-demos\/genesis[^)\s]*)\)/i.exec(section);
-  if(!match)throw Error('No approved featured demo URL');
-  var uri=new URL(match[1]);
-  if(uri.origin!=='https://jcholman.github.io'||!/^\/proam-labs-demos\/genesis[-\w/]*\/$/.test(uri.pathname))throw Error('Nonapproved target');
-  link.href=uri.href;
-  status.textContent='Basic Demo featured: Genesis v'+heading[1]+( /Review Demo|review candidate|preview/i.test(heading[0]+section)?' · review candidate':' · featured build');
-  window.__portfolioGenesisResolution={resolved:true,href:uri.href,version:heading[1],source:'basic-demo-readme'};
+ var heading=/^##\s+(?:(?:FEATURED|NEW|CURRENT)\s*[·•–-]\s*)?Genesis\s+v(\d+(?:\.\d+)+)[^\n]*$/mi.exec(markdown);
+ if(!heading)throw Error('No featured Genesis heading');
+ var section=markdown.slice(heading.index+heading[0].length);
+ var next=section.search(/\n##\s/);
+ if(next>=0)section=section.slice(0,next);
+ var found=/\[\*\*Open Genesis[^\]]*\*\*\]\((https:\/\/jcholman\.github\.io\/proam-labs-demos\/genesis[^)\s]*)\)/i.exec(section);
+ if(!found)throw Error('Featured Genesis link not found');
+ var target=new URL(found[1]);
+ if(target.origin!=='https://jcholman.github.io' || !/^\/proam-labs-demos\/genesis(?:[-\w/]*\/)?$/.test(target.pathname))throw Error('Target outside approved Genesis demo routes');
+ link.href=target.href;
+ var accepted=/ALPHA-ACCEPTED|Current Accepted|accepted workbench/i.test(heading[0]+section);
+ status.textContent='Basic Demo featured: Genesis v'+heading[1]+(accepted?' · accepted workbench':' · review candidate');
+ window.__portfolioGenesisResolution={resolved:true,href:target.href,version:heading[1],source:'basic-demo-featured',accepted:accepted};
 }
-fetch(latestSource+'?portfolio_read='+Date.now(),{cache:'no-store'})
- .then(function(r){if(!r.ok)throw Error('Source unavailable');return r.text();})
- .then(resolve)
- .catch(function(){
-   link.href=safeFallback;
-   status.textContent='Live feature link unavailable · browse the Basic Demo Page for the current Genesis build.';
-   window.__portfolioGenesisResolution={resolved:false,href:safeFallback,source:'basic-demo-fallback'};
+function requestRaw(){
+ return fetch(rawSource+'?featured='+Date.now(),{cache:'no-store'}).then(function(r){
+  if(!r.ok)throw Error('Raw README inaccessible');return r.text();
  });
+}
+function requestGithubApi(){
+ return fetch(apiSource+'?featured='+Date.now(),{cache:'no-store'}).then(function(r){
+  if(!r.ok)throw Error('GitHub README inaccessible');return r.json();
+ }).then(function(j){
+  if(j.encoding!=='base64'||typeof j.content!=='string')throw Error('Unexpected README encoding');
+  var binary=atob(j.content.replace(/\s/g,'')),bytes=new Uint8Array(binary.length);
+  for(var i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
+  return new TextDecoder('utf-8').decode(bytes);
+ });
+}
+requestRaw().then(resolve).catch(function(){
+ requestGithubApi().then(resolve).catch(function(){
+  link.href=safeLive;
+  status.textContent='Featured release lookup unavailable · opens the accepted Genesis Workbench';
+  window.__portfolioGenesisResolution={resolved:true,href:safeLive,source:'accepted-live-route-fallback'};
+ });
+});
 })();
 </script>
 </body>
