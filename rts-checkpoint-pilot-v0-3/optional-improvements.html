@@ -49,6 +49,15 @@ button.primary{background:#213f55;border-color:#213f55;color:white}button:disabl
 .next{border-top:1px solid #cdd9d8;padding-top:14px;margin-top:15px}
 .next a{display:inline-flex;background:#e4eff0;border:1px solid #b6d2d0;padding:11px 14px;border-radius:7px;font-weight:760;font-size:13px}
 .muted{color:var(--sub);font-size:12px}.foot{margin-top:15px;font-size:12px;color:var(--sub)}
+.cp6-gate{border-top:4px solid #236b69}
+.cp6-gate .cp6-status{margin:12px 0;padding:12px 14px;border:1px solid #c7d7d7;border-radius:7px;background:#f6f9fa;font-size:13px}
+.cp6-route{font-size:11px;font-weight:800;letter-spacing:.06em;color:#32696c}
+.cp6-gate .release-label{display:flex;align-items:start;gap:10px;padding:11px 12px;border:1px solid #b9cbd0;border-radius:7px;margin:12px 0;font-size:13px;cursor:pointer}
+.cp6-gate .release-label input{accent-color:#24776a;margin-top:4px}
+.cp6-gate .release-label strong{display:block}
+.cp6-gate .actions a{font-weight:700;font-size:13px}
+.cp6-gate .muted{line-height:1.55}
+
 code{word-break:break-all}
 @media(max-width:620px){.meta{grid-template-columns:1fr}.qa{grid-template-columns:1fr}.item{grid-template-columns:1fr;gap:9px}.panel{padding:16px}.wrap{padding:18px 12px 48px}}
 @media print{.top,.actions,select{display:none}.panel{break-inside:avoid}body{background:white}.wrap{padding:0}}
@@ -70,7 +79,7 @@ code{word-break:break-all}
 <p id="counts" class="count" aria-live="polite">Five suggestions · zero changes authorized.</p>
 </section>
 <section class="panel">
-<fieldset><legend>Conclude this review</legend><p class="muted">This creates a local decision receipt you can give RTS for governed recording; it does not mark CP5 accepted in the tracker or authorize Workday submission.</p>
+<fieldset><legend>Conclude this review</legend><p class="muted">Record a CP5 decision, then review the distinct Checkpoint 6 release gate below. Local requests do not directly write to the governed tracker or submit to Workday.</p>
 <label class="choice"><input type="radio" name="outcome" value="KEEP_CURRENT" checked><span><strong>Keep current documents</strong><em>No approved edits; proceed with the existing resume and cover letter.</em></span></label>
 <label class="choice"><input type="radio" name="outcome" value="REQUEST_SCOPED_CHANGES"><span><strong>Request only selected improvements</strong><em>Pause CP5 acceptance until an exact proposed diff is reviewed and approved.</em></span></label>
 <label class="choice"><input type="radio" name="outcome" value="HOLD_PACKAGE"><span><strong>Hold / decline this package</strong><em>Do not present it as verified or Ready to Submit.</em></span></label>
@@ -95,6 +104,24 @@ code{word-break:break-all}
 <p class="muted">This is the original Workday posting shared with the opportunity. Opening it does not itself establish CP5 acceptance, CP6 readiness or CP7 submission.</p>
 <a id="workday" href="https://hcmportal.wd5.myworkdayjobs.com/Search/job/US---AIR-GROUP-BUILDING-KYARP/AI-Governance--Senior-Product-Manager_R26025132" target="_blank" rel="noopener noreferrer">Open original UPS Workday posting ↗</a>
 </div></div>
+</section>
+<section class="panel cp6-gate" id="cp6Gate" aria-labelledby="cp6Title">
+<div class="eyebrow">Checkpoint 6 · Release authorization</div>
+<h2 id="cp6Title">Approve Package &amp; Proceed to Employer</h2>
+<p class="muted">This is the final candidate-controlled release step. <strong>Keep current documents</strong> can qualify directly when the unchanged package and QA are verified. <strong>Request changes</strong> must first produce an independently verified, versioned package with the exact approved diff. Both paths lead to the same release decision.</p>
+<p class="warning"><strong>No silent changes:</strong> The exact files, hashes, presentation contract, approved patch and employer destination are fixed before release. The release action never edits a document, automatically submits to an ATS, or creates a canonical CP6 record from this public page.</p>
+<div class="cp6-status" role="status" aria-live="polite">
+  <div class="cp6-route">Release path: <span id="cp6Route">HOLD</span></div>
+  <p id="cp6State" class="muted">Checking registered package and employer status…</p>
+</div>
+<label class="release-label"><input id="cp6Authorize" type="checkbox"><span><strong>I approve this exact qualified application package for release to the named employer.</strong> I have reviewed the unchanged contents or the exact approved revision, and I authorize no other change. This is an explicit release decision, not an automatic ATS submission.</span></label>
+<div class="actions"><button type="button" id="cp6Approve" class="primary" disabled>Approve Package &amp; Proceed to Employer</button></div>
+<p class="muted">In the current read-only demo, this click creates a downloadable local release receipt and opens the verified original ATS link. Alpha must provide the receipt for governed CP6 recording; future authenticated ATS integrations will consume a persisted authorization instead.</p>
+<div class="review hidden" id="cp6Result">
+<strong>Release intent prepared — pending canonical RTS recording</strong>
+<p id="cp6ReceiptStatus" class="muted"></p>
+<div class="actions"><button type="button" id="cp6Copy">Copy release receipt</button><a id="cp6Employer" href="#" target="_blank" rel="noopener noreferrer">Open original employer ATS ↗</a></div>
+</div>
 </section>
 <footer class="foot">Public demo limitation: this page never writes directly to Google Drive, the RTS tracker or employer systems. A public GitHub issue is created only if you expressly choose that handoff and complete its submission on GitHub; private JSON handoff remains available. No issue or local decision gives document-edit authorization. Earlier v0.1 Word/PDF checklist files remain historical archive material; this interactive review is their successor.</footer>
 </main>
@@ -310,4 +337,6 @@ el('reset').addEventListener('click',()=>{
 el('workday').href=WORKDAY;
 counts();updateRoute();loadRegister();
 })();
-</script></body></html>
+</script>
+<script defer src="./rts-cp6-release.js?v=20261204-cp6-release"></script>
+</body></html>
