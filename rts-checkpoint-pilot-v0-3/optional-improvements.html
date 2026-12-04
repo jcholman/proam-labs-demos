@@ -289,7 +289,7 @@ el('submit').addEventListener('click',()=>{
  const url=githubDraftURL(x);
  if(url.length>7800){fail('These instructions are too long for a prefilled public GitHub URL. Download the private JSON receipt and submit it in this conversation.');return;}
  el('issueLink').href=url;el('issueLink').classList.remove('hidden');
- el('issueStatus').textContent='GitHub issue DRAFT opened for your final review. You must click Submit new issue on GitHub to transmit this request. No documents have been changed, no package has been generated, and CP5 remains pending.';
+ el('issueStatus').textContent='GitHub issue DRAFT opened for your final review. Click Submit new issue on GitHub, then paste the created issue URL into this RTS conversation so the bounded redline can be prepared. No documents have been changed, no package has been generated, and CP5 remains pending.';
  window.open(url,'_blank','noopener,noreferrer');
  el('receipt').scrollIntoView({behavior:'smooth',block:'nearest'});
 });
