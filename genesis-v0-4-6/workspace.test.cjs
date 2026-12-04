@@ -7,6 +7,7 @@ assert(match,'Main script must exist');new Function(match[1]);
 assert(html.includes("const KEY='proam.genesis.v0.4.6.preview.v1'"));
 assert(!html.includes("const KEY='proam.genesis.live.v1'"));
 assert(html.includes("id=\"workbenchDock\"")&&html.includes("DEVICE LOCAL · UNVERIFIED"));
+const script=match[1],start=script.indexOf('const WORKSPACE_TABS='),end=script.indexOf('\nfunction rawFrom(n){');
 const dateStart=script.indexOf('const GENESIS_MONTHS=');
 const dateEnd=script.indexOf('\nfunction refreshDeviceClock(){');
 assert(dateStart>=0 && dateEnd>dateStart,'Clock calendar formatter must exist');
@@ -16,7 +17,7 @@ assert.deepEqual(formatDeviceCalendar(new Date(2027,0,1,12)),{weekday:'FRI',disp
 assert.equal(formatDeviceCalendar(new Date(2028,1,29,12)).display,'FEB-29-2028');
 assert(html.includes('class="date-led-screen"') && html.includes('id="deviceWeekday"'));
 assert(html.includes('DEVICE LOCAL · UNVERIFIED'));
-const script=match[1],start=script.indexOf('const WORKSPACE_TABS='),end=script.indexOf('\nfunction rawFrom(n){');
+
 assert(start>=0&&end>start);
 let nextId=0;
 const c={id:'desktop',title:'Desktop',nodes:[{id:'n1',draft:'Original',revisions:[],source:{coverage:'USER_AUTHORED_UNVERIFIED'},position:{x:0,y:0},size:{w:200,h:200}}],edges:[],view:{x:0,y:0,z:1},snapshots:[]};
