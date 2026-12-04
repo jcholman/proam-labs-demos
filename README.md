@@ -8,6 +8,12 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## NEW · Genesis v0.4.6 — Device Clock & Three Workspaces (Review Demo)
+
+[**Open Genesis v0.4.6 — Explorer / Experimenter / Architect**](https://jcholman.github.io/proam-labs-demos/genesis-v0-4-6-preview/) · [**View requirement #68**](https://github.com/jcholman/proam-labs-demos/issues/68) · [**Current Genesis workbench**](https://jcholman.github.io/proam-labs-demos/genesis/)
+
+**BROWSER-ONLY HUMAN ACCEPTANCE CANDIDATE.** Adds a persistent, microwave-inspired seven-segment clock and device-local date in a bottom workbench bar, alongside sheet-like **EXPLORER / EXPERIMENTER / ARCHITECT** tabs. Each tab retains separate glass bricks, relationships, and viewport within the same canvas; prior work initializes in Explorer. Device time is explicitly **not externally verified**. Genesis is the only indicated active app; temperature and external application usage history are not live. Preview uses isolated browser storage and preserves earlier demos. No authenticated sync, agent execution, or canonical Thinking Graph writes.
+
 ## Athena Front Porch → Genesis — Integrated Handoff Demo
 
 [**Open Athena Front Porch + Genesis (Integrated)**](https://jcholman.github.io/proam-labs-demos/athena-to-genesis-v0-3/) · [**Open Genesis Workbench**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**Open Genesis Import & Merge Preview**](https://jcholman.github.io/proam-labs-demos/genesis-merge-preview/)
