@@ -109,6 +109,23 @@ function render(){
  [ 'Outcome',r.outcome||'Not observed' ]].forEach(function(pair){
   info.append(make('dt',pair[0]),make('dd',pair[1]));
  });desc.append(info);
+ // Contract is selected once during candidate setup and inherited by opportunities.
+ // This read-only view cannot record a new choice or imply CP5 verification.
+ var prefTool=window.__RTS_PRESENTATION_PREF__;
+ var pref=prefTool?prefTool.get(r.requisition||''):null;
+ var effective=pref?(pref.label+' '+pref.version):'Not loaded';
+ var contractPanel=make('section',null,'tm-presentation-pref');
+ contractPanel.append(make('strong','Presentation contract · '+effective));
+ contractPanel.append(make('p',(pref&&pref.scope==='OPPORTUNITY_OVERRIDE'?'Explicit opportunity override':'Inherited candidate default')+
+   (pref&&pref.source==='live-register'?' · verified against RTS register':' · register refresh pending')+
+   '. The same presentation contract applies before the document is rendered; content and evidence remain governed separately.','small muted'));
+ if(history[4].kind!=='accepted'){
+   contractPanel.append(make('p','At CP5: Do you want to KEEP '+effective+' or CHANGE to another contract? Reconfirm the selected visual output before Ready to Submit. No approval is recorded by displaying this prompt.','tm-pref-question'));
+ }else{
+   contractPanel.append(make('p','CP5 content verification alone does not establish presentation fidelity; confirm that the approved document matches its selected contract.','tm-pref-question'));
+ }
+ if(prefTool&&prefTool.registerUrl)contractPanel.append(link('Inspect recorded presentation preference',prefTool.registerUrl));
+ desc.append(contractPanel);
  if(ownerReported(r)&&!receiptVerified(r)){
   desc.append(make('p','Candidate statement: submitted. This is NOT yet independently verified placement evidence; exact submission date and channel remain unestablished.','tm-warning'));
  }
@@ -147,6 +164,7 @@ $('rtsModePilot').addEventListener('click',function(){setMode('pilot');});
 $('tmRecordSelect').addEventListener('change',function(e){
  var gallery=window.__RTS_GALLERY_READ_ONLY__;if(gallery)gallery.select(e.target.value);
 });
+window.addEventListener('rts:presentation-preference-updated',function(){if(mode==='tracker' && selected)render();});
 window.addEventListener('rts:sheet-opportunity-selected',function(e){
  if(!e.detail||!e.detail.record)return;
  selected=e.detail.record;source=e.detail.source;checked=e.detail.checkedAt||'';
