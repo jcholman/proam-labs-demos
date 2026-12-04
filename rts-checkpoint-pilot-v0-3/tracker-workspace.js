@@ -135,6 +135,8 @@ function render(){
  var actions=make('div',null,'tm-actions');
  if(safe(r.folderUrl))actions.append(link('Canonical opportunity folder',r.folderUrl));
  if(safe(r.resumeUrl)&&!(r.company==='Advantage Tech'&&r.role==='Sr. AI Context Engineer'))actions.append(link('Tracker-linked resume',r.resumeUrl));
+ if(source==='live' && r.requisition==='R26025132' && history[4].kind!=='accepted')
+   actions.append(link('Interactive CP5 optional improvements','./optional-improvements.html?case=R26025132'));
  if(safe(r.employerAtsUrl))actions.append(link('Open Employer ATS'+(r.atsUsed?' — '+r.atsUsed:''),r.employerAtsUrl));
  var c=r.requisition||r.role,caseUrl='./proof-of-work.html?case='+encodeURIComponent(c);
  actions.append(link('Proof-of-work companion ↗',caseUrl));
