@@ -234,7 +234,7 @@
     var pkg=currentPackage(x.requisition);
     if(pkg&&safePackageUrl(pkg.url)){
       addAction('Alpha application review package',pkg.url,
-        'Resume Word/PDF · purpose-led cover letter · optional QA checklist · '+pkg.status+' (not Ready to Submit)',
+        'Resume Word/PDF · purpose-led cover letter · optional QA checklist · '+pkg.status+' · CP6 '+(pkg.cp6||'NOT VERIFIED'),
         'folder');
     }
     if(safeUrl(x.folderUrl))addAction('Canonical opportunity folder',x.folderUrl,'Full source and derivative inventory','folder');
@@ -330,7 +330,7 @@
         var seen={};
         payload.table.rows.forEach(function(row){
           var c=(row.c||[]).map(cell),req=c[2],url=safePackageUrl(c[10]);
-          if(!req||!url||!/^CANDIDATE_REVIEW|READY_FOR_REVIEW|APPROVED$/.test(c[9]))return;
+          if(!req||!url||!/^(?:CANDIDATE_REVIEW|READY_FOR_REVIEW|APPROVED)$/.test(c[9]))return;
           seen[req]={url:url,status:c[9],packageId:c[0],cp5:c[13],cp6:c[14]};
         });
         packageRecords=seen;packageStatus='live';
