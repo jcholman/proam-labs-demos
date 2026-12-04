@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>UPS · R26025132 | Candidate Alignment Snapshot · proAM Labs RTS</title>
+<style>
+:root{--ink:#193348;--muted:#526679;--paper:#f5f1e9;--white:#fff;--line:#d7d6d1;--teal:#217769;--teal-bg:#e6f1ed;--amber:#a77326;--amber-bg:#f7f0e2;--red:#af5648;--red-bg:#fbeeea;--gold:#ad8b4a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+a{color:#205d78;text-underline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 22px 80px}
+.kicker{font-size:11px;letter-spacing:.14em;color:#805e31;font-weight:800;text-transform:uppercase}
+h1{font-size:clamp(31px,5vw,51px);letter-spacing:-.035em;line-height:1.1;margin:8px 0 14px}
+h2{font-size:23px;line-height:1.25;margin:0 0 11px}
+h3{font-size:17px;line-height:1.3;margin:0 0 7px}
+p{margin:7px 0 13px}
+.small{font-size:12px;color:var(--muted)}
+.lead{font-size:18px;max-width:780px;color:#3a5164}
+.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:28px}
+.chip{font-size:11px;font-weight:750;border:1px solid var(--line);padding:6px 10px;border-radius:99px;background:#fff}
+.chip.teal{border-color:#8abbb0;background:var(--teal-bg);color:#195f56}
+.chip.amber{border-color:#e4cca3;background:var(--amber-bg);color:#82591c}
+.panel{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:23px;margin:15px 0}
+.primary{border-left:4px solid var(--teal);background:#f8fbf9}
+.grid{display:grid;grid-template-columns:1.18fr .82fr;gap:15px}
+section{margin-top:26px}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);font-weight:800}
+.meta{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.meta span{padding:5px 9px;background:white;border:1px solid var(--line);border-radius:6px;font-size:12px}
+.expression{margin-bottom:10px;border:1px solid #c4d8d2;border-radius:10px;padding:15px;background:#f4faf7}
+.expression.secondary{border-color:#e5d5b9;background:#fdfaf4}
+.expression h3{margin-bottom:3px}
+.expression p{margin-bottom:8px;font-size:14px}
+.expression a{font-weight:650}
+.summary{font-size:15px;color:#2c4558}
+.bar{height:28px;display:flex;border-radius:7px;overflow:hidden;margin:18px 0 12px;background:#ddd}
+.bar span{display:block;height:100%}
+.bar .strong{width:70%;background:#277d6f}
+.bar .partial{width:20%;background:#d7aa55}
+.bar .gap{width:10%;background:#b66355}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+.stat{font-size:26px;font-weight:800;line-height:1}
+.stat-title{font-size:12px;color:var(--muted)}
+.statline{display:flex;gap:24px;flex-wrap:wrap}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 0}
+.controls button{border:1px solid #cdd3d1;background:white;color:var(--ink);padding:8px 12px;border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+.controls button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.req{background:white;border:1px solid var(--line);border-radius:9px;padding:16px}
+.req .kind{display:inline-block;font-size:11px;text-transform:uppercase;font-weight:750;letter-spacing:.03em;margin-bottom:9px}
+.req.strong{border-left:3px solid var(--teal)}
+.req.strong .kind{color:var(--teal)}
+.req.partial{border-left:3px solid var(--amber)}
+.req.partial .kind{color:var(--amber)}
+.req.gap{border-left:3px solid var(--red)}
+.req.gap .kind{color:var(--red)}
+.req p{color:#4a6073;font-size:13px;margin-bottom:0}
+.bottom{border-top:1px solid #d7d3cb;margin-top:30px;padding-top:18px;font-size:13px;color:var(--muted)}
+.callout{background:#f9f6ef;border-left:3px solid var(--gold);padding:11px 15px;margin:13px 0}
+.flow{display:flex;gap:8px;flex-wrap:wrap}
+.flow span{padding:7px 10px;background:#eef2f4;border-radius:6px;font-size:12px}
+.flow .now{background:#e2eee9;color:#1c6657}
+.flow .hold{background:#fff2dc;color:#7d561b}
+@media(max-width:720px){.grid,.cards{grid-template-columns:1fr}.wrap{padding:20px 15px 60px}.panel{padding:18px}.statline{gap:15px}.top{margin-bottom:18px}}
+@media print{.controls{display:none}.req[hidden]{display:block!important}.wrap{padding:8px}.panel{break-inside:avoid}a:after{content:""}}
+
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bar a{display:block;height:100%;text-decoration:none;transition:filter .15s}
+.bar a:hover{filter:brightness(1.13)}.bar a:focus-visible{outline:3px solid #182e43;outline-offset:-3px}
+.legend a{display:inline-flex;align-items:center;gap:6px;color:var(--ink);text-decoration:underline;text-decoration-color:transparent;font-weight:650}
+.legend a:hover,.legend a:focus-visible{text-decoration-color:currentColor}
+.evidence-groups{display:grid;gap:21px}.evidence-group{scroll-margin-top:26px;outline:none}
+.evidence-group:target{background:#eff5f6;box-shadow:0 0 0 9px #eff5f6;border-radius:3px}
+.evidence-group-heading{display:flex;gap:14px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}
+.evidence-group-heading h3{font-size:18px;margin:0 0 4px}.evidence-group-heading p{margin:0}.evidence-group-heading a{font-size:12px;white-space:nowrap;font-weight:650}
+.evidence-group[hidden]{display:none}@media(max-width:540px){.evidence-group-heading{align-items:flex-start}.evidence-group-heading a{white-space:normal;text-align:right}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <nav class="top"><a href="../index.html">← Trinity candidate representations</a><a href="../../../rts-checkpoint-pilot-v0-3/?case=R26025132">RTS checkpoint pilot →</a></nav>
+  <div class="kicker">proAM Labs · RTS / Trinity · Decision snapshot · December 4, 2026</div>
+  <h1>UPS opportunity: How does your experience align?</h1>
+  <p class="lead">A readable, source-grounded view of one job against one evolving candidate profile. It shows the best professional expression, transferable experience, and meaningful gaps <strong>before</strong> a resume is approved.</p>
+  <div class="meta"><span>UPS · Senior Analyst, AI Governance Platform (Flex)</span><span>Requisition R26025132</span><span>Louisville eligible · 3-day hybrid</span><span>Human approval pending</span></div>
+
+  <section class="panel" aria-labelledby="fit-title">
+    <div class="eyebrow">01 · Alignment assessment — start here</div>
+    <h2 id="fit-title">Ten requirements, three evidence states</h2>
+    <div class="statline">
+      <div><div class="stat">7</div><div class="stat-title">Strong / transferable</div></div>
+      <div><div class="stat">2</div><div class="stat-title">Developing / partial</div></div>
+      <div><div class="stat">1</div><div class="stat-title">Direct platform gap</div></div>
+    </div>
+    <p class="small"><strong>Click a color</strong> to jump to its evidence group. This describes coverage, not hiring probability.</p><div class="bar" role="group" aria-label="Interactive evidence-coverage chart">
+<a class="strong" href="#evidence-strong" data-jump="strong" aria-label="7 strong or transferable requirements; jump to evidence" title="View 7 strong or transferable requirements"><span class="sr-only">7 strong or transferable</span></a>
+<a class="partial" href="#evidence-partial" data-jump="partial" aria-label="2 developing or partial requirements; jump to evidence" title="View 2 developing or partial requirements"><span class="sr-only">2 developing or partial</span></a>
+<a class="gap" href="#evidence-gap" data-jump="gap" aria-label="1 direct platform gap; jump to evidence" title="View 1 direct platform gap"><span class="sr-only">1 direct platform gap</span></a></div>
+    <div class="legend" aria-label="Evidence group links"><a href="#evidence-strong" data-jump="strong"><i style="background:#277d6f"></i> 7 strong / transferable ↘</a><a href="#evidence-partial" data-jump="partial"><i style="background:#d7aa55"></i> 2 developing / partial ↘</a><a href="#evidence-gap" data-jump="gap"><i style="background:#b66355"></i> 1 platform gap ↘</a></div>
+    <p class="small">Source: UPS R26025132 role description compared with the November 10 Master Resume v2 and prior Humana/KData evidence reviews. Categories are qualitative; no weighted or numerical suitability score is implied.</p>
+  </section>
+
+  <section class="grid" aria-label="Recommended candidate expression and conclusion">
+    <div class="panel primary">
+      <div class="eyebrow">02 · Which Trinity derivative speaks to the role?</div>
+      <h2>Lead with Data Governance &amp; Integration Architecture</h2>
+      <div class="expression">
+        <div class="kicker">Primary · Trinity Expression III</div>
+        <h3>Enterprise data governance and integration</h3>
+        <p>IBM InfoSphere, Consumer 360 / Golden Record, quality business rules, governed data records, reporting and stakeholder operations directly address most of UPS's day-to-day responsibilities.</p>
+        <a href="../v0-3-1/data-governance.html">Explore Expression III</a>
+      </div>
+      <div class="expression secondary">
+        <div class="kicker">Supporting · Trinity Expression II</div>
+        <h3>AI and technical product leadership</h3>
+        <p>Applied AI governance, human-in-the-loop review, prototype workflows and lifecycle awareness provide the supporting contemporary AI perspective.</p>
+        <a href="../v0-3-1/ai-product.html">Explore Expression II</a>
+      </div>
+      <p class="small"><strong>Resume delivery:</strong> Compose a UPS-specific derivative from the Master; use a CLEAN single-column Workday presentation. This does not create a new Master or imply proof of AI platform production ownership.</p>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">03 · Executive summary</div>
+      <h2>Qualified to keep working</h2>
+      <p class="summary">The strongest evidence is your production enterprise governance, platform support, operational reporting and workflow improvement. Recent applied AI work is relevant but has a different maturity level.</p>
+      <div class="callout"><strong>Decisive gap:</strong> Direct experience administering <em>IBM watsonx.governance</em> is not demonstrated. IBM InfoSphere is a distinct platform.</div>
+      <p class="small">This is a candidate-side fit interpretation, not an employer score, validated hiring probability, or claim that the resume is ready to submit.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="matrix-title">
+    <div class="eyebrow">04 · Open the evidence</div><h2 id="matrix-title">Requirement-to-candidate matrix</h2>
+    <p class="small">Choose a category to narrow the ten areas. Each card distinguishes UPS's requirement from the available candidate evidence.</p>
+    <div class="controls" role="group" aria-label="Filter requirement evidence">
+      <button type="button" aria-pressed="true" data-filter="all">All 10</button>
+      <button type="button" aria-pressed="false" data-filter="strong">Strong / transferable (7)</button>
+      <button type="button" aria-pressed="false" data-filter="partial">Developing (2)</button>
+      <button type="button" aria-pressed="false" data-filter="gap">Gap (1)</button>
+    </div>
+    <div class="evidence-groups" id="requirement-cards">
+<section class="evidence-group" id="evidence-strong" data-group="strong" tabindex="-1" aria-labelledby="evidence-strong-title"><div class="evidence-group-heading"><div><h3 id="evidence-strong-title">Seven strong / transferable requirements</h3><p class="small">Enterprise production or relevant transferable experience.</p></div><a href="#fit-title">↑ Back to overview</a></div><div class="cards"><article class="req strong" data-kind="strong"><span class="kind">Transferable · 03</span><h3>Workflows, forms and inventories</h3><p>SharePoint, PowerApps, Power BI and SQL-based quality reporting workflows provide applied enterprise process configuration experience.</p></article>
+<article class="req strong" data-kind="strong"><span class="kind">Strong · 04</span><h3>Records and data quality</h3><p>Consumer 360 / Golden Record rules, data completeness, identity resolution, consent controls and multi-system governance.</p></article>
+<article class="req strong" data-kind="strong"><span class="kind">Transferable · 05</span><h3>Issue coordination and escalation</h3><p>Quality Database defect tracking, cross-functional product ownership and process problem-solving; ServiceNow operation is not specifically established.</p></article>
+<article class="req strong" data-kind="strong"><span class="kind">Strong · 06</span><h3>Metrics and operational reporting</h3><p>Power BI dashboards, Azure Synapse reporting, quality measures, capacity forecasts and candidate-reported accuracy improvements.</p></article>
+<article class="req strong" data-kind="strong"><span class="kind">Transferable · 07</span><h3>Training and user enablement</h3><p>Clinical system onboarding, stakeholder support and enterprise operational reporting enablement.</p></article>
+<article class="req strong" data-kind="strong"><span class="kind">Strong · 08</span><h3>Process improvement</h3><p>Documented in candidate Master: reducing delivery cycle time from 60 to 30 days and improving quality/adherence measures from 65% to 90%.</p></article>
+<article class="req strong" data-kind="strong"><span class="kind">Strong · 10</span><h3>Communication and organization</h3><p>Technical product ownership, BI team leadership, partner collaboration and cross-functional requirements translation.</p></article></div></section>
+<section class="evidence-group" id="evidence-partial" data-group="partial" tabindex="-1" aria-labelledby="evidence-partial-title"><div class="evidence-group-heading"><div><h3 id="evidence-partial-title">Two developing / partial requirements</h3><p class="small">Applied AI research / pilots, not proven corporate production operations.</p></div><a href="#fit-title">↑ Back to overview</a></div><div class="cards"><article class="req partial" data-kind="partial"><span class="kind">Developing · 02</span><h3>AI intake, assessment and review</h3><p>proAM's governed AI pilot uses structured intake, review and authorization; a production enterprise AI model inventory is not evidenced.</p></article>
+<article class="req partial" data-kind="partial"><span class="kind">Developing · 09</span><h3>AI lifecycle and governance frameworks</h3><p>Applied GenAI specialist education and proAM governance research provide conceptual and pilot experience, not independently verified corporate framework execution.</p></article></div></section>
+<section class="evidence-group" id="evidence-gap" data-group="gap" tabindex="-1" aria-labelledby="evidence-gap-title"><div class="evidence-group-heading"><div><h3 id="evidence-gap-title">One direct platform gap</h3><p class="small">Exact preferred technology without evidenced hands-on operating experience.</p></div><a href="#fit-title">↑ Back to overview</a></div><div class="cards"><article class="req gap" data-kind="gap"><span class="kind">Direct platform gap · 01</span><h3>IBM watsonx.governance support</h3><p>UPS needs platform administration. Candidate has IBM InfoSphere enterprise MDM and governance history, but no verified watsonx.governance operation.</p></article></div></section>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="Chronology and next stage">
+    <div class="panel">
+      <div class="eyebrow">05 · Master continuity</div>
+      <h2>What must change before the resume?</h2>
+      <p><strong>No structural rebuild is necessary.</strong> The November 10 Master is sufficient for UPS derivation. A previously confirmed correction—Humana employment ended in <strong>November 2025</strong>, not December—should be promoted into a separately versioned Master after review.</p>
+      <p class="small">The UPS draft already uses the candidate-confirmed month. Metrics and personal implementation scope remain subject to candidate sign-off.</p>
+    </div>
+    <div class="panel">
+      <div class="eyebrow">06 · Current workflow</div>
+      <h2>Stop before false readiness</h2>
+      <div class="flow"><span class="now">1 · Presented</span><span class="now">2 · Qualified</span><span class="hold">3 · Alignment review pending</span><span class="now">4 · Draft presented</span><span>5 · Resume not verified</span><span>6 · Not authorized</span><span>7 · No submission receipt</span></div>
+      <p class="small">The tracker and this display are read-only. This web page does not modify Master evidence, authorize submission, or synchronize with the browser-local checkpoint instrument.</p>
+    </div>
+  </section>
+
+  <footer class="bottom">proAM Labs · Trinity / RTS · UPS R26025132 · Working snapshot v0.2 (December 4, 2026). Derived from candidate-supplied evidence; this is not a candidate credential certificate or UPS endorsement. <a href="../index.html">Return to Trinity</a> · <a href="https://hcmportal.wd5.myworkdayjobs.com/Search/job/US---AIR-GROUP-BUILDING-KYARP/AI-Governance--Senior-Product-Manager_R26025132" rel="noopener noreferrer">Original Workday listing</a></footer>
+</main>
+<script>
+(function(){
+  var buttons=Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var groups=Array.prototype.slice.call(document.querySelectorAll('[data-group]'));
+  function setFilter(value){
+    buttons.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-filter')===value));});
+    groups.forEach(function(g){g.hidden=value!=='all' && g.getAttribute('data-group')!==value;});
+  }
+  buttons.forEach(function(b){b.addEventListener('click',function(){setFilter(b.getAttribute('data-filter'));});});
+  Array.prototype.slice.call(document.querySelectorAll('[data-jump]')).forEach(function(a){
+    a.addEventListener('click',function(){setFilter(a.getAttribute('data-jump'));});
+  });
+  var initial=(window.location.hash||'').replace('#evidence-','');
+  if(['strong','partial','gap'].indexOf(initial)>=0)setFilter(initial);
+}());
+</script>
+</body></html>

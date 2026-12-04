@@ -26,15 +26,56 @@
 
   function str(x){return x==null?'':String(x).trim();}
   function safeUrl(value){
-    try{var url=new URL(str(value),window.location.href);return url.protocol==='https:'?url.href:null;}catch(e){return null;}
+    // An empty or relative value is NOT a receipt. Never resolve missing evidence to this page.
+    var input=str(value);
+    if(!input || input.slice(0,8).toLowerCase()!=='https://')return null;
+    try{var url=new URL(input);return url.protocol==='https:'?url.href:null;}catch(e){return null;}
   }
   function key(x){return [x.company||'',x.requisition||x.role||''].join('|');}
   function output(name,value,klass){
     var e=document.createElement(name);if(value!=null)e.textContent=str(value);if(klass)e.className=klass;return e;
   }
-  function link(label,href,hint){
-    var a=output('a',label);a.href=safeUrl(href)||'#';a.target='_blank';a.rel='noopener noreferrer';
-    if(hint)a.append(output('em',hint));return a;
+  // Inline Lucide outline paths keep action icons available without third-party runtime scripts.
+  var lucidePaths={
+    'folder':'<path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-9l-2-3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z"/>',
+    'file-text':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+    'clipboard-check':'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/>',
+    'file-user':'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><circle cx="12" cy="13" r="2"/><path d="M9 19a3 3 0 0 1 6 0"/>',
+    'receipt':'<path d="M4 2v20l4-2 4 2 4-2 4 2V2l-4 2-4-2-4 2-4-2Z"/><path d="M8 10h8"/><path d="M8 14h8"/><path d="M8 18h5"/>',
+    'external-link':'<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
+    'book-open':'<path d="M12 7v14"/><path d="M3 18V5a1 1 0 0 1 1-1h4a4 4 0 0 1 4 4 4 4 0 0 1 4-4h4a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-5a3 3 0 0 0-3 3 3 3 0 0 0-3-3H4a1 1 0 0 1-1-1Z"/>',
+    'chart-no-axes-combined':'<path d="M12 16v5"/><path d="M16 14v7"/><path d="M20 10v11"/><path d="m22 3-8.5 8.5-5-5L2 13"/><path d="M16 3h6v6"/>'
+  };
+  function lucide(name){
+    var svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');
+    svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.8');
+    svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+    svg.setAttribute('width','19');svg.setAttribute('height','19');svg.setAttribute('aria-hidden','true');
+    svg.classList.add('sg-lucide');
+    svg.innerHTML=lucidePaths[name]||lucidePaths['file-text'];
+    return svg;
+  }
+  function link(label,href,hint,iconName,local){
+    // Relative navigation is only allowed for explicitly marked same-site UI routes.
+    // Source documents, ATS URLs and receipt evidence must remain explicit HTTPS.
+    var resolved=null;
+    if(local){try{resolved=new URL(href,window.location.href);if(resolved.origin!==window.location.origin)resolved=null;}catch(e){resolved=null;}}
+    else resolved=safeUrl(href);
+    if(!resolved)return null;
+    var a=output('a',null,iconName?'sg-action-link':'');
+    a.href=resolved.href||resolved;a.target='_blank';a.rel='noopener noreferrer';
+    if(iconName){
+      a.append(lucide(iconName));
+      var copy=output('span',null,'sg-action-copy');
+      copy.append(output('strong',label));
+      if(hint)copy.append(output('em',hint));
+      a.append(copy,lucide('external-link'));
+    }else{
+      a.textContent=label;
+      if(hint)a.append(output('em',hint));
+    }
+    return a;
   }
   function safeCell(cell){if(!cell)return'';return str(cell.f!=null?cell.f:cell.v);}
   function normalizeTable(payload){
@@ -63,7 +104,8 @@
     // The tracker may carry either a durable receipt URL OR a governed VERIFIED placement state with an exact submission date.
     var state=str(x.application);
     var datedVerified=/^verified$/i.test(state)&&!!str(x.submissionDate);
-    var receiptVerified=!!safeUrl(x.receiptUrl)&&/submission.verified|receipt verified|verified/i.test(state);
+    // Require an affirmative state. "NOT VERIFIED" and "RECEIPT NOT VERIFIED" are not evidence.
+    var receiptVerified=!!safeUrl(x.receiptUrl)&&/^(verified|submission verified|receipt verified)$/i.test(state);
     return datedVerified||receiptVerified;
   }
   function usableResume(x){
@@ -147,25 +189,61 @@
     if(ownerReported(x)&&!submissionVerified(x)){
       detail.append(output('p','Owner reports application submitted; no matching external receipt has been verified in the tracker. This does not independently establish readiness authorization or placement time.','sg-warning'));
     }
-    var grid=output('div',null,'sg-grid'),one=output('div',null,'sg-column'),two=output('div',null,'sg-column');
-    one.append(output('h4','Opportunity evidence & current source'));
-    var links=output('div',null,'sg-links');
-    links.append(link('Proof-of-work companion · printable overview','./proof-of-work.html?case='+encodeURIComponent(x.requisition||x.company+'|'+x.role),'Shareable link to evidence, resume versions and RTS v0.3'));
-    if(safeUrl(x.folderUrl))links.append(link('Open canonical opportunity folder',x.folderUrl,'Full up-to-date file inventory'));
-    if(safeUrl(x.sourceUrl))links.append(link('Original source / job description',x.sourceUrl));
-    if(safeUrl(x.alignmentUrl))links.append(link('Candidate alignment',x.alignmentUrl));
+    // Full-width, two-column action controls on desktop; QA follows below.
+    var workflow=output('div',null,'sg-workflow');
+    var actions=output('section',null,'sg-workflow-section');
+    actions.append(output('h4','Opportunity evidence & current source'));
+    var links=output('div',null,'sg-action-grid');
+    function addAction(label,url,hint,iconName,local){
+      var a=link(label,url,hint,iconName,local);
+      if(a)links.append(a);
+    }
+    addAction('Proof of work · printable overview','./proof-of-work.html?case='+encodeURIComponent(x.requisition||x.company+'|'+x.role),'View evidence and resume history','book-open',true);
+    if(x.company==='UPS' && x.requisition==='R26025132'){
+      addAction('Visual alignment assessment','../showcase/trinity/ups-r26025132/','Interactive evidence snapshot · 7 strong, 2 developing, 1 gap','chart-no-axes-combined',true);
+    }
+    if(safeUrl(x.folderUrl))addAction('Canonical opportunity folder',x.folderUrl,'Full source and derivative inventory','folder');
+    if(safeUrl(x.sourceUrl))addAction('Original job description',x.sourceUrl,'Employer source record','file-text');
+    if(safeUrl(x.alignmentUrl))addAction('Candidate alignment document',x.alignmentUrl,'Evidence matrix and disposition','clipboard-check');
     if(safeUrl(x.resumeUrl)&&!(x.company==='Advantage Tech'&&x.role==='Sr. AI Context Engineer'))
-      links.append(link('Resume linked in live tracker',x.resumeUrl,'May point to an earlier version; see preserved versions'));
-    if(safeUrl(x.receiptUrl))links.append(link('Recorded receipt reference (requires verification)',x.receiptUrl));
-    if(safeUrl(x.employerAtsUrl))links.append(link('Open employer ATS'+(x.atsUsed?' — '+x.atsUsed:''),x.employerAtsUrl,'Return to the employer application system'));
-    if(!links.children.length)one.append(output('p','No durable source link recorded for this opportunity.','sg-placeholder'));else one.append(links);
-    two.append(output('h4','Preserved resume progression & QA'));
-    var versions=output('div',null,'sg-links');
+      addAction('Resume in current tracker',x.resumeUrl,'Working derivative · verify exact version before use','file-user');
+    if(safeUrl(x.receiptUrl))addAction('Recorded receipt reference',x.receiptUrl,'Check receipt provenance and verification status','receipt');
+    if(safeUrl(x.employerAtsUrl))addAction('Employer ATS'+(x.atsUsed?' · '+x.atsUsed:''),x.employerAtsUrl,'Open the employer application system','external-link');
+    if(!links.children.length)actions.append(output('p','No available source links are recorded for this opportunity.','sg-placeholder'));
+    else actions.append(links);
+    workflow.append(actions);
+
+    var qa=output('section',null,'sg-workflow-section sg-workflow-qa');
+    qa.append(output('h4','Resume progression & evidence status'));
+    var stateGrid=output('div',null,'sg-qa-status-grid');
+    function stateCard(title,value){
+      var c=output('div',null,'sg-qa-status-card');
+      c.append(output('strong',title));
+      c.append(output('p',value||'NOT VERIFIED'));
+      return c;
+    }
+    var liveResume=safeUrl(x.resumeUrl) && !(x.company==='Advantage Tech'&&x.role==='Sr. AI Context Engineer');
+    stateGrid.append(stateCard('Tracker resume',liveResume?'Linked · check draft / final status':'No supported live resume link'));
+    stateGrid.append(stateCard('Readiness',x.authorization||'NOT VERIFIED'));
+    stateGrid.append(stateCard('Submission',submissionVerified(x)?'VERIFIED':(x.application||'NOT VERIFIED')));
+    qa.append(stateGrid);
+    var versions=output('div',null,'sg-archive-links');
     (x.archives||[]).forEach(function(a){
-      if(safeUrl(a.url))versions.append(link(a.label,a.url,a.type+' · '+a.status));
+      if(safeUrl(a.url)){
+        var saved=link(a.label,a.url,a.type+' · '+a.status,'file-user');
+        if(saved)versions.append(saved);
+      }
     });
-    if(!versions.children.length)two.append(output('p','No same-opportunity resume files verified for this published archive.','sg-placeholder'));else two.append(versions);
-    grid.append(one,two);detail.append(grid);
+    if(versions.children.length){
+      qa.append(output('p','Additional archived versions in the published snapshot:','sg-qa-caption'));
+      qa.append(versions);
+    }else{
+      qa.append(output('p',liveResume?
+        'The current tracker contains a resume link. No additional same-opportunity versions have been independently included in the dated public archive.':
+        'No same-opportunity archived resume version is recorded in the dated public snapshot.','sg-placeholder'));
+    }
+    workflow.append(qa);
+    detail.append(workflow);
     if(x.warning)detail.append(output('p',x.warning,'sg-warning'));
     var small=output('div',null,'sg-smallprint');
     small.append(output('span','Tracker row '+x.row+' · Authorization: '+(x.authorization||'NOT VERIFIED')+' · Placement: '+(x.application||'NOT VERIFIED')));
