@@ -42,3 +42,39 @@
 .sg-smallprint a{color:#2e5b72}
 @media(max-width:900px){.sg-checkpoints{grid-template-columns:repeat(4,minmax(0,1fr))}.sg-grid{grid-template-columns:1fr}}
 @media(max-width:650px){.sheet-gallery .sg-top,.sheet-gallery .sg-body{padding:17px}.sg-controls{grid-template-columns:1fr}.sg-controls button{justify-self:start}.sg-checkpoints{grid-template-columns:repeat(4,minmax(0,1fr))}.sg-detail{padding:12px}}
+
+/* Action-oriented desktop workspace: use two columns for navigation cards, and a separate QA lane. */
+.sg-workflow{display:grid;gap:19px;margin-top:20px}
+.sg-workflow-section h4{font-size:12px;text-transform:uppercase;letter-spacing:.65px;margin:0 0 10px;color:#526c7d}
+.sg-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sg-action-grid .sg-action-link,.sg-archive-links .sg-action-link{
+  display:flex;align-items:flex-start;gap:12px;min-height:72px;background:#fff;
+  padding:13px 14px;border:1px solid #cbdde4;border-radius:9px;text-decoration:none;
+  color:var(--ink);box-shadow:0 1px 2px rgba(25,45,56,.035);
+  transition:background-color .13s,border-color .13s,box-shadow .13s,transform .13s;
+}
+.sg-action-grid .sg-action-link:hover,.sg-archive-links .sg-action-link:hover{
+  border-color:#a68b59;background:#fffdf7;box-shadow:0 3px 12px rgba(30,50,65,.08);transform:translateY(-1px)
+}
+.sg-action-grid .sg-action-link:focus-visible,.sg-archive-links .sg-action-link:focus-visible{
+  outline:3px solid #357c9c;outline-offset:2px
+}
+.sg-action-grid .sg-lucide,.sg-archive-links .sg-lucide{flex:0 0 19px;color:#416f83;margin-top:2px}
+.sg-action-grid .sg-action-link>.sg-lucide:last-child,.sg-archive-links .sg-action-link>.sg-lucide:last-child{margin-left:auto;width:14px;height:14px;color:#758a94;flex-basis:14px}
+.sg-action-copy{flex:1;min-width:0;display:grid;gap:4px}
+.sg-action-copy strong{font-size:13px;font-weight:730;line-height:1.3;color:#213b4d}
+.sg-action-copy em{font-size:11px;line-height:1.3;color:#5e798a;font-weight:470;font-style:normal}
+.sg-workflow-qa{padding-top:16px;border-top:1px solid #d4e1e7}
+.sg-qa-status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sg-qa-status-card{background:#fff;border:1px solid #dae5e8;border-radius:8px;padding:12px;min-width:0}
+.sg-qa-status-card strong{font-size:11px;letter-spacing:.02em;color:#526b79}
+.sg-qa-status-card p{font-size:12px;line-height:1.45;margin:6px 0 0;color:#203c50;overflow-wrap:anywhere}
+.sg-qa-caption{font-size:11px;color:#607989;margin:13px 0 8px}
+.sg-archive-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+@media(max-width:720px){
+  .sg-action-grid,.sg-archive-links{grid-template-columns:1fr}
+  .sg-qa-status-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  .sg-action-grid .sg-action-link,.sg-archive-links .sg-action-link{transition:none}
+}
