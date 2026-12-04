@@ -199,6 +199,7 @@
       if(a)links.append(a);
     }
     addAction('Proof of work · printable overview','./proof-of-work.html?case='+encodeURIComponent(x.requisition||x.company+'|'+x.role),'View evidence and resume history','book-open',true);
+    addAction('Current resume version catalog','../showcase/trinity/#rtsCurrentVersions','Working vs published · latest registered versions','book-open',true);
     if(x.company==='UPS' && x.requisition==='R26025132'){
       addAction('Visual alignment assessment','../showcase/trinity/ups-r26025132/','Interactive evidence snapshot · 7 strong, 2 developing, 1 gap','chart-no-axes-combined',true);
     }
@@ -206,7 +207,7 @@
     if(safeUrl(x.sourceUrl))addAction('Original job description',x.sourceUrl,'Employer source record','file-text');
     if(safeUrl(x.alignmentUrl))addAction('Candidate alignment document',x.alignmentUrl,'Evidence matrix and disposition','clipboard-check');
     if(safeUrl(x.resumeUrl)&&!(x.company==='Advantage Tech'&&x.role==='Sr. AI Context Engineer'))
-      addAction('Resume in current tracker',x.resumeUrl,'Working derivative · verify exact version before use','file-user');
+      addAction(source==='live'?'Latest tracker-linked resume':'Resume in dated snapshot',x.resumeUrl,source==='live'?'Working derivative from current RTS record · review and approval are separate':'Fallback link may be older · inspect the source tracker for the latest version','file-user');
     if(safeUrl(x.receiptUrl))addAction('Recorded receipt reference',x.receiptUrl,'Check receipt provenance and verification status','receipt');
     if(safeUrl(x.employerAtsUrl))addAction('Employer ATS'+(x.atsUsed?' · '+x.atsUsed:''),x.employerAtsUrl,'Open the employer application system','external-link');
     if(!links.children.length)actions.append(output('p','No available source links are recorded for this opportunity.','sg-placeholder'));
