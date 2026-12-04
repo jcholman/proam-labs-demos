@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>RTS · CP5 Optional Improvements · UPS R26025132</title>
+<style>
+:root{--bg:#f3f1eb;--paper:#fff;--ink:#1d354a;--sub:#536879;--line:#d8dfdf;--accent:#236b69;--warm:#956d2d;--pink:#ae684f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink)}
+.wrap{max-width:950px;margin:0 auto;padding:25px 20px 75px}a{color:#155a79;text-underline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:28px;font-size:13px;flex-wrap:wrap}
+.eyebrow{font-size:11px;letter-spacing:.12em;color:var(--warm);font-weight:760;text-transform:uppercase}
+h1{font-size:clamp(27px,4vw,38px);line-height:1.15;margin:7px 0 10px}h2{font-size:19px;margin:0 0 6px}
+.lead{font-size:14px;color:var(--sub);max-width:800px;margin:0 0 22px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px 22px;margin-bottom:14px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.meta small{display:block;color:var(--sub)}.meta strong{font-size:13px}
+.instruction{border-left:4px solid #28796c;background:#eff7f4;padding:13px 16px;border-radius:4px;margin:16px 0;font-size:13px}
+.warning{border-left:4px solid #b68c3d;background:#fcf8ee;padding:12px 15px;border-radius:4px;font-size:13px}
+.qa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 16px;font-size:13px;margin-top:12px}
+.qa span::before{content:"✓";color:#26704c;font-weight:900;margin-right:8px}
+fieldset{border:0;padding:0;margin:0}legend{font-size:19px;font-weight:750;margin:0 0 3px}
+.item{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:18px;align-items:center}
+.item:first-of-type{margin-top:10px}.item b{display:block;font-size:14px;margin-bottom:4px}.item p{margin:0;color:var(--sub);font-size:12px;line-height:1.5}
+.item label{display:block;font-size:11px;font-weight:750;margin-bottom:4px;color:var(--sub)}
+select{font:inherit;font-size:13px;padding:9px 11px;border:1px solid #afc0c6;border-radius:7px;background:white;color:var(--ink);width:100%;cursor:pointer}
+select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #6ca6b5;outline-offset:2px}
+.choice{display:flex;gap:9px;align-items:start;border:1px solid var(--line);border-radius:7px;padding:10px;margin-top:8px;cursor:pointer}
+.choice input{margin:4px 2px 0 0;accent-color:#23796b}.choice span{font-size:13px}.choice strong{display:block;font-size:13px}.choice em{display:block;font-size:11px;color:var(--sub);font-style:normal}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+button{border:1px solid #b6c5c9;background:#fff;color:var(--ink);font:650 13px/1.2 inherit;padding:11px 16px;border-radius:7px;cursor:pointer;min-height:42px}
+button.primary{background:#213f55;border-color:#213f55;color:white}button:disabled{opacity:.45;cursor:not-allowed}
+.count{font-size:12px;color:var(--sub);font-weight:650;margin:10px 0 0}
+.hidden{display:none!important}.review{margin-top:13px;border:1px solid #b7d1c8;background:#f2f8f5;padding:14px;border-radius:7px}
+.review strong{display:block;margin-bottom:6px}.review p{margin:6px 0;font-size:13px}
+.next{border-top:1px solid #cdd9d8;padding-top:14px;margin-top:15px}
+.next a{display:inline-flex;background:#e4eff0;border:1px solid #b6d2d0;padding:11px 14px;border-radius:7px;font-weight:760;font-size:13px}
+.muted{color:var(--sub);font-size:12px}.foot{margin-top:15px;font-size:12px;color:var(--sub)}
+code{word-break:break-all}
+@media(max-width:620px){.meta{grid-template-columns:1fr}.qa{grid-template-columns:1fr}.item{grid-template-columns:1fr;gap:9px}.panel{padding:16px}.wrap{padding:18px 12px 48px}}
+@media print{.top,.actions,select{display:none}.panel{break-inside:avoid}body{background:white}.wrap{padding:0}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<nav class="top"><a href="./?case=R26025132#rtsTrackerMirror">← Back to UPS RTS opportunity</a><span class="eyebrow">RTS v0.3 · Candidate-controlled review</span></nav>
+<header><div class="eyebrow">Checkpoint 5 · Optional improvements</div><h1>Alpha's final QA decision</h1><p class="lead">Review candidate suggestions, record only what you choose, and return to the original employer source. A selected suggestion never automatically changes a resume, cover letter, file name or presentation.</p></header>
+<section class="panel" aria-label="Source package">
+<div class="meta"><div><small>Opportunity</small><strong>UPS · R26025132</strong></div><div><small>Resume baseline</small><strong>v0.4.1 · proAM CLASSIC</strong></div><div><small>Cover letter baseline</small><strong>v0.3 · Purpose-led</strong></div></div>
+<p class="instruction"><strong>Frozen source:</strong> The existing application package is read-only. An <strong>Apply</strong> selection means “propose this single change,” not “edit the document.” A human-approved before/after diff is required. Everything else—text, bullets, metrics, section order, page layout, dates, punctuation, and presentation—must remain exactly as reviewed.</p>
+<p class="muted" id="sourceStatus" role="status" aria-live="polite">Checking registered UPS package…</p>
+<div class="qa">
+<span>Two-page resume visually checked</span><span>Education institution and year grouped</span><span>All five roles use accomplishment bullets</span><span>Dates, title, and requisition reviewed</span>
+</div></section>
+<section class="panel">
+<fieldset><legend>Optional improvement choices</legend><p class="muted">Each item starts as <strong>No action</strong>. Choose Apply, Hold or Decline independently; no document will be changed here.</p><div id="items"></div></fieldset>
+<p id="counts" class="count" aria-live="polite">Five suggestions · zero changes authorized.</p>
+</section>
+<section class="panel">
+<fieldset><legend>Conclude this review</legend><p class="muted">This creates a local decision receipt you can give RTS for governed recording; it does not mark CP5 accepted in the tracker or authorize Workday submission.</p>
+<label class="choice"><input type="radio" name="outcome" value="KEEP_CURRENT" checked><span><strong>Keep current documents</strong><em>No approved edits; proceed with the existing resume and cover letter.</em></span></label>
+<label class="choice"><input type="radio" name="outcome" value="REQUEST_SCOPED_CHANGES"><span><strong>Request only selected improvements</strong><em>Pause CP5 acceptance until an exact proposed diff is reviewed and approved.</em></span></label>
+<label class="choice"><input type="radio" name="outcome" value="HOLD_PACKAGE"><span><strong>Hold / decline this package</strong><em>Do not present it as verified or Ready to Submit.</em></span></label>
+</fieldset>
+<div class="warning"><strong>Immutable-after-review rule:</strong> A post-review edit requires an exact target, approved replacement, and explicit Alpha authorization. Changes outside that scope are a qualification failure; stop, preserve the last approved source, and require a new review. A passing layout/grammar QA does not permit unrequested rewrites.</div>
+<div class="actions"><button class="primary" id="prepare" type="button">Prepare review decision</button><button id="reset" type="button">Reset choices</button></div>
+<p class="muted" id="error" aria-live="polite"></p>
+<div id="receipt" class="review hidden">
+<strong>Local review decision prepared — not yet recorded in RTS</strong>
+<p id="receiptSummary"></p>
+<div class="actions"><button id="copy" type="button">Copy decision for RTS</button><button id="download" type="button">Download decision JSON</button></div>
+<p id="copyStatus" class="muted" aria-live="polite"></p>
+<div class="next"><strong>Return to the original employer application source</strong>
+<p class="muted">This is the original Workday posting shared with the opportunity. Opening it does not itself establish CP5 acceptance, CP6 readiness or CP7 submission.</p>
+<a id="workday" href="https://hcmportal.wd5.myworkdayjobs.com/Search/job/US---AIR-GROUP-BUILDING-KYARP/AI-Governance--Senior-Product-Manager_R26025132" target="_blank" rel="noopener noreferrer">Open original UPS Workday posting ↗</a>
+</div></div>
+</section>
+<footer class="foot">Public demo limitation: this page never writes to Google Drive, the RTS tracker or employer systems. Candidate decisions must be separately recorded through an authorized workflow. Earlier v0.1 Word/PDF checklist files remain historical archive material; this interactive review is their successor.</footer>
+</main>
+<script>
+(function(){
+'use strict';
+const requisition='R26025132',pkg='UPS_R26025132_PKG_v0.2';
+const master={
+resume_docx:'fef3f1891d47deb4cd521cddce68bc162f047e03eb71824cbc2550d884622b7f',
+resume_pdf:'7475dec52faa3c5207962b4112c1bc75385e107532a37af032a8032b6ac35c1d',
+letter_docx:'790fc98d2c6292bcc98848d12aa5bacedfc6991c7432ed7d79b217b5fdee5ad3',
+letter_pdf:'f9a1c046dddab85050ed8bc7b33778c20a5da166f2161758702bcef53ba72830'
+};
+const improvements=[
+ {id:'QA-01',name:'Elevate applied research and provisional patent',detail:'Could emphasize governance innovation. This would change section hierarchy and must be specifically reviewed.'},
+ {id:'QA-02',name:'Group Purdue training with applied AI technical methods',detail:'May help scanning Python, RAG and evaluation skills together. Existing evidence remains unchanged.'},
+ {id:'QA-03',name:'Shorten selected architecture and matching-rule bullets',detail:'Only an exact replacement with the same evidenced meaning may be proposed; not a general rewrite.'},
+ {id:'QA-04',name:'Add evidenced metrics to earlier roles',detail:'Only if specific qualified measurements are supplied. Do not estimate or invent percentages, uptime or impact.'},
+ {id:'QA-05',name:'Include relevant public proof or project links',detail:'Only role-relevant, candidate-approved and publicly verifiable materials.'}
+];
+const WORKDAY='https://hcmportal.wd5.myworkdayjobs.com/Search/job/US---AIR-GROUP-BUILDING-KYARP/AI-Governance--Senior-Product-Manager_R26025132';
+const el=id=>document.getElementById(id);
+let latest=null,sourceMatch=false,receipt=null;
+const outcomes=['KEEP_CURRENT','REQUEST_SCOPED_CHANGES','HOLD_PACKAGE'];
+improvements.forEach(item=>{
+  const box=document.createElement('div');box.className='item';const info=document.createElement('div');
+  const title=document.createElement('b');title.textContent=item.id+' · '+item.name;
+  const detail=document.createElement('p');detail.textContent=item.detail;info.append(title,detail);
+  const ctrl=document.createElement('div'),lab=document.createElement('label');lab.textContent='Alpha decision';lab.setAttribute('for',item.id);
+  const select=document.createElement('select');select.id=item.id;select.dataset.item=item.id;
+  [['NONE','No action (default)'],['APPLY','Apply — proposal only'],['HOLD','Hold'],['DECLINE','Decline']].forEach(([value,label])=>{const opt=document.createElement('option');opt.value=value;opt.textContent=label;select.append(opt);});
+  ctrl.append(lab,select);box.append(info,ctrl);el('items').append(box);
+  select.addEventListener('change',()=>{invalidate();counts();});
+});
+document.querySelectorAll('input[name="outcome"]').forEach(x=>x.addEventListener('change',invalidate));
+function selected(){return improvements.map(i=>({id:i.id,description:i.name,decision:el(i.id).value}));}
+function outcome(){return document.querySelector('input[name="outcome"]:checked').value;}
+function counts(){const items=selected(),n=items.filter(x=>x.decision==='APPLY').length,hold=items.filter(x=>x.decision==='HOLD').length,decline=items.filter(x=>x.decision==='DECLINE').length;
+ el('counts').textContent=n+' proposed edits · '+hold+' on hold · '+decline+' declined · '+(items.length-n-hold-decline)+' no action. No edits authorized.';
+}
+function invalidate(){receipt=null;el('receipt').classList.add('hidden');el('copyStatus').textContent='';el('error').textContent='';}
+function presentSource(){
+ const x=el('sourceStatus');
+ if(sourceMatch)x.textContent='Source register confirmed · '+latest.id+' · Resume v0.4.1 / Letter v0.3. The documents remain unchanged.';
+ else x.textContent='Live source register not confirmed. Local selections are permitted for review, but cannot establish formal acceptance.';
+}
+function loadRegister(){
+ const cb='__rtsAlphaFrozenPackage',script=document.createElement('script');let done=false;
+ const clock=setTimeout(()=>finish(null),10000);
+ function val(cell){return cell==null?'':String(cell.f!=null?cell.f:cell.v!=null?cell.v:'').trim();}
+ function finish(data){
+ if(done)return;done=true;clearTimeout(clock);script.remove();try{delete window[cb];}catch(e){window[cb]=undefined;}
+ try{
+ const rows=data.table.rows.map(r=>(r.c||[]).map(val));const ok=rows.filter(r=>r[2]===requisition && r[0]===pkg);
+ if(data.status!=='ok'||ok.length!==1)throw Error('not matched');
+ const row=ok[0];latest={id:row[0],version:row[6],letter:row[7],status:row[9]};
+ sourceMatch=row[6].startsWith('v0.4.1')&&row[7].startsWith('v0.3')&&row[9]==='CANDIDATE_REVIEW';
+ }catch(e){sourceMatch=false;latest=null;}presentSource();
+ }
+ window[cb]=finish;script.onerror=()=>finish(null);
+ const tqx='out:json;responseHandler:'+cb;
+ script.src='https://docs.google.com/spreadsheets/d/14LChbwEP7Ugd2tUbSqKuGFInVPECnb78Jb6wTnyzh5M/gviz/tq?gid=2026120403&range=A1:S100&headers=1&tqx='+encodeURIComponent(tqx)+'&_='+Date.now();
+ document.head.append(script);
+}
+function message(x){return 'UPS R26025132 CP5 optional review · '+x.outcome+'\n'+x.decisions.map(d=>d.id+': '+d.decision+' — '+d.description).join('\n')+'\nRequested edit scope: '+(x.decisions.filter(y=>y.decision==='APPLY').map(z=>z.id).join(', ')||'NONE')+'\nFrozen source: Resume v0.4.1, Letter v0.3; package '+pkg+'\nNo changes authorized outside explicit before/after approval. No CP6 authorization or Workday submission. Original source: '+WORKDAY;}
+el('prepare').addEventListener('click',()=>{
+ const decisions=selected(),apply=decisions.filter(x=>x.decision==='APPLY'),out=outcome();
+ const conflict=(apply.length && out==='KEEP_CURRENT')||(!apply.length && out==='REQUEST_SCOPED_CHANGES');
+ if(conflict){el('error').textContent=apply.length?'You selected Apply. Choose Request only selected improvements, or set those entries to No action / Hold / Decline.':'Select at least one Apply proposal, or choose Keep current documents / Hold.';invalidate();el('error').textContent=apply.length?'Apply proposals require a scoped change request, not unchanged acceptance.':'No Apply proposal is selected; choose Keep or Hold.';return;}
+ const when=new Date().toISOString();
+ receipt={schema:'rts.cp5.optional-review.v0.2',kind:'CANDIDATE_LOCAL_DECISION_NOT_CANONICAL',opportunity:{employer:'UPS',requisition,role:'Senior Analyst, AI Governance Platform (Flex)'},package_id:pkg,source_match:sourceMatch,source_hashes_sha256:master,content_versions:{resume:'v0.4.1',cover_letter:'v0.3',presentation_contract:'PC-02-PROAM-CLASSIC v1.1'},decisions:decisions,outcome:out,authorized_changes:[],requested_proposals:apply.map(x=>x.id),unchanged_artifact_requirement:true,cp5_canonical_status:'PENDING_GOVERNED_RECORD',cp6:'NOT_AUTHORIZED',cp7:'NOT_VERIFIED',original_employer_source:WORKDAY,client_observed_at_unverified:when};
+ el('receiptSummary').textContent=out==='REQUEST_SCOPED_CHANGES'?'Only '+apply.length+' selected proposal(s) requested. No document may change until Alpha accepts a targeted before/after diff.':out==='KEEP_CURRENT'?'No document edits requested. Send the receipt for separate governed CP5 recording and final QA.':'The package is on hold. No approval or document change has been authorized.';
+ if(!sourceMatch)el('receiptSummary').textContent+=' Live source could not be verified; receipt is provisional.';
+ el('receipt').classList.remove('hidden');
+ el('receipt').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+el('copy').addEventListener('click',async()=>{if(!receipt)return;try{await navigator.clipboard.writeText(message(receipt));el('copyStatus').textContent='Decision copied. Send it to RTS for governed recording.';}catch(e){el('copyStatus').textContent='Clipboard unavailable. Download decision JSON instead.';}});
+el('download').addEventListener('click',()=>{if(!receipt)return;
+ const blob=new Blob([JSON.stringify(receipt,null,2)+'\n'],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.download='UPS_R26025132_CP5_Optional_Review_DECISION.json';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),3000);
+});
+el('reset').addEventListener('click',()=>{improvements.forEach(i=>el(i.id).value='NONE');document.querySelector('input[value="KEEP_CURRENT"]').checked=true;invalidate();counts();});
+el('workday').href=WORKDAY;
+counts();loadRegister();
+})();
+</script></body></html>

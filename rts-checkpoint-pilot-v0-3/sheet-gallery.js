@@ -234,8 +234,12 @@
     var pkg=currentPackage(x.requisition);
     if(pkg&&safePackageUrl(pkg.url)){
       addAction('Alpha application review package',pkg.url,
-        'Resume Word/PDF · purpose-led cover letter · optional QA checklist · '+pkg.status+' · CP6 '+(pkg.cp6||'NOT VERIFIED'),
+        'Resume Word/PDF · purpose-led cover letter · '+pkg.status+' · CP6 '+(pkg.cp6||'NOT VERIFIED'),
         'folder');
+      if(x.requisition==='R26025132')
+        addAction('CP5 optional improvements — interactive','./optional-improvements.html?case=R26025132',
+          'Apply / Hold / Decline · no edits by default · return to original employer source',
+          'clipboard-check',true);
     }
     if(safeUrl(x.folderUrl))addAction('Canonical opportunity folder',x.folderUrl,'Full source and derivative inventory','folder');
     addAction('Proof of work · printable overview','./proof-of-work.html?case='+encodeURIComponent(x.requisition||x.company+'|'+x.role),'Review preserved evidence and resume history','book-open',true);
