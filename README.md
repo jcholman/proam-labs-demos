@@ -13,6 +13,7 @@ Interactive product and architecture demos from proAM Labs.
 [**Open Genesis v0.4.6 — Explorer / Experimenter / Architect**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**v0.4.6 Review Archive**](https://jcholman.github.io/proam-labs-demos/genesis-v0-4-6-preview/) · [**Release requirement #68**](https://github.com/jcholman/proam-labs-demos/issues/68)
 
 **ALPHA-ACCEPTED BROWSER-LOCAL RELEASE.** The permanent Genesis URL now serves v0.4.6: device-local LED clock and date, three independently saved **EXPLORER / EXPERIMENTER / ARCHITECT** surfaces, **Save & Open** tab switching, non-destructive Import & Merge, and recovery controls. On first visit, saved canvases from the v0.4.6 preview and older local versions are copied and reconciled, retaining original browser records. Divergent versions are kept separately. The Front Porch **Continue in Genesis** handoff opens this permanent route. **Not cloud sync:** device time remains unverified; no authenticated cross-device sync, live AI model, temperature feed, external app usage monitoring, or canonical Thinking Graph writes. Export JSON for a portable backup.
+
 ## Athena Front Porch → Genesis — Integrated Handoff Demo
 
 [**Open Athena Front Porch + Genesis (Integrated)**](https://jcholman.github.io/proam-labs-demos/athena-to-genesis-v0-3/) · [**Open Genesis Workbench**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**Open Genesis Import & Merge Preview**](https://jcholman.github.io/proam-labs-demos/genesis-merge-preview/)
