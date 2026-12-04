@@ -12,16 +12,18 @@
   var status=el('sgStatus'),track=el('sgTrack'),detail=el('sgDetail'),position=el('sgPosition');
   var filters={search:'',type:'all'};
   var preferredCase=(new URLSearchParams(window.location.search).get('case')||'').trim();
+  var explicitInitialCase=Boolean(preferredCase),userNavigated=false;
   function applyRequestedSelection(){
     var match=cases.find(function(x){return preferredCase && (x.requisition===preferredCase || key(x)===preferredCase);});
-    if(!match && !selected) match=cases.find(function(x){return x.requisition==='R-425570';});
-    if(match && (!selected || preferredCase)){selected=key(match);preferredCase='';}
+    var autoNewest=source==='live'&&!explicitInitialCase&&!userNavigated;
+    if(!match && (!selected||autoNewest)) match=filtered()[0]||null; // latest confirmed work first
+    if(match && (!selected || preferredCase || autoNewest)){selected=key(match);preferredCase='';}
   }
   window.__RTS_GALLERY_READ_ONLY__={
     getCurrent:function(){return cases.find(function(x){return key(x)===selected;})||null;},
     getSource:function(){return source;},
     select:function(identity){var found=cases.find(function(x){return x.requisition===identity || key(x)===identity;});if(found)select(found);return !!found;},
-    all:function(){return cases.slice();}
+    all:function(){return cases.slice().sort(byRecentActivity);}
   };
   var headers=['Opportunity','Qualified','Aligned','Resume presented','Resume verified','Ready to submit','Receipt verified','Outcome observed'];
 
@@ -94,14 +96,14 @@
   function normalizeTable(payload){
     if(!payload||payload.status!=='ok'||!payload.table||!Array.isArray(payload.table.rows))throw Error('The sheet returned no usable table.');
     var out=payload.table.rows.map(function(r,i){
-      var a=Array.from({length:28},function(_,j){return safeCell((r.c||[])[j]);});
+      var a=Array.from({length:30},function(_,j){return safeCell((r.c||[])[j]);});
       return {
         row:i+5,qualified:a[0],company:a[1],role:a[2],requisition:a[3],location:a[4],
         sourceDescription:a[5],lifecycle:a[6],package:a[7],alignment:a[8],resumeState:a[9],
         authorization:a[10],application:a[11],submissionDate:a[12],interview:a[13],
         outcome:a[14],risk:a[16],sourceUrl:a[20],folderUrl:a[18],
         alignmentUrl:a[21],resumeUrl:a[22],applicationUrl:a[23],receiptUrl:a[24],
-        atsUsed:a[25],employerAtsUrl:a[26],notes:a[27]
+        atsUsed:a[25],employerAtsUrl:a[26],notes:a[27],activityDate:a[28],activityBasis:a[29]
       };
     }).filter(function(x){return x.company&&x.role&&x.company.toLowerCase()!=='company';});
     if(!out.length)throw Error('The public tracker returned no opportunity rows.');
@@ -141,14 +143,25 @@
     ];
   }
   function ownerReported(x){return /user.reported.submitted/i.test(str(x.application));}
-  function stateName(x){return submissionVerified(x)?'Submission verified':/blocked/i.test(x.package)?'Artifact blocked':ownerReported(x)?'Owner reports submitted · receipt pending':/not authorized/i.test(x.authorization)?'Readiness not authorized':x.lifecycle||'Status not recorded';}
+  function stateName(x){return submissionVerified(x)?(x.requisition==='R26025132'?'Submitted · Workday Pending':'Submission verified'):/blocked/i.test(x.package)?'Artifact blocked':ownerReported(x)?'Owner reports submitted · receipt pending':/not authorized/i.test(x.authorization)?'Readiness not authorized':x.lifecycle||'Status not recorded';}
+  function validDate(s){return /^20\d{2}-(?:0[1-9]|1[0-2])-(?:[0-2]\d|3[01])$/.test(str(s))?str(s):'';}
+  function byRecentActivity(a,b){
+    // The authoritative activity date is explicitly maintained in the RTS tracker.
+    // Older rows/snapshots fall back to submitted or qualification dates without fabricating a work event.
+    var aDate=validDate(a.activityDate)||validDate(a.submissionDate)||validDate(a.qualified);
+    var bDate=validDate(b.activityDate)||validDate(b.submissionDate)||validDate(b.qualified);
+    if(aDate!==bDate)return aDate>bDate?-1:1;
+    var aQual=validDate(a.qualified),bQual=validDate(b.qualified);
+    if(aQual!==bQual)return aQual>bQual?-1:1;
+    return (b.row||0)-(a.row||0);
+  }
   function filtered(){
     return cases.filter(function(x){
       if(filters.type==='resume'&&!usableResume(x))return false;
       if(filters.type==='verified'&&!submissionVerified(x))return false;
       var q=filters.search.trim().toLowerCase();
       return !q||[x.company,x.role,x.requisition,x.location,x.lifecycle].join(' ').toLowerCase().indexOf(q)>=0;
-    });
+    }).sort(byRecentActivity);
   }
   function render(){
     var visible=filtered(),count=cases.filter(submissionVerified).length;
@@ -165,6 +178,8 @@
       button.append(output('span',x.company,'sg-company'));
       button.append(output('strong',x.role));
       button.append(output('span',x.requisition||x.location||'No requisition recorded','small muted'));
+      var latest=validDate(x.activityDate),reference=latest||validDate(x.submissionDate)||validDate(x.qualified);
+      if(reference)button.append(output('span',(latest&& !/fallback/i.test(x.activityBasis)?'Last RTS activity':'Date basis: qualification/submission')+' · '+reference,'small muted'));
       button.append(output('span',stateName(x),'sg-foot'));
       button.addEventListener('click',function(){select(x);});
       track.append(button);
@@ -175,6 +190,7 @@
     window.dispatchEvent(new CustomEvent('rts:sheet-opportunity-selected',{detail:{record:candidate,source:source,checkedAt:lastChecked}}));
   }
   function select(x){
+    userNavigated=true;
     selected=key(x);
     // Keep the shareable deep link aligned with the case a person actually selected.
     // This changes navigation only; it is not an RTS state or evidence write.
@@ -229,14 +245,19 @@
     }
     if(safeUrl(x.alignmentUrl) && x.company==='UPS' && x.requisition==='R26025132')
       addAction('Detailed alignment evidence',x.alignmentUrl,'Preserved source-grounded requirement analysis','clipboard-check');
-    if(safeUrl(x.resumeUrl)&&!(x.company==='Advantage Tech'&&x.role==='Sr. AI Context Engineer'))
-      addAction(source==='live'?'Latest tracker-linked resume':'Resume in dated snapshot',x.resumeUrl,source==='live'?'Working draft · factual and presentation review pending':'Dated fallback · inspect current RTS tracker','file-user');
+    if(safeUrl(x.resumeUrl)&&!(x.company==='Advantage Tech'&&x.role==='Sr. AI Context Engineer')){
+      var acceptedUPS=x.requisition==='R26025132'&&/checkpoint 5.{0,75}accepted/i.test(x.resumeState);
+      addAction(acceptedUPS?'Accepted Skills PDF · v0.4.2':source==='live'?'Latest tracker-linked resume':'Resume in dated snapshot',x.resumeUrl,
+        acceptedUPS?'Candidate accepted PDF-only final resume; Word and historic ZIPs unchanged':source==='live'?'Working derivative · review status separate':'Dated fallback · inspect current RTS tracker','file-user');
+    }
     var pkg=currentPackage(x.requisition);
     if(pkg&&safePackageUrl(pkg.url)){
-      addAction('Alpha application review package',pkg.url,
-        'Resume Word/PDF · purpose-led cover letter · '+pkg.status+' · CP6 '+(pkg.cp6||'NOT VERIFIED'),
+      var archived=pkg.status==='ARCHIVED_NOT_SUBMITTED';
+      addAction(archived?'Historical review ZIP · not submitted':'Alpha application review package',pkg.url,
+        archived?'Prior Word/PDF resume and cover-letter package · not the accepted Skills PDF':
+          'Resume Word/PDF · purpose-led cover letter · '+pkg.status+' · CP6 '+(pkg.cp6||'NOT VERIFIED'),
         'folder');
-      if(x.requisition==='R26025132')
+      if(x.requisition==='R26025132'&&!submissionVerified(x))
         addAction('CP5 optional improvements — interactive','./optional-improvements.html?case=R26025132',
           'Apply / Hold / Decline · no edits by default · return to original employer source',
           'clipboard-check',true);
@@ -244,7 +265,13 @@
     if(safeUrl(x.folderUrl))addAction('Canonical opportunity folder',x.folderUrl,'Full source and derivative inventory','folder');
     addAction('Proof of work · printable overview','./proof-of-work.html?case='+encodeURIComponent(x.requisition||x.company+'|'+x.role),'Review preserved evidence and resume history','book-open',true);
     addAction('Trinity professional expressions','../showcase/trinity/','Master and three professional expressions · approved public previews','book-open',true);
-    if(safeUrl(x.receiptUrl))addAction('Recorded receipt reference',x.receiptUrl,'Check receipt provenance and verification status','receipt');
+    if(safeUrl(x.receiptUrl))addAction(submissionVerified(x)?'Workday submission confirmation':'Recorded receipt reference',x.receiptUrl,
+       submissionVerified(x)?'Application Submitted · preserved screenshot; exact confirmation number not shown':'Check receipt provenance and verification status','receipt');
+    if(submissionVerified(x)&&safeUrl(x.applicationUrl))
+      addAction('Workday My Applications · Pending',x.applicationUrl,'Active application listing · submitted December 4, 2026','clipboard-check');
+    if(x.requisition==='R26025132'&&submissionVerified(x))
+      addAction('Workday account · track application','https://hcmportal.wd5.myworkdayjobs.com/en-US/Search/userHome',
+        'View your active application and any future employer updates','external-link');
     if(safeUrl(x.employerAtsUrl))addAction('Employer ATS'+(x.atsUsed?' · '+x.atsUsed:''),x.employerAtsUrl,'Open the employer application system','external-link');
     if(!links.children.length)actions.append(output('p','No available source links are recorded for this opportunity.','sg-placeholder'));
     else actions.append(links);
@@ -260,9 +287,9 @@
       return c;
     }
     var liveResume=safeUrl(x.resumeUrl) && !(x.company==='Advantage Tech'&&x.role==='Sr. AI Context Engineer');
-    stateGrid.append(stateCard('Tracker resume',liveResume?'Linked · check draft / final status':'No supported live resume link'));
+    stateGrid.append(stateCard('Tracker resume',liveResume?x.requisition==='R26025132'&&submissionVerified(x)?'PDF v0.4.2 · candidate accepted; ATS file checksum not inspected':'Linked · review status in tracker':'No supported live resume link'));
     stateGrid.append(stateCard('Readiness',x.authorization||'NOT VERIFIED'));
-    stateGrid.append(stateCard('Submission',submissionVerified(x)?'VERIFIED':(x.application||'NOT VERIFIED')));
+    stateGrid.append(stateCard('Submission',submissionVerified(x)?(x.requisition==='R26025132'?'VERIFIED · 2026-12-04 · Workday Pending':'VERIFIED'):(x.application||'NOT VERIFIED')));
     qa.append(stateGrid);
     var versions=output('div',null,'sg-archive-links');
     (x.archives||[]).forEach(function(a){
@@ -315,7 +342,7 @@
     script.onerror=function(){finish(false);};
     var tqx='out:json;responseHandler:'+callback;
     script.src='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?gid='+GID+
-      '&range=A4:AB500&headers=1&tqx='+encodeURIComponent(tqx)+'&_='+Date.now();
+      '&range=A4:AD500&headers=1&tqx='+encodeURIComponent(tqx)+'&_='+Date.now();
     document.head.append(script);
   }
 
@@ -334,7 +361,7 @@
         var seen={};
         payload.table.rows.forEach(function(row){
           var c=(row.c||[]).map(cell),req=c[2],url=safePackageUrl(c[10]);
-          if(!req||!url||!/^(?:CANDIDATE_REVIEW|READY_FOR_REVIEW|APPROVED)$/.test(c[9]))return;
+          if(!req||!url||!/^(?:CANDIDATE_REVIEW|READY_FOR_REVIEW|APPROVED|ARCHIVED_NOT_SUBMITTED)$/.test(c[9]))return;
           seen[req]={url:url,status:c[9],packageId:c[0],cp5:c[13],cp6:c[14]};
         });
         packageRecords=seen;packageStatus='live';
