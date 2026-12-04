@@ -72,7 +72,7 @@ This is a static, read-only display of governed package state. Automatic package
 - The original UPS Workday link is available after preparing the decision, but CP6 Ready to Submit and CP7 receipt remain separate approval/verification steps.
 
 ### UPS ZIP structure
-- Current candidate interface package is v0.3, with root-level OPTIONAL_IMPROVEMENTS.html, START_HERE_v0.3.txt, and PACKAGE_MANIFEST_v0.3.json.
+- Current candidate interface package is v0.3: https://drive.google.com/file/d/1W9IudLy1uM7yOnYG2Q3fu8Cgdf1U4LWM/view. SHA-256 f93ea33a2695763d5a6f00c57a7fcd6ee56248c2d8a5499f2cc177c816c0af5f. Root-level OPTIONAL_IMPROVEMENTS.html, START_HERE_v0.3.txt, and PACKAGE_MANIFEST_v0.3.json.
 - Word and PDF resume/cover letter are inside Documents/ under the ZIP root, **byte-for-byte the same four source binaries as v0.2**.
 - The checklist has **no Word or PDF version** in the new ZIP; its root-level HTML launcher opens the governed interactive CP5 review.
 - The v0.1/v0.2 historical ZIPs remain available; package v0.3 does not imply a new resume content or presentation version.
