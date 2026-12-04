@@ -107,13 +107,15 @@ function reviewSnapshot(){return {outcome:outcome(),choices:selected()};}
 function view(){
  if(!state.loaded){
   el('cp6State').textContent=state.failed?'Live RTS qualification could not be read; approval remains unavailable.':'Checking the live release qualification…';
-  el('cp6Approve').disabled=true;return;
+  el('cp6Approve').disabled=true;el('cp6Authorize').disabled=true;el('cp6Authorize').checked=false;return;
  }
  var test=assess(state.opportunity,state.packages,reviewSnapshot());
  var card=el('cp6State');
  card.textContent=test.ready?
   'Release candidate: '+test.package.id+' · '+test.route+' · independent QA linked. Review and check the exact-artifact authorization below.':
   test.reason;
+ el('cp6Authorize').disabled=!test.ready;
+ if(!test.ready)el('cp6Authorize').checked=false;
  el('cp6Approve').disabled=!(test.ready&&el('cp6Authorize').checked);
  el('cp6Approve').dataset.release=test.ready?test.route:'BLOCKED';
  el('cp6Route').textContent=test.ready?test.route:'HOLD';
@@ -174,6 +176,12 @@ el('cp6Copy').addEventListener('click',function(){
  });
 });
 function load(){
+ // The surrounding CP5 worksheet is UPS-specific; never reuse its suggestions for another case.
+ if(caseKey!=='R26025132'){
+  state.failed=true;state.loaded=false;
+  el('cp6State').textContent='This worksheet belongs to UPS R26025132. A separate candidate-specific worksheet is required for this opportunity.';
+  el('cp6Approve').disabled=true;el('cp6Authorize').disabled=true;return;
+ }
  Promise.all([
   readSheet('1043935481','A4:AD500','Opportunity'),
   readSheet('2026120403','A1:AA150','Packages')
