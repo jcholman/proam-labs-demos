@@ -34,6 +34,42 @@ header{column-gap:10px;row-gap:8px}.brand{margin-right:0;flex:0 1 auto}.actions{
 @media(max-width:950px){.workbenchControls{width:100%;justify-content:flex-end}.brand{flex:0 0 auto}.actions{flex:1 1 100%}}
 @media(max-width:680px){.workbenchControls{width:100%;flex-wrap:nowrap;gap:5px}.workbenchControls label{font-size:10px}.workbenchControls select{max-width:130px;font-size:11px;padding:6px}.workbenchControls button{font-size:11px;padding:6px 7px}.workbenchControls #arrange{flex-shrink:0}.brand{width:100%}.actions{flex-basis:100%}#cornerInvite{top:calc(var(--headerBottom,170px) + 13px)}#library{top:calc(var(--headerBottom,170px) + 13px)}}
 #bottom{justify-content:flex-end}.sr-only{position:absolute!important;width:1px!important;height:1px!important;margin:-1px!important;padding:0!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+
+/* v0.4.6 persistent device time and three workspace tabs */
+:root{--dock-height:72px}
+#workbenchDock{position:fixed;z-index:35;left:0;right:0;bottom:0;min-height:var(--dock-height);display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,2vw,18px);padding:7px max(12px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:linear-gradient(100deg,#10263f,#193653 55%,#071a2a);border-top:1px solid #4c7188;box-shadow:0 -9px 30px #0004;color:#eaf2ff}
+#workbenchDock button{color:inherit}
+.workbench-tabs{display:flex;align-items:stretch;gap:5px;min-width:0}
+.workbench-tabs button{min-width:101px;padding:10px 12px;background:#263e57;border:1px solid #6f849a;border-radius:11px 11px 6px 6px;font-size:11px;font-weight:750;letter-spacing:.035em;white-space:nowrap}
+.workbench-tabs button[aria-selected=true]{background:#e5cf9b;color:#10263f;border-color:#efd6a2;box-shadow:inset 0 -4px 0 #ac8a4a}
+.workbench-tabs button:hover:not([aria-selected=true]){background:#355476}
+.workbench-tabs button:focus-visible{outline:3px solid #8feaf7;outline-offset:2px}
+.app-tray{flex:1 1 auto;min-width:78px;display:flex;align-items:center;justify-content:center;gap:7px}
+.app-token{display:flex;gap:6px;align-items:center;border:1px solid #627b91;border-radius:9px;padding:7px 9px;background:#243b54;font-size:11px;white-space:nowrap}
+.app-dot{width:7px;height:7px;border-radius:50%;background:#7be7df;box-shadow:0 0 8px #7be7df}
+.app-token.secondary{opacity:.5;border-style:dashed}
+.device-clock{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex:0 0 auto;min-width:218px}
+.led-screen{background:linear-gradient(130deg,#071923,#112535);border:1px solid #59788a;border-radius:9px;padding:6px 9px;box-shadow:inset 0 2px 11px #000c}
+.led-digits{display:flex;gap:2px;align-items:center;justify-content:flex-end;height:30px}
+.led-digit{position:relative;width:17px;height:28px;flex-shrink:0}
+.led-segment{position:absolute;background:#0b454b;opacity:.4;border-radius:2px}
+.led-segment.on{background:#81ebf2;opacity:1;box-shadow:0 0 6px #54d5ee}
+.led-a,.led-d,.led-g{width:10px;height:3px;left:4px;transform:skew(-20deg)}
+.led-a{top:1px}.led-g{top:12px}.led-d{bottom:0}
+.led-f,.led-e,.led-b,.led-c{width:3px;height:9px;transform:skew(-9deg)}
+.led-f{left:1px;top:3px}.led-b{right:1px;top:3px}
+.led-e{left:1px;bottom:3px}.led-c{right:1px;bottom:3px}
+.led-colon{position:relative;width:8px;height:25px}
+.led-colon:before,.led-colon:after{content:"";position:absolute;left:2px;width:3px;height:3px;border-radius:50%;background:#81ebf2;box-shadow:0 0 6px #54d5ee}
+.led-colon:before{top:8px}.led-colon:after{bottom:7px}
+.led-meridiem{align-self:flex-end;padding:0 0 2px 3px;font-size:9px;font-weight:800;color:#81ebf2}
+.clock-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:1.2}
+.clock-date{font-size:11px;font-weight:700;color:#f1f4f8;white-space:nowrap}
+.clock-source{font-size:9px;color:#b9cbdc;white-space:nowrap}
+#bottom{bottom:calc(var(--dock-height) + 10px + env(safe-area-inset-bottom));justify-content:flex-end}
+#library,#help{bottom:calc(var(--dock-height) + 12px + env(safe-area-inset-bottom))}
+@media(max-width:960px){:root{--dock-height:105px}#workbenchDock{flex-wrap:wrap;gap:3px;padding-top:6px}.workbench-tabs{order:0;width:100%;justify-content:center}.workbench-tabs button{flex:1 1 0;max-width:240px}.app-tray{order:1;justify-content:flex-start}.device-clock{order:2}}
+@media(max-width:510px){:root{--dock-height:112px}.workbench-tabs button{min-width:0;padding:8px 4px;font-size:10px;letter-spacing:0}.app-token.secondary{display:none}.app-token{padding:5px 7px;font-size:10px}.device-clock{min-width:0;gap:6px}.led-screen{padding:4px 6px}.clock-date{font-size:10px}.clock-source{font-size:8px}}
 </style></head>
 <body data-theme="day">
 <div id="canvas"><div id="world"><svg id="edges"></svg><div id="bricks"></div></div></div>
