@@ -116,7 +116,7 @@
   function stages(x){
     var qual=/qualified to work|in preparation|ready to submit|submitted/i.test(x.lifecycle);
     // Interpret the current governed CP3 receipt and legacy checkpoint records; don't infer acceptance from a pending review.
-    var currentAccepted=/^CP3 ALIGNMENT_REVIEWED\\s*[—:-]\\s*CANDIDATE ACCEPTED\\b/i.test(String(x.alignment||'').trim());
+    var currentAccepted=/^CP3 ALIGNMENT_REVIEWED\s*[—:-]\s*CANDIDATE ACCEPTED\b/i.test(String(x.alignment||'').trim());
     var legacyAccepted=/checkpoint 3.{0,70}accepted/i.test(x.alignment);
     var acceptAlign=currentAccepted||legacyAccepted;
     var align=acceptAlign||/historical alignment completed/i.test(x.alignment);
