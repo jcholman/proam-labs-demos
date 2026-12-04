@@ -115,8 +115,11 @@
   }
   function stages(x){
     var qual=/qualified to work|in preparation|ready to submit|submitted/i.test(x.lifecycle);
-    var align=/checkpoint 3.{0,70}accepted|historical alignment completed/i.test(x.alignment);
-    var acceptAlign=/checkpoint 3.{0,70}accepted/i.test(x.alignment);
+    // Interpret the current governed CP3 receipt and legacy checkpoint records; don't infer acceptance from a pending review.
+    var currentAccepted=/^CP3 ALIGNMENT_REVIEWED\\s*[—:-]\\s*CANDIDATE ACCEPTED\\b/i.test(String(x.alignment||'').trim());
+    var legacyAccepted=/checkpoint 3.{0,70}accepted/i.test(x.alignment);
+    var acceptAlign=currentAccepted||legacyAccepted;
+    var align=acceptAlign||/historical alignment completed/i.test(x.alignment);
     var presented=/checkpoint 4.{0,90}accepted/i.test(x.resumeState);
     var verified=/checkpoint 5.{0,50}accepted/i.test(x.resumeState);
     var ready=/^authorized|^ready to submit|\bready_to_submit\b/i.test(x.authorization);
@@ -198,16 +201,21 @@
       var a=link(label,url,hint,iconName,local);
       if(a)links.append(a);
     }
-    addAction('Proof of work · printable overview','./proof-of-work.html?case='+encodeURIComponent(x.requisition||x.company+'|'+x.role),'View evidence and resume history','book-open',true);
-    addAction('Trinity professional expressions','../showcase/trinity/','Master and three professional expressions · approved public previews','book-open',true);
+    // JD -> decision-first alignment -> supporting evidence -> resume -> onward workflow.
+    if(safeUrl(x.sourceUrl))addAction('Original job description',x.sourceUrl,'Start with the employer source and requirements','file-text');
     if(x.company==='UPS' && x.requisition==='R26025132'){
-      addAction('Visual alignment assessment','../showcase/trinity/ups-r26025132/','Interactive evidence snapshot · 7 strong, 2 developing, 1 gap','chart-no-axes-combined',true);
+      addAction('Visual alignment assessment','../showcase/trinity/ups-r26025132/','Accepted visual fit snapshot · review requirements and supporting evidence','chart-no-axes-combined',true);
+    }else if(safeUrl(x.alignmentUrl)){
+      // Until a governed graphical summary is published for this case, its alignment record is the first decision artifact.
+      addAction('Candidate alignment assessment',x.alignmentUrl,'Candidate-facing opportunity fit · evidence and disposition','clipboard-check');
     }
-    if(safeUrl(x.folderUrl))addAction('Canonical opportunity folder',x.folderUrl,'Full source and derivative inventory','folder');
-    if(safeUrl(x.sourceUrl))addAction('Original job description',x.sourceUrl,'Employer source record','file-text');
-    if(safeUrl(x.alignmentUrl))addAction('Candidate alignment document',x.alignmentUrl,'Evidence matrix and disposition','clipboard-check');
+    if(safeUrl(x.alignmentUrl) && x.company==='UPS' && x.requisition==='R26025132')
+      addAction('Detailed alignment evidence',x.alignmentUrl,'Preserved source-grounded requirement analysis','clipboard-check');
     if(safeUrl(x.resumeUrl)&&!(x.company==='Advantage Tech'&&x.role==='Sr. AI Context Engineer'))
-      addAction(source==='live'?'Latest tracker-linked resume':'Resume in dated snapshot',x.resumeUrl,source==='live'?'Working derivative from current RTS record · review and approval are separate':'Fallback link may be older · inspect the source tracker for the latest version','file-user');
+      addAction(source==='live'?'Latest tracker-linked resume':'Resume in dated snapshot',x.resumeUrl,source==='live'?'Working draft · factual and presentation review pending':'Dated fallback · inspect current RTS tracker','file-user');
+    if(safeUrl(x.folderUrl))addAction('Canonical opportunity folder',x.folderUrl,'Full source and derivative inventory','folder');
+    addAction('Proof of work · printable overview','./proof-of-work.html?case='+encodeURIComponent(x.requisition||x.company+'|'+x.role),'Review preserved evidence and resume history','book-open',true);
+    addAction('Trinity professional expressions','../showcase/trinity/','Master and three professional expressions · approved public previews','book-open',true);
     if(safeUrl(x.receiptUrl))addAction('Recorded receipt reference',x.receiptUrl,'Check receipt provenance and verification status','receipt');
     if(safeUrl(x.employerAtsUrl))addAction('Employer ATS'+(x.atsUsed?' · '+x.atsUsed:''),x.employerAtsUrl,'Open the employer application system','external-link');
     if(!links.children.length)actions.append(output('p','No available source links are recorded for this opportunity.','sg-placeholder'));
