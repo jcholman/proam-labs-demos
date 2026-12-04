@@ -100,13 +100,9 @@
     });
   }
   function submissionVerified(x){
-    // A recruiter message, final-named resume, or inferred date does NOT establish verified submission.
-    // The tracker may carry either a durable receipt URL OR a governed VERIFIED placement state with an exact submission date.
-    var state=str(x.application);
-    var datedVerified=/^verified$/i.test(state)&&!!str(x.submissionDate);
-    // Require an affirmative state. "NOT VERIFIED" and "RECEIPT NOT VERIFIED" are not evidence.
-    var receiptVerified=!!safeUrl(x.receiptUrl)&&/^(verified|submission verified|receipt verified)$/i.test(state);
-    return datedVerified||receiptVerified;
+    // Shared read-only interpretation keeps gallery and checkpoint mirror consistent.
+    var evidence=window.__RTS_EVIDENCE_STATUS__;
+    return !!(evidence&&evidence.submissionVerified(x));
   }
   function usableResume(x){
     // Refuse to endorse the GEHA-named file as the Advantage Tech role's resume.
@@ -115,10 +111,9 @@
   }
   function stages(x){
     var qual=/qualified to work|in preparation|ready to submit|submitted/i.test(x.lifecycle);
-    // Interpret the current governed CP3 receipt and legacy checkpoint records; don't infer acceptance from a pending review.
-    var currentAccepted=/^CP3 ALIGNMENT_REVIEWED\s*[—:-]\s*CANDIDATE ACCEPTED\b/i.test(String(x.alignment||'').trim());
-    var legacyAccepted=/checkpoint 3.{0,70}accepted/i.test(x.alignment);
-    var acceptAlign=currentAccepted||legacyAccepted;
+    // Same governed CP3 interpretation as the read-only checkpoint journey.
+    var evidence=window.__RTS_EVIDENCE_STATUS__;
+    var acceptAlign=!!(evidence&&evidence.alignmentAccepted(x.alignment));
     var align=acceptAlign||/historical alignment completed/i.test(x.alignment);
     var presented=/checkpoint 4.{0,90}accepted/i.test(x.resumeState);
     var verified=/checkpoint 5.{0,50}accepted/i.test(x.resumeState);
@@ -167,7 +162,17 @@
     window.dispatchEvent(new CustomEvent('rts:sheet-opportunity-selected',{detail:{record:candidate,source:source,checkedAt:lastChecked}}));
   }
   function select(x){
-    selected=key(x);render();
+    selected=key(x);
+    // Keep the shareable deep link aligned with the case a person actually selected.
+    // This changes navigation only; it is not an RTS state or evidence write.
+    try{
+      var currentUrl=new URL(window.location.href),chosen=x.requisition||key(x);
+      if(currentUrl.searchParams.get('case')!==chosen){
+        currentUrl.searchParams.set('case',chosen);
+        window.history.replaceState(window.history.state,'',currentUrl.href);
+      }
+    }catch(e){}
+    render();
     var active=track.querySelector('[aria-pressed="true"]');
     if(active){var left=active.offsetLeft-track.offsetLeft-(track.clientWidth-active.clientWidth)/2;track.scrollTo({left:Math.max(0,left),behavior:'smooth'});}
   }
