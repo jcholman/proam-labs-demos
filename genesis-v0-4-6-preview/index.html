@@ -48,7 +48,7 @@ header{column-gap:10px;row-gap:8px}.brand{margin-right:0;flex:0 1 auto}.actions{
 .app-token{display:flex;gap:6px;align-items:center;border:1px solid #627b91;border-radius:9px;padding:7px 9px;background:#243b54;font-size:11px;white-space:nowrap}
 .app-dot{width:7px;height:7px;border-radius:50%;background:#7be7df;box-shadow:0 0 8px #7be7df}
 .app-token.secondary{opacity:.5;border-style:dashed}
-.device-clock{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex:0 0 auto;min-width:218px}
+.device-clock{display:flex;align-items:center;gap:10px;justify-content:flex-end;flex:0 0 auto;min-width:366px}
 .led-screen{background:linear-gradient(130deg,#071923,#112535);border:1px solid #59788a;border-radius:9px;padding:6px 9px;box-shadow:inset 0 2px 11px #000c}
 .led-digits{display:flex;gap:2px;align-items:center;justify-content:flex-end;height:30px}
 .led-digit{position:relative;width:17px;height:28px;flex-shrink:0}
@@ -63,13 +63,17 @@ header{column-gap:10px;row-gap:8px}.brand{margin-right:0;flex:0 1 auto}.actions{
 .led-colon:before,.led-colon:after{content:"";position:absolute;left:2px;width:3px;height:3px;border-radius:50%;background:#81ebf2;box-shadow:0 0 6px #54d5ee}
 .led-colon:before{top:8px}.led-colon:after{bottom:7px}
 .led-meridiem{align-self:flex-end;padding:0 0 2px 3px;font-size:9px;font-weight:800;color:#81ebf2}
-.clock-meta{display:flex;flex-direction:column;align-items:flex-end;gap:2px;line-height:1.2}
-.clock-date{font-size:11px;font-weight:700;color:#f1f4f8;white-space:nowrap}
-.clock-source{font-size:9px;color:#b9cbdc;white-space:nowrap}
+.clock-meta{display:flex;flex-direction:column;align-items:stretch;gap:4px;line-height:1.2}
+.date-led-screen{display:flex;align-items:center;gap:8px;min-height:42px;padding:7px 9px;border:1px solid #59788a;border-radius:9px;background:linear-gradient(130deg,#071923,#112535);box-shadow:inset 0 2px 11px #000c;font-family:Consolas,"Courier New",monospace;font-variant-numeric:tabular-nums;color:#81ebf2;text-shadow:0 0 7px #54d5ee;white-space:nowrap}
+.clock-weekday{display:inline-block;min-width:3ch;font-size:13px;font-weight:800;letter-spacing:.055em}
+.clock-weekday:after{content:"";display:inline-block;width:1px;height:16px;margin:0 0 -3px 8px;background:#456474}
+.clock-date{font-size:13px;font-weight:800;letter-spacing:.045em;color:#81ebf2;white-space:nowrap}
+.clock-source{align-self:flex-end;font-size:9px;color:#b9cbdc;white-space:nowrap}
 #bottom{bottom:calc(var(--dock-height) + 10px + env(safe-area-inset-bottom));justify-content:flex-end}
 #library,#help{bottom:calc(var(--dock-height) + 12px + env(safe-area-inset-bottom))}
 @media(max-width:960px){:root{--dock-height:105px}#workbenchDock{flex-wrap:wrap;gap:3px;padding-top:6px}.workbench-tabs{order:0;width:100%;justify-content:center}.workbench-tabs button{flex:1 1 0;max-width:240px}.app-tray{order:1;justify-content:flex-start}.device-clock{order:2}}
-@media(max-width:510px){:root{--dock-height:112px}.workbench-tabs button{min-width:0;padding:8px 4px;font-size:10px;letter-spacing:0}.app-token.secondary{display:none}.app-token{padding:5px 7px;font-size:10px}.device-clock{min-width:0;gap:6px}.led-screen{padding:4px 6px}.clock-date{font-size:10px}.clock-source{font-size:8px}}
+@media(max-width:510px){:root{--dock-height:112px}.workbench-tabs button{min-width:0;padding:8px 4px;font-size:10px;letter-spacing:0}.app-token.secondary{display:none}.app-token{padding:5px 7px;font-size:10px}.device-clock{min-width:0;gap:5px}.led-screen{padding:4px 6px}.date-led-screen{gap:4px;padding:6px;font-size:10px}.clock-date{font-size:10px;letter-spacing:0}.clock-weekday{font-size:10px;letter-spacing:0}.clock-weekday:after{height:12px;margin-left:4px}.clock-source{font-size:8px}}
+@media(max-width:400px){:root{--dock-height:143px}#workbenchDock{justify-content:space-around}.workbench-tabs{width:100%}.device-clock{order:1;flex:1;justify-content:center}.app-tray{order:2;flex-basis:100%;justify-content:center;min-height:20px}.app-token{padding:2px 6px}.led-digit{width:15px}.led-a,.led-d,.led-g{left:3px}.date-led-screen{padding:5px}.clock-meta{gap:2px}}
 </style></head>
 <body data-theme="day">
 <div id="canvas"><div id="world"><svg id="edges"></svg><div id="bricks"></div></div></div>
@@ -91,7 +95,7 @@ header{column-gap:10px;row-gap:8px}.brand{margin-right:0;flex:0 1 auto}.actions{
  <span class="app-token secondary" title="Other application use monitoring is planned">＋ Apps later</span></div>
  <div class="device-clock" title="Device browser time; not independently verified">
  <div class="led-screen" id="ledScreen"><span id="ledClock" class="led-digits" aria-hidden="true"></span></div>
- <div class="clock-meta"><time id="deviceDate" class="clock-date"></time><span class="clock-source" id="clockSource">DEVICE LOCAL · UNVERIFIED</span></div>
+ <div class="clock-meta"><div class="date-led-screen" aria-label="Device-local calendar date"><span class="clock-weekday" id="deviceWeekday">FRI</span><time id="deviceDate" class="clock-date">DEC-04-2026</time></div><span class="clock-source" id="clockSource">DEVICE LOCAL · UNVERIFIED</span></div>
  </div>
 </nav><div id="bottom"><div id="status" class="sr-only" role="status" aria-live="polite"></div><div id="zoom"><button id="minus" aria-label="Zoom out">−</button><span id="pct">100%</span><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div></div>
 <script src="./merge.js"></script>
@@ -161,14 +165,22 @@ function ledCharacter(ch){
  for(const a of 'abcdefg')digit.appendChild(el('span',{class:'led-segment led-'+a+(active.includes(a)?' on':'')}));
  return digit;
 }
+const GENESIS_MONTHS=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+const GENESIS_WEEKDAYS=['SUN','MON','TUE','WED','THU','FRI','SAT'];
+function formatDeviceCalendar(d){
+ const year=String(d.getFullYear()),month=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+ return {weekday:GENESIS_WEEKDAYS[d.getDay()],display:GENESIS_MONTHS[d.getMonth()]+'-'+day+'-'+year,iso:year+'-'+month+'-'+day};
+}
 function refreshDeviceClock(){
  const d=new Date(),h=(d.getHours()%12)||12,min=String(d.getMinutes()).padStart(2,'0'),t=String(h).padStart(2,'0')+':'+min;
  const display=$('ledClock');display.replaceChildren();
  for(const ch of t)display.appendChild(ledCharacter(ch));
  display.appendChild(el('span',{class:'led-meridiem',text:d.getHours()<12?'AM':'PM'}));
  $('ledScreen').setAttribute('aria-label','Browser device time: '+d.toLocaleString(undefined,{dateStyle:'full',timeStyle:'short'})+'; not independently verified');
- $('deviceDate').textContent=new Intl.DateTimeFormat(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'}).format(d);
- $('deviceDate').dateTime=d.toISOString();
+ const calendar=formatDeviceCalendar(d);
+ $('deviceWeekday').textContent=calendar.weekday;
+ $('deviceDate').textContent=calendar.display;
+ $('deviceDate').dateTime=calendar.iso;
 }
 
 function rawFrom(n){return n.draft??n.revisions?.at(-1)?.text??''}
