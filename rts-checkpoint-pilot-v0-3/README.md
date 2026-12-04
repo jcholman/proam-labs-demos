@@ -18,6 +18,16 @@ The original localStorage-driven eight-checkpoint experiment is **not deleted or
 
 Portfolio maturity language: the webpage demonstrates a working prototype and read-only file navigation; the LLM-assisted employer-thread workflow, not this browser application, produced the resume versions. Individual source documents, code and employer outcomes need their own assurance.
 
+## Evidence Before Expression — proposed RTS differentiation (December 4, 2026)
+
+**Product hypothesis:** Unlike optimizing only the apparent job-description match, RTS can help the candidate discover, qualify and accumulate real work evidence, while prohibiting unsupported resume claims. This is a planned competitive advantage, **not a verified superiority claim over Jobright or other job-search products**. Jobright itself publishes anti-fabrication guidance; RTS must be benchmarked on actual outputs.
+
+[View the UPS Claim Fidelity v0.3 Alignment Analysis](../showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html) · [Read the Claim Fidelity / Master enrichment contract](./CLAIM_FIDELITY_CONTRACT_v0.1.md)
+
+After JD capture, the decision-first Alignment Analysis retains its **fit coverage** colors but adds a separate **Claim Fidelity** qualification to each requirement: `SOURCE_SUPPORTED`, `TRANSFERABLE`, `NEEDS_CONFIRMATION`, or `UNSUPPORTED`. Each exposes its evidence basis, direct/adjacent boundary and candidate action. The two yellow UPS requirements (02, 09) now invite candidate memory recovery. An optional locally exported candidate contribution captures employer/project, exact role, dates, maturity, personal work, outcome and source without writing the Master. Source review, duplicate check, Alpha approval, versioned Master update and alignment refresh are required before any proposed qualification becomes a resume claim.
+
+**Scope:** Existing accepted UPS v0.2 alignment snapshot preserved at its original URL. v0.3 is a retrospective, public, read-only prototype; the current UPS application was already submitted. The `Alignment Evidence Candidates` Google Sheet register is intentionally empty until candidate evidence is explicitly reviewed. Future opportunities must follow this policy, but authenticated promotion to Master and cross-opportunity dynamic generation are not yet implemented.
+
 ## Why v0.3 exists
 
 The primary process starts when the **opportunity / job description is presented**. The primary clock **does not** begin when a resume draft is shown or submitted. A resume is a derivative artifact within the larger process; external placement and outcomes are distinct later states.
