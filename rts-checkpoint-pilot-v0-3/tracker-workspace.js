@@ -15,14 +15,33 @@ var stages=[
   ['SUBMISSION_VERIFIED','Submission verified'],
   ['OUTCOME_OBSERVED','Outcome observed']
 ];
+// Static Lucide outline glyphs. Decorative only; accessible step text and state remain visible.
+var stageGlyphs={
+ OPPORTUNITY_PRESENTED:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8"/><path d="M16 17H8"/>',
+ QUALIFIED_TO_WORK:'<path d="M4 12.5 9 17l11-11"/><circle cx="12" cy="12" r="10"/>',
+ ALIGNMENT_REVIEWED:'<rect width="8" height="4" x="8" y="2" rx="1"/><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2"/><path d="m9 14 2 2 4-4"/>',
+ RESUME_PRESENTED:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><circle cx="12" cy="13" r="2"/><path d="M9 19a3 3 0 0 1 6 0"/>',
+ RESUME_VERIFIED:'<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/>',
+ READY_TO_SUBMIT:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/>',
+ SUBMISSION_VERIFIED:'<path d="M4 2v20l4-2 4 2 4-2 4 2V2l-4 2-4-2-4 2-4-2Z"/><path d="M8 10h8"/><path d="M8 14h8"/><path d="M8 18h5"/>',
+ OUTCOME_OBSERVED:'<path d="M4 22V4"/><path d="M4 4c4-4 8 4 12 0v12c-4 4-8-4-12 0"/>'
+};
+function stageIcon(name){
+ var icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ icon.setAttribute('viewBox','0 0 24 24');icon.setAttribute('fill','none');
+ icon.setAttribute('stroke','currentColor');icon.setAttribute('stroke-width','1.8');
+ icon.setAttribute('stroke-linecap','round');icon.setAttribute('stroke-linejoin','round');
+ icon.setAttribute('aria-hidden','true');icon.setAttribute('focusable','false');
+ icon.classList.add('tm-lucide');icon.innerHTML=stageGlyphs[name]||stageGlyphs.OPPORTUNITY_PRESENTED;
+ return icon;
+}
 function str(x){return x==null?'':String(x).trim();}
 function token(s){return str(s).toLowerCase().replace(/[^a-z0-9]+/g,' ');}
 function ownerReported(x){return /user.reported.submitted/i.test(str(x.application));}
 function fromSource(x){return Boolean(x&&x.company&&x.role);}
 function receiptVerified(x){
- var state=str(x.application);
- return (/^verified$/i.test(state)&&Boolean(str(x.submissionDate))) ||
-        (Boolean(x.receiptUrl)&&/submission.verified|receipt verified|verified/i.test(state));
+ var evidence=window.__RTS_EVIDENCE_STATUS__;
+ return !!(evidence&&evidence.submissionVerified(x));
 }
 function put(id,text){var e=$(id);if(e)e.textContent=str(text);}
 function statusClass(kind){return kind==='accepted'?'tm-accepted':kind==='recorded'?'tm-recorded':kind==='history'?'tm-history':kind==='reported'?'tm-reported':kind==='hold'?'tm-hold':'tm-unknown';}
@@ -38,7 +57,8 @@ function evidenceStages(r){
  function mark(i,k,n){out[i].kind=k;out[i].note=n;}
  if(!blocked && (r.sourceUrl||r.qualified))mark(0,huma?'accepted':'recorded',huma?'Checkpoint 1 acceptance reported in original pilot thread':'Opportunity source or historical qualification recorded');
  if(!blocked && /qualified|in preparation|ready|submitted/i.test(r.lifecycle))mark(1,huma?'accepted':'recorded',huma?'Checkpoint 2 accepted at 11:03 AM EST (user-reported)':'Tracker records qualified work; acceptance time not established');
- if(/checkpoint 3.{0,90}accepted/i.test(r.alignment))mark(2,'accepted','Human alignment review accepted; exact time unresolved');
+ if(window.__RTS_EVIDENCE_STATUS__&&window.__RTS_EVIDENCE_STATUS__.alignmentAccepted(r.alignment))
+  mark(2,'accepted','Candidate accepted alignment; exact acceptance time and separate continuity feedback are not measured');
  else if(/historical alignment completed/i.test(r.alignment))mark(2,'history','Historical alignment mentioned; checkpoint acceptance not independently established');
  if(/checkpoint 4.{0,150}accepted/i.test(r.resumeState))mark(3,'accepted','Draft review accepted at 11:46 AM EST; first presentation time NOT_MEASURED');
  else if(r.resumeUrl||r.archives&&r.archives.length)mark(3,'recorded','Derived resume file preserved; acceptance not established');
@@ -63,16 +83,19 @@ function render(){
  put('tmTrust',huma?'4 / 4':'—');put('tmTrustHint',huma?'YES in four documented checkpoint feedback responses':'Not measured in tracker');
  put('tmContinuity',huma?'4 / 4':'—');put('tmContinuityHint',huma?'YES in four documented checkpoint feedback responses':'Not measured in tracker');
  put('tmImpact','—');put('tmImpactHint','No verified active effort or time savings');
- put('tmCurrent',huma&&receiptVerified(r)?'CP7 · SUBMISSION VERIFIED':huma?'CP6 · HOLD':/blocked/i.test(r.package)?'HOLD · Identity':'Read tracker');
- put('tmCurrentDetail',huma&&receiptVerified(r)?'External Workday submission verified; CP6 readiness HOLD remains preserved as a sequence-control exception':huma?'PDF typography and Workday prior-submission evidence pending':'No actual checkpoint interval measurement grounded');
+ // Display the next human decision, without implying the local checkpoint clock was started.
+ var resumeReviewDue=history[2].kind==='accepted' && history[3].kind==='recorded' && history[4].kind==='unknown';
+ put('tmCurrent',huma&&receiptVerified(r)?'CP7 · SUBMISSION VERIFIED':huma?'CP6 · HOLD':/blocked/i.test(r.package)?'HOLD · Identity':resumeReviewDue?'CP5 · RESUME REVIEW':'Read tracker');
+ put('tmCurrentDetail',huma&&receiptVerified(r)?'External Workday submission verified; CP6 readiness HOLD remains preserved as a sequence-control exception':huma?'PDF typography and Workday prior-submission evidence pending':resumeReviewDue?'Alignment accepted and working resume recorded; factual/presentation verification pending. Elapsed time NOT_MEASURED.':'No actual checkpoint interval measurement grounded');
  ['tmCycle','tmSubmissionElapsed','tmReviewElapsed'].forEach(function(id){put(id,'Not measured');});
  put('tmNotes','Google Sheet is the navigation/state source. Historical and user-reported events do not automatically establish verified checkpoint acceptance or elapsed-time measurements.');
  var list=$('tmStages');list.replaceChildren();
  history.forEach(function(s,i){
   var li=make('li',null,'tm-step '+statusClass(s.kind));
   li.append(make('span',String(i+1),'tm-number'));
-  var b=make('div');b.append(make('strong',s.name),make('span',stateLabel(s.kind),'tm-marker'));
-  b.append(make('p',s.note));li.append(b);list.append(li);
+  var b=make('div',null,'tm-step-content'),head=make('div',null,'tm-step-heading');
+  head.append(stageIcon(stages[i][0]),make('strong',s.name),make('span',stateLabel(s.kind),'tm-marker'));
+  b.append(head,make('p',s.note));li.append(b);list.append(li);
  });
  var desc=$('tmReview');desc.replaceChildren();
  var heading=make('h3',huma?'Checkpoint 6 — readiness reconciliation':'Current tracker disposition');desc.append(heading);
