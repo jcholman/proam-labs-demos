@@ -199,7 +199,7 @@
       if(a)links.append(a);
     }
     addAction('Proof of work · printable overview','./proof-of-work.html?case='+encodeURIComponent(x.requisition||x.company+'|'+x.role),'View evidence and resume history','book-open',true);
-    addAction('Current resume version catalog','../showcase/trinity/#rtsCurrentVersions','Working vs published · latest registered versions','book-open',true);
+    addAction('Trinity professional expressions','../showcase/trinity/','Master and three professional expressions · approved public previews','book-open',true);
     if(x.company==='UPS' && x.requisition==='R26025132'){
       addAction('Visual alignment assessment','../showcase/trinity/ups-r26025132/','Interactive evidence snapshot · 7 strong, 2 developing, 1 gap','chart-no-axes-combined',true);
     }
