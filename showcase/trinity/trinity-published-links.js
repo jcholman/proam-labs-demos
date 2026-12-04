@@ -7,6 +7,7 @@
  var sheet='14LChbwEP7Ugd2tUbSqKuGFInVPECnb78Jb6wTnyzh5M',gid='2026120401';
  var approvedOrigin='https://jcholman.github.io';
  var pathPrefix='/proam-labs-demos/showcase/trinity/';
+ var approvedFiles={MASTER:'master.html',TRINITY_BI:'business-intelligence.html',TRINITY_AI:'ai-product.html',TRINITY_DATA:'data-governance.html',COVER_GENERIC:'cover-letter.html'};
  var allowed={MASTER:true,TRINITY_BI:true,TRINITY_AI:true,TRINITY_DATA:true,COVER_GENERIC:true};
  var loading=false;
  function text(cell){return cell==null?'':String(cell.f!=null?cell.f:cell.v==null?'':cell.v).trim();}
@@ -14,7 +15,7 @@
    if(item.approved!=='YES'||!item.version||!item.url)return false;
    try{
      var u=new URL(item.url);
-     return u.origin===approvedOrigin&&u.pathname.startsWith(pathPrefix);
+     return u.origin===approvedOrigin&&u.pathname.startsWith(pathPrefix)&&u.pathname.endsWith('/'+approvedFiles[item.key])&&!/\/ups[-_/]/i.test(u.pathname);
    }catch(e){return false;}
  }
  function apply(data){
