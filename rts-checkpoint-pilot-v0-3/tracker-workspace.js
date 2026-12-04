@@ -60,12 +60,16 @@ function evidenceStages(r){
  if(window.__RTS_EVIDENCE_STATUS__&&window.__RTS_EVIDENCE_STATUS__.alignmentAccepted(r.alignment))
   mark(2,'accepted','Candidate accepted alignment; exact acceptance time and separate continuity feedback are not measured');
  else if(/historical alignment completed/i.test(r.alignment))mark(2,'history','Historical alignment mentioned; checkpoint acceptance not independently established');
- if(/checkpoint 4.{0,150}accepted/i.test(r.resumeState))mark(3,'accepted','Draft review accepted at 11:46 AM EST; first presentation time NOT_MEASURED');
+ if(/checkpoint 4.{0,150}accepted/i.test(r.resumeState))
+    mark(3,'accepted',huma?'Draft review accepted at 11:46 AM EST; first presentation time NOT_MEASURED':'Candidate accepted the presented resume; exact acceptance time NOT_MEASURED');
  else if(r.resumeUrl||r.archives&&r.archives.length)mark(3,'recorded','Derived resume file preserved; acceptance not established');
- if(/checkpoint 5.{0,75}accepted/i.test(r.resumeState))mark(4,'accepted','Human resume content verification accepted; 12:23 PM inferred from context');
+ if(/checkpoint 5.{0,75}accepted/i.test(r.resumeState))
+    mark(4,'accepted',huma?'Human resume verification accepted; historical 12:23 PM inferred from context':'Candidate explicitly accepted resume PDF v0.4.2 with Skills; review time NOT_MEASURED');
  if(huma&&/not authorized/i.test(r.authorization))mark(5,'hold','Checkpoint 6 on HOLD; v3 PDF font QA failed and prior ATS application check remains unresolved');
+ else if(!huma&&receiptVerified(r)&&/not authorized/i.test(r.authorization))
+    mark(5,'hold','Separate CP6 readiness authorization was not documented before the candidate submitted directly; retain historical evidence gap');
  else if(/^authorized|^ready to submit|\bready_to_submit\b/i.test(r.authorization))mark(5,'accepted','Readiness authorization recorded in tracker');
- if(receiptVerified(r))mark(6,'accepted','External receipt verified and linked');
+ if(receiptVerified(r))mark(6,'accepted',r.requisition==='R26025132'?'Workday submission confirmation and Active/Pending application screenshots preserved; submitted 2026-12-04; no receipt ID shown':'External receipt verified and linked');
  else if(ownerReported(r))mark(6,'reported','Candidate reports submitted; exact receipt/date/channel not independently verified');
  if(r.outcome&&!/open|unknown|not verified/i.test(r.outcome))mark(7,'recorded','An outcome is recorded in tracker; inspect source for provenance');
  if(blocked)mark(1,'hold','Recruiter/client identity unresolved; export and placement remain blocked');
@@ -85,8 +89,10 @@ function render(){
  put('tmImpact','—');put('tmImpactHint','No verified active effort or time savings');
  // Display the next human decision, without implying the local checkpoint clock was started.
  var resumeReviewDue=history[2].kind==='accepted' && history[3].kind==='recorded' && history[4].kind==='unknown';
- put('tmCurrent',huma&&receiptVerified(r)?'CP7 · SUBMISSION VERIFIED':huma?'CP6 · HOLD':/blocked/i.test(r.package)?'HOLD · Identity':resumeReviewDue?'CP5 · RESUME REVIEW':'Read tracker');
- put('tmCurrentDetail',huma&&receiptVerified(r)?'External Workday submission verified; CP6 readiness HOLD remains preserved as a sequence-control exception':huma?'PDF typography and Workday prior-submission evidence pending':resumeReviewDue?'Alignment accepted and working resume recorded; factual/presentation verification pending. Elapsed time NOT_MEASURED.':'No actual checkpoint interval measurement grounded');
+ put('tmCurrent',receiptVerified(r)?'CP7 · SUBMISSION VERIFIED':huma?'CP6 · HOLD':/blocked/i.test(r.package)?'HOLD · Identity':resumeReviewDue?'CP5 · RESUME REVIEW':'Read tracker');
+ put('tmCurrentDetail',receiptVerified(r)?
+   (r.requisition==='R26025132'?'UPS Workday submitted December 4, 2026; ATS listing Pending. CP5 PDF-only acceptance recorded; CP6 earlier approval not independently captured.':'External Workday submission verified; CP6 readiness HOLD remains preserved as a sequence-control exception'):
+   huma?'PDF typography and Workday prior-submission evidence pending':resumeReviewDue?'Alignment accepted and working resume recorded; factual/presentation verification pending. Elapsed time NOT_MEASURED.':'No actual checkpoint interval measurement grounded');
  ['tmCycle','tmSubmissionElapsed','tmReviewElapsed'].forEach(function(id){put(id,'Not measured');});
  put('tmNotes','Google Sheet is the navigation/state source. Historical and user-reported events do not automatically establish verified checkpoint acceptance or elapsed-time measurements.');
  var list=$('tmStages');list.replaceChildren();
@@ -98,8 +104,11 @@ function render(){
   b.append(head,make('p',s.note));li.append(b);list.append(li);
  });
  var desc=$('tmReview');desc.replaceChildren();
- var heading=make('h3',huma?'Checkpoint 6 — readiness reconciliation':'Current tracker disposition');desc.append(heading);
- desc.append(make('p',huma?'Verified v3 DOCX is preserved; the exported PDF has a recorded font substitution. The four-year AI production experience risk and Workday prior-application check remain open.':'The tracker contains a historical opportunity package. This read-only view cannot infer missing checkpoint approvals, application receipts, or outcomes.','small muted'));
+ var upsSubmitted=r.requisition==='R26025132'&&receiptVerified(r);
+ var heading=make('h3',huma?'Checkpoint 6 — readiness reconciliation':upsSubmitted?'Workday submission — Pending':'Current tracker disposition');desc.append(heading);
+ desc.append(make('p',huma?'Verified v3 DOCX is preserved; the exported PDF has a recorded font substitution. The four-year AI production experience risk and Workday prior-application check remain open.':
+   upsSubmitted?'Workday acknowledges the UPS application as submitted and displays it under Active Applications with status Pending. The candidate accepted the Skills PDF v0.4.2; the exact uploaded attachment checksum and any separate CP6 pre-submit approval are not established.':
+   'The tracker contains a historical opportunity package. This read-only view cannot infer missing checkpoint approvals, application receipts, or outcomes.','small muted'));
  var info=make('dl',null,'tm-facts');
  [[ 'Lifecycle',r.lifecycle||'Not recorded' ],
  [ 'Authorization',r.authorization||'Not verified' ],
@@ -130,11 +139,16 @@ function render(){
   desc.append(make('p','Candidate statement: submitted. This is NOT yet independently verified placement evidence; exact submission date and channel remain unestablished.','tm-warning'));
  }
  if(huma&&receiptVerified(r)){desc.append(make('p','Workday submission is verified for R-425570. The earlier Checkpoint 6 HOLD / NOT AUTHORIZED state remains preserved rather than being retroactively rewritten.','tm-warning'));}
+ if(upsSubmitted)desc.append(make('p','CP6 is a historical workflow evidence gap, not a claim that the candidate lacked authority to submit their own application. The cover letter and portfolio were not verified as Workday uploads; recruiter sharing is a separate pending action.','tm-warning'));
  else if(huma){desc.append(make('p','There is an unresolved difference between the earlier Checkpoint 6 HOLD and the owner’s later submission report. Do not infer authorization or submission timing from either record.','tm-warning'));}
  if(/blocked/i.test(r.package)){desc.append(make('p','BLOCKED — employer/client identity unresolved. No resume submission established.','tm-warning'));}
  var actions=make('div',null,'tm-actions');
  if(safe(r.folderUrl))actions.append(link('Canonical opportunity folder',r.folderUrl));
- if(safe(r.resumeUrl)&&!(r.company==='Advantage Tech'&&r.role==='Sr. AI Context Engineer'))actions.append(link('Tracker-linked resume',r.resumeUrl));
+ if(safe(r.resumeUrl)&&!(r.company==='Advantage Tech'&&r.role==='Sr. AI Context Engineer'))
+   actions.append(link(upsSubmitted?'Accepted Skills resume · PDF v0.4.2':'Tracker-linked resume',r.resumeUrl));
+ if(upsSubmitted&&safe(r.receiptUrl))actions.append(link('Workday submission confirmation',r.receiptUrl));
+ if(upsSubmitted&&safe(r.applicationUrl))actions.append(link('Workday My Applications · Pending screenshot',r.applicationUrl));
+ if(upsSubmitted)actions.append(link('Workday account · track application','https://hcmportal.wd5.myworkdayjobs.com/en-US/Search/userHome'));
  if(source==='live' && r.requisition==='R26025132' && history[4].kind!=='accepted')
    actions.append(link('Interactive CP5 optional improvements','./optional-improvements.html?case=R26025132'));
  if(safe(r.employerAtsUrl))actions.append(link('Open Employer ATS'+(r.atsUsed?' — '+r.atsUsed:''),r.employerAtsUrl));
