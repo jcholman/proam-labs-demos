@@ -21,6 +21,21 @@ fieldset{border:0;padding:0;margin:0}legend{font-size:19px;font-weight:750;margi
 .item{border-top:1px solid var(--line);padding:15px 0;display:grid;grid-template-columns:minmax(0,1fr) 205px;gap:18px;align-items:center}
 .item:first-of-type{margin-top:10px}.item b{display:block;font-size:14px;margin-bottom:4px}.item p{margin:0;color:var(--sub);font-size:12px;line-height:1.5}
 .item label{display:block;font-size:11px;font-weight:750;margin-bottom:4px;color:var(--sub)}
+
+/* Per-suggestion scope appears only when Alpha proposes Apply. */
+.item .scope-entry{grid-column:1/-1;background:#f4f7f5;border:1px solid #c2d5ce;border-radius:8px;padding:14px 16px;margin:0 0 2px}
+.scope-entry .scope-grid{display:grid;grid-template-columns:minmax(0,210px) 1fr;gap:11px}
+.scope-entry textarea{width:100%;font:inherit;font-size:13px;line-height:1.45;border:1px solid #aebec2;border-radius:7px;background:white;color:var(--ink);padding:10px;resize:vertical;min-height:88px}
+.scope-entry .scope-rule{margin-top:10px;padding:9px 12px;background:#fff8e7;border-left:3px solid #a8792e;color:#705024;font-size:12px}
+.scope-entry .scope-hint{font-size:12px;color:var(--sub);margin:6px 0}
+.error{font-weight:700;color:#a03828}
+.submit-route{background:#f6f8fb;border:1px solid #c5d5df;border-radius:7px;padding:13px 15px;margin-top:11px}
+.submit-route .consent{display:flex;gap:10px;align-items:start;margin-top:10px;cursor:pointer;font-size:12px}
+.submit-route .consent input{accent-color:#236b69;margin-top:3px}
+.submit-route small{display:block;color:var(--sub)}
+a.issue-link{display:inline-block;font-weight:700;padding:10px 13px;border:1px solid #c5d5df;border-radius:6px;margin-top:8px}
+@media(max-width:620px){.scope-entry .scope-grid{grid-template-columns:1fr}}
+
 select{font:inherit;font-size:13px;padding:9px 11px;border:1px solid #afc0c6;border-radius:7px;background:white;color:var(--ink);width:100%;cursor:pointer}
 select:focus-visible,input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #6ca6b5;outline-offset:2px}
 .choice{display:flex;gap:9px;align-items:start;border:1px solid var(--line);border-radius:7px;padding:10px;margin-top:8px;cursor:pointer}
@@ -51,7 +66,7 @@ code{word-break:break-all}
 <span>Two-page resume visually checked</span><span>Education institution and year grouped</span><span>All five roles use accomplishment bullets</span><span>Dates, title, and requisition reviewed</span>
 </div></section>
 <section class="panel">
-<fieldset><legend>Optional improvement choices</legend><p class="muted">Each item starts as <strong>No action</strong>. Choose Apply, Hold or Decline independently; no document will be changed here.</p><div id="items"></div></fieldset>
+<fieldset><legend>Optional improvement choices</legend><p class="muted">Each item starts as <strong>No action</strong>. Choosing Apply opens a required instruction field and target-document selector. These are proposed boundaries only; nothing is edited or authorized automatically.</p><div id="items"></div></fieldset>
 <p id="counts" class="count" aria-live="polite">Five suggestions · zero changes authorized.</p>
 </section>
 <section class="panel">
@@ -61,19 +76,27 @@ code{word-break:break-all}
 <label class="choice"><input type="radio" name="outcome" value="HOLD_PACKAGE"><span><strong>Hold / decline this package</strong><em>Do not present it as verified or Ready to Submit.</em></span></label>
 </fieldset>
 <div class="warning"><strong>Immutable-after-review rule:</strong> A post-review edit requires an exact target, approved replacement, and explicit Alpha authorization. Changes outside that scope are a qualification failure; stop, preserve the last approved source, and require a new review. A passing layout/grammar QA does not permit unrequested rewrites.</div>
-<div class="actions"><button class="primary" id="prepare" type="button">Prepare review decision</button><button id="reset" type="button">Reset choices</button></div>
+<div id="requestRoute" class="submit-route hidden">
+<strong>Submit only the selected proposals</strong>
+<p class="muted">You can submit a scoped request to the proAM Labs GitHub review queue. <strong>That repository's issues are public</strong>; do not include personal contact details or confidential employer data in your instructions. GitHub will open a draft for your review; you must click <strong>Submit new issue</strong> there to create the request. The request does not approve edits, create a new package, or mark CP5 complete.</p>
+<label class="consent"><input id="publicConsent" type="checkbox"><span>I understand this opens a <strong>public GitHub issue</strong> containing only my selected instructions. I choose to use this public handoff.</span></label>
+<p class="muted">For private instructions, use <strong>Prepare review decision</strong> and then copy/download the JSON receipt to share in this RTS conversation instead.</p>
+</div>
+<div class="actions"><button class="primary" id="prepare" type="button">Prepare review decision</button><button class="primary hidden" id="submit" type="button">Submit selected improvements request</button><button id="reset" type="button">Reset choices</button></div>
 <p class="muted" id="error" aria-live="polite"></p>
 <div id="receipt" class="review hidden">
 <strong>Local review decision prepared — not yet recorded in RTS</strong>
 <p id="receiptSummary"></p>
 <div class="actions"><button id="copy" type="button">Copy decision for RTS</button><button id="download" type="button">Download decision JSON</button></div>
 <p id="copyStatus" class="muted" aria-live="polite"></p>
+<p id="issueStatus" class="muted" aria-live="polite"></p>
+<a id="issueLink" class="issue-link hidden" href="#" target="_blank" rel="noopener noreferrer">Review the prefilled GitHub issue draft</a>
 <div class="next"><strong>Return to the original employer application source</strong>
 <p class="muted">This is the original Workday posting shared with the opportunity. Opening it does not itself establish CP5 acceptance, CP6 readiness or CP7 submission.</p>
 <a id="workday" href="https://hcmportal.wd5.myworkdayjobs.com/Search/job/US---AIR-GROUP-BUILDING-KYARP/AI-Governance--Senior-Product-Manager_R26025132" target="_blank" rel="noopener noreferrer">Open original UPS Workday posting ↗</a>
 </div></div>
 </section>
-<footer class="foot">Public demo limitation: this page never writes to Google Drive, the RTS tracker or employer systems. Candidate decisions must be separately recorded through an authorized workflow. Earlier v0.1 Word/PDF checklist files remain historical archive material; this interactive review is their successor.</footer>
+<footer class="foot">Public demo limitation: this page never writes directly to Google Drive, the RTS tracker or employer systems. A public GitHub issue is created only if you expressly choose that handoff and complete its submission on GitHub; private JSON handoff remains available. No issue or local decision gives document-edit authorization. Earlier v0.1 Word/PDF checklist files remain historical archive material; this interactive review is their successor.</footer>
 </main>
 <script>
 (function(){
