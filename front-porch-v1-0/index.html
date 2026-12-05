@@ -103,12 +103,36 @@
             background: rgba(100, 255, 218, 0.05);
         }
 
-        /* --- DEV CONTROLS (For Demonstration) --- */
+        /* --- OPTIONAL DISPLAY MODES: CLOSED BY DEFAULT --- */
         #dev-controls {
-            position: fixed; top: 20px; right: 20px;
-            display: flex; gap: 8px; z-index: 100;
-            background: rgba(5, 16, 33, 0.8); padding: 8px; border-radius: 8px;
+            position: fixed; top: 20px; right: 20px; z-index: 100;
+            max-width: calc(100vw - 40px);
+            background: rgba(5, 16, 33, 0.8); padding: 6px; border-radius: 8px;
             border: 1px solid rgba(136, 146, 176, 0.2); backdrop-filter: blur(4px);
+        }
+        #dev-controls > summary {
+            display: flex; align-items: center; justify-content: center;
+            width: 34px; height: 34px; margin-left: auto;
+            color: var(--text-secondary); border-radius: 5px;
+            list-style: none; cursor: pointer;
+        }
+        #dev-controls > summary::-webkit-details-marker { display: none; }
+        #dev-controls > summary::after {
+            content: ""; display: block; width: 9px; height: 9px;
+            border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+            transform: translateY(-2px) rotate(45deg); transition: transform 0.2s ease;
+        }
+        #dev-controls[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+        #dev-controls > summary:hover, #dev-controls > summary:focus-visible {
+            color: var(--modern-cyan); background: rgba(100, 255, 218, 0.1);
+            outline: 2px solid rgba(100, 255, 218, 0.45); outline-offset: 2px;
+        }
+        #dev-controls .dev-mode-options {
+            display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px;
+        }
+        @media (max-width: 600px) {
+            #dev-controls .dev-mode-options { display: grid; grid-template-columns: 1fr; min-width: 180px; }
+            #dev-controls .dev-btn { width: 100%; }
         }
         .dev-btn {
             background: transparent; border: 1px solid var(--text-secondary);
@@ -419,12 +443,15 @@
 </head>
 <body>
 
-    <!-- Dev Controls -->
-    <div id="dev-controls">
-        <button class="dev-btn" id="btn-cinematic" onclick="setMode('cinematic')">Cinematic (15.5s)</button>
-        <button class="dev-btn" id="btn-standard" onclick="setMode('standard')">Standard (8.9s)</button>
-        <button class="dev-btn" id="btn-static" onclick="setMode('static')">Static Plate</button>
-    </div>
+    <!-- Optional demonstration modes: native keyboard-accessible disclosure, closed on arrival -->
+    <details id="dev-controls">
+        <summary aria-label="Animation modes" title="Animation modes"></summary>
+        <div class="dev-mode-options">
+            <button class="dev-btn" id="btn-cinematic" onclick="setMode('cinematic')">Cinematic (15.5s)</button>
+            <button class="dev-btn" id="btn-standard" onclick="setMode('standard')">Standard (8.9s)</button>
+            <button class="dev-btn" id="btn-static" onclick="setMode('static')">Static Plate</button>
+        </div>
+    </details>
 
     <div id="app-container">
         <div id="front-porch-grid-layer" aria-hidden="true"></div>
@@ -671,6 +698,7 @@
             // Update UI buttons
             btns.forEach(b => b.classList.remove('active'));
             document.getElementById(`btn-${mode}`).classList.add('active');
+            document.getElementById('dev-controls').open = false;
 
             runSequence();
         }
