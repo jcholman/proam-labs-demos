@@ -14,6 +14,12 @@ Interactive product and architecture demos from proAM Labs.
 
 **ALPHA-ACCEPTED BROWSER-LOCAL RELEASE.** The permanent Genesis URL now serves v0.4.6: device-local LED clock and date, three independently saved **EXPLORER / EXPERIMENTER / ARCHITECT** surfaces, **Save & Open** tab switching, non-destructive Import & Merge, and recovery controls. On first visit, saved canvases from the v0.4.6 preview and older local versions are copied and reconciled, retaining original browser records. Divergent versions are kept separately. The Front Porch **Continue in Genesis** handoff opens this permanent route. **Not cloud sync:** device time remains unverified; no authenticated cross-device sync, live AI model, temperature feed, external app usage monitoring, or canonical Thinking Graph writes. Export JSON for a portable backup.
 
+## REVIEW · Genesis Athena Device Dock — Time | Date | Athena
+
+[**Open Athena Noise-Emblem Dock Review**](https://jcholman.github.io/proam-labs-demos/genesis-athena-dock-preview/) · [**Visual requirement #98**](https://github.com/jcholman/proam-labs-demos/issues/98) · [**Draft PR #99**](https://github.com/jcholman/proam-labs-demos/pull/99)
+
+**VISUAL CANDIDATE — STABLE GENESIS UNCHANGED.** Review equal-height, evenly spaced time, segmented-alphanumeric date, and Athena helmet emerging from teal noise at the far right. A single **LOCAL DEVICE · UNVERIFIED** label applies beneath the full three-panel set. The candidate uses separate browser-local storage and can copy the accepted v0.4.6 library read-only; it is not cloud synchronization and the emblem does not represent a live agent connection. Awaiting mobile visual acceptance.
+
 ## Athena Front Porch → Genesis — Integrated Handoff Demo
 
 [**Open Athena Front Porch + Genesis (Integrated)**](https://jcholman.github.io/proam-labs-demos/athena-to-genesis-v0-3/) · [**Open Genesis Workbench**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**Open Genesis Import & Merge Preview**](https://jcholman.github.io/proam-labs-demos/genesis-merge-preview/)
