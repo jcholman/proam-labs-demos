@@ -14,7 +14,7 @@
 - [AI & Technical Product Leadership v0.3.2](https://jcholman.github.io/proam-labs-demos/showcase/trinity/v0-3-2/ai-product.html)
 - [Data Governance & Integration Architecture v0.3.2](https://jcholman.github.io/proam-labs-demos/showcase/trinity/v0-3-2/data-governance.html)
 
-These updates preserve the four-card Trinity layout, five existing employer/job sections in each expression, and their categorized Skills sections. proAM Labs now leads with Resume-to-Submission (RTS), accepted browser-local Genesis and governed Thinking Graph work, including three direct public demo links. The Arena link is a conceptual prototype, not a live canonical graph. Signal Observatory is no longer featured.
+These updates preserve the four-card Trinity layout, five existing employer/job sections in each expression, and their categorized Skills sections. proAM Labs now leads with Resume-to-Submission (RTS), accepted browser-local Genesis and governed Thinking Graph work, including three direct public demo links. The Arena link is a conceptual prototype, not a live canonical graph. Signal Observatory is no longer featured as a public product. **Signal Research for Pattern Recognition** remains represented as applied research in each of the three current proAM Labs experience sections and related Skills groups. It is not labeled a deployed pattern-recognition system or assigned an unverified demo link.
 
 Historical v0.3.1 pages, the private Master and all employer-specific UPS submissions remain unchanged. The working version is still v0.3.2; no v0.3.3 was created.
 ## Employer-specific artifacts
