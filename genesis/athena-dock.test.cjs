@@ -17,7 +17,7 @@ assert.equal((dock.match(/LOCAL DEVICE · UNVERIFIED/g)||[]).length,1);
 assert(dock.includes('id="dateGlyphs"')&&dock.includes('class="athena-mark"'),'Date glyph and Athena visual present');
 assert(html.includes('<filter id="athenaGrain"')&&html.includes('feTurbulence'),'Athena emerges from texture, without external asset');
 assert(html.includes('#workbenchDock .truth-module{')&&html.includes('height:63px'),'Matching default panel heights');
-assert(html.includes('#workbenchDock .truth-module{height:57px}')&&html.includes('#workbenchDock .truth-module{height:54px}'),'Responsive matching heights');
+assert(html.includes('#workbenchDock .truth-module{height:57px}')&&html.includes('#workbenchDock .truth-module{height:54px;'),'Responsive matching heights');
 assert(html.includes('grid-template-columns:')&&html.includes('grid-column:1/-1'),'Layout distributes three modules, unified status beneath');
 const start=script.indexOf('const ALPHA_SEGMENTS='),end=script.indexOf('function refreshDeviceClock(){',start);
 assert(start>0&&end>start,'Date glyph mapping exists');
