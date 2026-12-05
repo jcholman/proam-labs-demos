@@ -86,6 +86,21 @@ header{column-gap:10px;row-gap:8px}.brand{margin-right:0;flex:0 1 auto}.actions{
 .tabSwitchCard .tabButtons button:focus-visible{outline:3px solid var(--edge);outline-offset:2px}
 #tabSwitchError{color:#bb4433;font-size:12px;min-height:0}
 body[data-theme="night"] #tabSwitchError{color:#ffb9aa}
+
+/* Athena noise materialization — isolated dock review */
+#workbenchDock .device-clock{width:min(55vw,520px);min-width:0;flex:0 1 520px;display:grid;grid-template-columns:minmax(91px,1fr) minmax(159px,1.6fr) minmax(61px,.63fr);grid-template-rows:63px 12px;gap:5px 9px;align-items:stretch}
+#workbenchDock .truth-module{box-sizing:border-box;width:100%;height:63px;min-width:0;padding:4px;border:1px solid #5792a1;border-radius:12px;background:radial-gradient(circle at 50% 34%,#124453,#051522 80%);box-shadow:inset 0 3px 12px #000a,0 0 9px #12e4df23;display:flex;justify-content:center;align-items:center;overflow:hidden}
+#workbenchDock .time-module .led-digits{justify-content:center;gap:1px}
+#workbenchDock .date-module{padding:4px 2px;gap:0}
+#workbenchDock .date-led-glyphs{display:flex;gap:1px;justify-content:center;align-items:center;white-space:nowrap;width:100%}
+#workbenchDock .date-segment{width:clamp(8px,.9vw,12px);height:31px;flex-shrink:1;filter:drop-shadow(0 0 3px #27d8e8)}
+#workbenchDock .athena-module{isolation:isolate;padding:2px;position:relative;background:radial-gradient(circle,#0b5e65,#031722 75%)}
+#workbenchDock .athena-module::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#49f9e7 0.7px,transparent .9px),radial-gradient(#32cde8 .6px,transparent 1px);background-size:6px 8px,11px 13px;opacity:.34;mask-image:radial-gradient(ellipse,black 10%,transparent 85%);pointer-events:none}
+#workbenchDock .athena-mark{height:100%;width:100%;max-height:55px;max-width:55px;filter:drop-shadow(0 0 5px #1fc8d3)}
+#workbenchDock .truth-source{grid-column:1/-1;align-self:end;text-align:center;white-space:nowrap;color:#b9cbdb;font:500 9px/12px system-ui,sans-serif;letter-spacing:.12em}
+@media(max-width:960px){:root{--dock-height:164px}#workbenchDock{justify-content:center;gap:4px}#workbenchDock .workbench-tabs{order:0;width:100%}#workbenchDock .device-clock{order:1;flex:1 1 100%;width:100%;max-width:530px;grid-template-rows:57px 12px;grid-template-columns:minmax(88px,1fr) minmax(151px,1.65fr) minmax(58px,.62fr);gap:4px 7px}#workbenchDock .truth-module{height:57px}#workbenchDock .athena-mark{max-width:52px;max-height:52px}#workbenchDock .app-tray{order:2;flex:1 1 100%;justify-content:center;min-height:18px}}
+@media(max-width:510px){:root{--dock-height:166px}#workbenchDock .device-clock{grid-template-columns:minmax(81px,1fr) minmax(140px,1.65fr) minmax(49px,.55fr);gap:4px 5px;grid-template-rows:54px 12px}#workbenchDock .truth-module{height:54px;padding:2px}#workbenchDock .date-segment{height:28px;width:clamp(8px,2.4vw,11px)}#workbenchDock .time-module .led-digits{height:29px;gap:0}#workbenchDock .time-module .led-digit{height:28px;width:15px}#workbenchDock .truth-source{font-size:8px;letter-spacing:.08em}#workbenchDock .app-tray{min-height:16px}#workbenchDock .app-token{padding:2px 6px}}
+@media(max-width:370px){:root{--dock-height:178px}#workbenchDock .device-clock{grid-template-columns:minmax(74px,1fr) minmax(130px,1.5fr) minmax(43px,.51fr);gap:3px}#workbenchDock .date-segment{width:8px}#workbenchDock .time-module .led-digit{width:13px}#workbenchDock .athena-mark{max-height:43px}}
 </style></head>
 <body data-theme="day">
 <div id="canvas"><div id="world"><svg id="edges"></svg><div id="bricks"></div></div></div>
@@ -116,15 +131,24 @@ body[data-theme="night"] #tabSwitchError{color:#ffb9aa}
  <div class="app-tray" aria-label="Active workbench application">
  <span class="app-token" title="Genesis is active"><span class="app-dot" aria-hidden="true"></span>◈ Genesis</span>
  <span class="app-token secondary" title="Other application use monitoring is planned">＋ Apps later</span></div>
- <div class="device-clock" title="Device browser time; not independently verified">
- <div class="led-screen" id="ledScreen"><span id="ledClock" class="led-digits" aria-hidden="true"></span></div>
- <div class="clock-meta"><div class="date-led-screen" aria-label="Device-local calendar date"><span class="clock-weekday" id="deviceWeekday">FRI</span><time id="deviceDate" class="clock-date">DEC-04-2026</time></div><span class="clock-source" id="clockSource">DEVICE LOCAL · UNVERIFIED</span></div>
+ <div class="device-clock" role="group" aria-label="Local device time, date and Athena emblem">
+ <div class="truth-module time-module led-screen" id="ledScreen"><span id="ledClock" class="led-digits" aria-hidden="true"></span></div>
+ <div class="truth-module date-module date-led-screen" role="img" aria-label="Local device date"><span id="dateGlyphs" class="date-led-glyphs" aria-hidden="true"></span><time id="deviceDate" class="sr-only">DEC-04-2026</time><span id="deviceWeekday" class="sr-only">FRI</span></div>
+ <div class="truth-module athena-module" title="Athena icon — visual identity, not a connected agent"><svg class="athena-mark" viewBox="0 0 100 100" role="img" aria-label="Athena helmet emerging from teal noise" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="athenaAura"><stop offset="0" stop-color="#26edd9" stop-opacity=".70"/><stop offset="1" stop-color="#031b29" stop-opacity="0"/></radialGradient><filter id="athenaGrain"><feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="2" seed="8"/><feComponentTransfer><feFuncA type="linear" slope=".6"/></feComponentTransfer></filter><clipPath id="athenaCircle"><circle cx="50" cy="50" r="44"/></clipPath></defs>
+<circle cx="50" cy="50" r="48" fill="url(#athenaAura)"/>
+<g clip-path="url(#athenaCircle)"><rect x="4" y="4" width="92" height="92" fill="#27f6df" filter="url(#athenaGrain)" opacity=".46"/><circle cx="50" cy="50" r="36" fill="#021724" opacity=".8"/></g>
+<circle cx="50" cy="50" r="44" fill="none" stroke="#20f5e3" stroke-width="1.7" opacity=".8"/><circle cx="50" cy="50" r="39" fill="none" stroke="#20f5e3" stroke-width="1.1" stroke-dasharray="1 3" opacity=".64"/>
+<path d="M42 20 50 12 58 20 57 31 Q75 35 77 52 L70 53 70 82 57 91 56 69 50 64 44 69 43 91 30 82 30 53 23 52 Q25 35 43 31 Z" fill="#20f4db" stroke="#8affeb" stroke-width=".75"/>
+<path d="M29 53 45 61 45 69 30 63 Z M71 53 55 61 55 69 70 63 Z M45 62 50 57 55 62 55 77 50 73 45 77 Z" fill="#031927"/>
+</svg></div>
+ <span class="truth-source" id="clockSource">LOCAL DEVICE · UNVERIFIED</span>
  </div>
 </nav><div id="bottom"><div id="status" class="sr-only" role="status" aria-live="polite"></div><div id="zoom"><button id="minus" aria-label="Zoom out">−</button><span id="pct">100%</span><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div></div>
 <script src="./merge.js"></script>
 <script>
 (()=>{'use strict';
-const KEY='proam.genesis.v0.4.6.live.v1';const SOURCE_V046_PREVIEW_KEY='proam.genesis.v0.4.6.preview.v1';const SOURCE_PREVIEW_KEY='proam.genesis.import-preview.v0.1';const SOURCE_LIVE_KEY='proam.genesis.live.v1';const PRIOR_KEY='proam.genesis.v0.4.3';const OLDER_KEY='proam.genesis.v0.4.2';const OLDER2_KEY='proam.genesis.v0.4.1';const OLDER3_KEY='proam.genesis.v0.4';const LEGACY_KEY='proam.livingCanvas.genesis.v0.3';const OLDEST_KEY='proam.livingCanvas.genesis.v0.2';const HANDOFF_KEY='proam.genesis.frontPorch.handoff.v0.1';const IMPORT_POINTER_KEY='proam.genesis.v0.4.6.stable.last-import.v1';const BACKUP_PREFIX='proam.genesis.v0.4.6.stable.backup.';const GRID=24;const $=id=>document.getElementById(id);const viewport=$('canvas'),world=$('world'),brickHost=$('bricks');
+const KEY='proam.genesis.v0.4.6.athena-dock.preview.v1';const SOURCE_V046_STABLE_KEY='proam.genesis.v0.4.6.live.v1';const SOURCE_V046_PREVIEW_KEY='proam.genesis.v0.4.6.preview.v1';const SOURCE_PREVIEW_KEY='proam.genesis.import-preview.v0.1';const SOURCE_LIVE_KEY='proam.genesis.live.v1';const PRIOR_KEY='proam.genesis.v0.4.3';const OLDER_KEY='proam.genesis.v0.4.2';const OLDER2_KEY='proam.genesis.v0.4.1';const OLDER3_KEY='proam.genesis.v0.4';const LEGACY_KEY='proam.livingCanvas.genesis.v0.3';const OLDEST_KEY='proam.livingCanvas.genesis.v0.2';const HANDOFF_KEY='proam.genesis.frontPorch.handoff.v0.1';const IMPORT_POINTER_KEY='proam.genesis.v0.4.6.athena-preview.last-import.v1';const BACKUP_PREFIX='proam.genesis.v0.4.6.athena-preview.backup.';const GRID=24;const $=id=>document.getElementById(id);const viewport=$('canvas'),world=$('world'),brickHost=$('bricks');
 const uid=p=>p+'-'+(crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.floor(Math.random()*1e6));
 const now=()=>new Date().toISOString();
 const genesis=()=>({schema:'proam.living-canvas.v0.2',source_coverage:'USER_PASTED_UNVERIFIED',active_canvas_id:'genesis-canvas-001',created_at:now(),canvases:[{id:'genesis-canvas-001',title:'Genesis · Surface of Understanding',theme:'night',snapToGrid:true,view:{x:0,y:0,z:1},nodes:[{id:'context-001',title:'Genesis · First Context Window',kind:'context_window',position:{x:60,y:80},size:{w:540,h:390},draft:'',revisions:[],source:{kind:'manual_paste',coverage:'USER_PASTED_UNVERIFIED'},created_at:now()}],edges:[],snapshots:[],parent_canvas_id:null}],events:[]});
@@ -139,7 +163,7 @@ try{
   try{doc=JSON.parse(own);GM.validate(doc)}
   catch(err){bootBlocked=true;throw Error('Existing stable workspace is unreadable; its stored bytes are being protected. '+err.message)}
  }else{
-  const sourceKeys=[SOURCE_V046_PREVIEW_KEY,SOURCE_LIVE_KEY,SOURCE_PREVIEW_KEY,PRIOR_KEY,OLDER_KEY,OLDER2_KEY,OLDER3_KEY,LEGACY_KEY,OLDEST_KEY];
+  const sourceKeys=localStorage.getItem(SOURCE_V046_STABLE_KEY)?[SOURCE_V046_STABLE_KEY]:[SOURCE_V046_PREVIEW_KEY,SOURCE_LIVE_KEY,SOURCE_PREVIEW_KEY,PRIOR_KEY,OLDER_KEY,OLDER2_KEY,OLDER3_KEY,LEGACY_KEY,OLDEST_KEY];
   const sources=[];
   for(const key of sourceKeys){
    const raw=localStorage.getItem(key);
@@ -268,7 +292,7 @@ function switchWorkspaceTab(next){
  if(incoming.previousLayout)c.previousLayout=incoming.previousLayout;else delete c.previousLayout;
  if(fresh)fitCanvasToView(1);
  captureCurrentTab(c);
- doc.events.push({type:'WORKSPACE_TAB_SWITCH',canvas_id:c.id,from:previous,to:next,at:now(),clock_source:'DEVICE_LOCAL_UNVERIFIED'});
+ doc.events.push({type:'WORKSPACE_TAB_SWITCH',canvas_id:c.id,from:previous,to:next,at:now(),clock_source:'LOCAL_DEVICE_UNVERIFIED'});
  if(!localSave()){
   doc.canvases[doc.canvases.findIndex(x=>x.id===c.id)]=backup;
   doc.events.pop();render();
@@ -292,6 +316,16 @@ function formatDeviceCalendar(d){
  const year=String(d.getFullYear()),month=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
  return {weekday:GENESIS_WEEKDAYS[d.getDay()],display:GENESIS_MONTHS[d.getMonth()]+'-'+day+'-'+year,iso:year+'-'+month+'-'+day};
 }
+const ALPHA_SEGMENTS={a:[2,1,10,1],b:[11,2,11,9],c:[11,11,11,18],d:[2,19,10,19],e:[1,11,1,18],f:[1,2,1,9],g:[2,10,6,10],G:[6,10,10,10],h:[6,2,6,9],i:[6,11,6,18],j:[2,2,5,9],k:[10,2,7,9],l:[2,18,5,11],m:[10,18,7,11]};
+const ALPHA_LEDS={'0':'abcdef','1':'bc','2':'abgGed','3':'abgGcd','4':'fbgGc','5':'afgGcd','6':'afgGcde','7':'abc','8':'abcdefgG','9':'abcdfgG','A':'abcefgG','B':'fcdegGi','C':'afed','D':'bcdeGgi','E':'afedgG','F':'afegG','G':'afedcgG','H':'fegGbc','I':'adhi','J':'bcde','K':'fejgGm','L':'fed','M':'fbjkce','N':'fbcejl','O':'abcdef','P':'abefgG','Q':'abcdefm','R':'abefgGm','S':'afgGcd','T':'ahi','U':'fbcde','V':'felm','W':'fbecilm','X':'jklm','Y':'jkgi','Z':'akld','-':'gG','|':'hi'};
+function dateGlyph(ch){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 12 20');svg.setAttribute('class','date-segment');svg.setAttribute('aria-hidden','true');
+ const set=ALPHA_LEDS[ch.toUpperCase()]||'';
+ for(const [name,coords] of Object.entries(ALPHA_SEGMENTS)){
+ const path=document.createElementNS('http://www.w3.org/2000/svg','line');path.setAttribute('x1',coords[0]);path.setAttribute('y1',coords[1]);path.setAttribute('x2',coords[2]);path.setAttribute('y2',coords[3]);const on=set.includes(name);path.setAttribute('stroke',on?'#83f0f6':'#174652');path.setAttribute('stroke-width',on?'1.45':'.8');path.setAttribute('stroke-linecap','round');path.setAttribute('opacity',on?'1':'.2');svg.appendChild(path);}
+ return svg;
+}
+
 function refreshDeviceClock(){
  const d=new Date(),h=(d.getHours()%12)||12,min=String(d.getMinutes()).padStart(2,'0'),t=String(h).padStart(2,'0')+':'+min;
  const display=$('ledClock');display.replaceChildren();
@@ -302,6 +336,8 @@ function refreshDeviceClock(){
  $('deviceWeekday').textContent=calendar.weekday;
  $('deviceDate').textContent=calendar.display;
  $('deviceDate').dateTime=calendar.iso;
+ const dateCode=calendar.weekday+'|'+calendar.display;
+ if($('dateGlyphs').dataset.value!==dateCode){$('dateGlyphs').replaceChildren();for(const ch of dateCode)$('dateGlyphs').appendChild(dateGlyph(ch));$('dateGlyphs').dataset.value=dateCode;}
 }
 
 function rawFrom(n){return n.draft??n.revisions?.at(-1)?.text??''}
@@ -460,7 +496,7 @@ $('undoImport').onclick=()=>{
 $('recoverLegacy').onclick=()=>{
   if(dirty){alert('Save your edits first. No recovery operation was performed.');return}
   const GM=window.GenesisMerge;if(!GM){alert('Merge engine unavailable.');return}
-  const keys=[SOURCE_V046_PREVIEW_KEY,SOURCE_PREVIEW_KEY,SOURCE_LIVE_KEY,PRIOR_KEY,OLDER_KEY,OLDER2_KEY,OLDER3_KEY,LEGACY_KEY,OLDEST_KEY];
+  const keys=[SOURCE_V046_STABLE_KEY,SOURCE_V046_PREVIEW_KEY,SOURCE_PREVIEW_KEY,SOURCE_LIVE_KEY,PRIOR_KEY,OLDER_KEY,OLDER2_KEY,OLDER3_KEY,LEGACY_KEY,OLDEST_KEY];
   const options=[];
   for(const key of keys){try{const raw=localStorage.getItem(key);if(!raw)continue;const old=JSON.parse(raw);GM.validate(old);options.push({key,document:old});}catch(err){/* ignore invalid historical records without mutating them */}}
   if(!options.length){alert('No compatible older browser canvas records were found here. Existing exports may still be recoverable through Import & Merge.');return}
