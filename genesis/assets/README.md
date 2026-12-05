@@ -1,12 +1,16 @@
-# Genesis welcome artwork — asset checkpoint
+# Genesis welcome artwork — visual review candidate
 
-The initial Genesis welcome screen in this source-review branch references `genesis-splash-alpha.webp`. It must be uploaded into **this directory** before staging, merge, or acceptance.
+The initial Genesis welcome splash displays Alpha's user-provided **The Next Evolution of Intelligence** artwork.
 
-- **Source:** Alpha-supplied `IMG_1694.jpeg` artwork, December 5, 2026 (The Next Evolution of Intelligence)
-- **Prepared web derivative:** `genesis-splash-alpha.webp` (900 × 484 px, 29,696 bytes)
-- **SHA-256:** `efa9c298f9459ee5d2e8112742d550db58e64ce8e6341c8828e74da389e99d19`
-- **Placement:** `genesis/assets/genesis-splash-alpha.webp`
-- **Image handling:** no crop; lossless composition, resized and compressed for web. Preserve source supplied image as the authoritative reference.
-- **Status:** Asset not present; **DO NOT MERGE OR DEPLOY** this branch until the image loads and the rendering is reviewed on mobile/desktop.
+## Current asset in branch
+- File: `genesis/assets/genesis-splash-alpha.webp`
+- Current preview rendition: **320 × 172 pixels**, 5,290 bytes, web-optimized WebP (faithful layout, reduced resolution)
+- Git blob SHA: `df6e000e227c6d250ad1bd4c7782e137578c91ff`
+- The original uploaded reference remains `IMG_1694.jpeg` (1320 × 710 pixels). A 900 × 484 web-optimized rendition is also prepared in the conversation for possible replacement after visual review.
+- The low-resolution version is suitable for an initial mobile concept but may appear soft on desktop. **Image clarity remains a qualification gate.**
 
-The rest of Genesis v0.4.6, its device-local canvas storage, provider boundary, and existing routes are unchanged.
+## Authorization / acceptance
+- Source branch is a *candidate*. No stable `genesis/` change or cloud service change is authorized by this source commit.
+- Stage at a separate site origin to protect the accepted Genesis v0.4.6 browser-local storage.
+- Before acceptance: inspect full artwork, text legibility, mobile scrolling, close X/Escape, both CTAs, and an incoming Athena handoff.
+- Preserve the current accepted v0.4.6 state, storage keys and user canvases.
