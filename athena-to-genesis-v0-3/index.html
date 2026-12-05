@@ -697,6 +697,25 @@
 <link rel="stylesheet" href="../mobile-continuity-v0-2/ui.css">
 <style>#usi-existing-panel{max-height:56vh;overflow-y:auto;overscroll-behavior:contain}.hv-entry{display:grid;text-align:left;gap:8px;padding:8px}.hv-entry label{font-size:.79rem;color:#dcf8ee}.hv-entry input,.hv-entry select{display:block;box-sizing:border-box;width:100%;font:inherit;padding:9px 11px;min-height:41px;color:#fff;background:#0b2231;border:1px solid #366b76;border-radius:8px}.hv-entry input:focus-visible{outline:2px solid #64ffda;outline-offset:2px}</style><link rel="stylesheet" href="../veritas-v0-4-5/theme.css"></head>
 <body>
+<script>
+/* Website entry is intentionally Genesis-first. Direct URL remains the full legacy Athena/POS-Lite integration. */
+if (new URLSearchParams(window.location.search).get('entry') === 'genesis') {
+  document.body.classList.add('genesis-first');
+}
+</script>
+<style>
+/* Progressive-disclosure site entry, without removing any legacy work or changing handoff contracts. */
+body.genesis-first #usi-entry,
+body.genesis-first #usi-existing-panel,
+body.genesis-first #usi-open-new,
+body.genesis-first #continue-pos,
+body.genesis-first #ci-athena-options,
+body.genesis-first #btn-cinematic,
+body.genesis-first #btn-standard,
+body.genesis-first #btn-static { display:none !important; }
+body.genesis-first #continue-genesis { order: -2; }
+body.genesis-first #copy-observation { order: -1; }
+</style>
 
     <!-- Dev Controls -->
     <div id="dev-controls"><button type="button" class="veritas-theme-control" id="veritas-theme-toggle" aria-pressed="false">☾ Night-time</button>
@@ -1046,14 +1065,16 @@
         }catch(error){ /* Leave the normal Front Porch available. */ }
         document.querySelectorAll('.example-prompt').forEach(button=>button.addEventListener('click',()=>{contextInput.value=button.textContent;contextInput.focus();}));
         const status=document.getElementById('athena-status');
+        const genesisFirst=document.body.classList.contains('genesis-first');
+        if(genesisFirst)status.textContent='Genesis is a browser-local workbench demonstration. No live AI connection or cloud synchronization is active.';
         const copyButton=document.getElementById('copy-observation');
         copyButton.addEventListener('click',async()=>{
           const observation=contextInput.value.trim();
-          if(!observation){status.textContent='Enter an observation or choose a fictional example first.';contextInput.focus();return;}
+          if(!observation){status.textContent='Enter a thought or choose a fictional example first.';contextInput.focus();return;}
           try{
             if(!navigator.clipboard || !navigator.clipboard.writeText)throw new Error('Clipboard unavailable');
             await navigator.clipboard.writeText(observation);
-            status.textContent='Observation copied locally. POS-Lite can also receive it directly through Continue.';
+            status.textContent=genesisFirst?'Thought copied locally. You can continue into Genesis or paste it manually.':'Observation copied locally. POS-Lite can also receive it directly through Continue.';
           }catch(error){
             contextInput.focus();contextInput.select();
             status.textContent='Clipboard access unavailable. The observation is selected; copy it manually.';
@@ -1070,7 +1091,7 @@
             if(stored?.text!==packet.text)throw new Error('Handoff readback failed');
             window.location.assign('../genesis/');
           }catch(error){
-            status.textContent='Local handoff unavailable. Use Copy observation and paste it into a Genesis glass context brick.';
+            status.textContent='Local handoff unavailable. Copy the thought and paste it into a Genesis glass context cube.';
           }
         });
         const continueButton=document.getElementById('continue-pos');
@@ -1087,7 +1108,7 @@
             status.textContent='Local handoff unavailable in this browser. Copy your observation and open the POS-Lite shell directly.';
           }
         });
-        contextInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();continueButton.click();}});
+        contextInput.addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();(genesisFirst?genesisButton:continueButton).click();}});
         // Initialize
         window.addEventListener("load", () => {
             setMode(frontPorchMode);
