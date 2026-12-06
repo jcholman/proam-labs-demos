@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081a29"><meta name="robots" content="noindex,nofollow">
+<title>Canvas orientation · POS-Lite v0.36 · proAM Labs</title>
+<style>
+:root{--bg:#081a29;--panel:#112e41;--line:#315c70;--cyan:#69e7e1;--gold:#ebcb89;--text:#f1f9fc;--muted:#aac5d0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% 0%,#14394b,#081a29 60%);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:740px;margin:0 auto;padding:24px 19px 60px}a{color:var(--cyan);text-underline-offset:4px}a:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.back{display:inline-flex;align-items:center;gap:7px;font-size:.92rem;color:var(--muted);text-decoration:none;margin-bottom:26px}.back:hover{color:#fff}
+.eyebrow{text-transform:uppercase;letter-spacing:.15em;color:var(--gold);font-size:.76rem;font-weight:780}
+.box{border:1px solid var(--line);border-radius:19px;padding:27px;background:linear-gradient(155deg,#153849,#0d283a);box-shadow:0 20px 55px #0002}
+h1{margin:9px 0 12px;font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.18}p{color:var(--muted);margin:10px 0}
+.status{display:inline-block;padding:4px 11px;border:1px solid var(--gold);border-radius:25px;color:var(--gold);font-weight:700;font-size:.77rem;margin:9px 0}
+.relationship{margin-top:19px;background:#081f31;border:1px solid var(--line);border-radius:12px;padding:17px}
+.relationship dt{color:#9bc1ce;font-size:.8rem}.relationship dd{margin:3px 0 13px;font-weight:680;overflow-wrap:anywhere}.relationship dd:last-child{margin-bottom:0}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.action{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:9px 15px;border:1px solid var(--cyan);background:#4ce3d4;color:#072b34;font-weight:800;border-radius:9px;text-decoration:none}
+.action.secondary{background:transparent;color:var(--text);border-color:#7793a4}
+.note{font-size:.82rem;color:var(--muted);margin-top:23px}
+@media(max-width:500px){main{padding:16px 13px 45px}.box{padding:20px}.actions .action{flex:1 1 155px}}
+</style>
+</head>
+<body><main>
+<a class="back" href="./" aria-label="Back to What's Becoming">← What's Becoming</a>
+<div class="box">
+<div class="eyebrow">Alpha's CoLab · Canvas orientation</div>
+<h1 id="title">Canvas destination</h1>
+<span class="status">NOT YET CONNECTED</span>
+<p id="message">This project currently has a public materialized outcome, but its corresponding Genesis Canvas has not yet been established and linked.</p>
+<dl class="relationship">
+<dt>Intended Canvas</dt><dd id="canvasName">Unassigned</dd>
+<dt>Last known public outcome</dt><dd><a id="outcome" href="./">Open outcome ↗</a></dd>
+<dt>Current relationship</dt><dd>Proposed project-to-Canvas association · Not verified or synchronized</dd>
+</dl>
+<div class="actions">
+<a class="action" href="../genesis/">Open Genesis Workbench ↗</a>
+<a class="action secondary" href="./">Return to POS-Lite ↗</a>
+</div>
+<p class="note">Opening Genesis takes you to the workbench's current browser-local Canvas, <strong>not</strong> to a project-specific Canvas. Once that Canvas exists and a qualified link is available, this destination can point directly to it. This page does not create or modify Canvas data.</p>
+</div>
+</main>
+<script>
+(function(){
+'use strict';
+var projects={
+  foundation:{title:'The Foundation · Canvas',name:'The Foundation',href:'../the-foundation-org/',label:'The Foundation homepage'},
+  trinity:{title:'The Trinity · Canvas',name:'The Trinity',href:'../showcase/trinity/',label:'The Trinity demonstration'},
+  alignment:{title:'Alignment Assessment · Canvas',name:'Alignment Assessment',href:'../showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html',label:'UPS alignment evidence example'},
+  poslite:{title:'POS-Lite · Canvas',name:'POS-Lite',href:'../pos-lite-v4-0-shell/',label:'POS-Lite v4.0 shell'}
+};
+var key=new URLSearchParams(location.search).get('project');
+var item=Object.prototype.hasOwnProperty.call(projects,key)?projects[key]:null;
+if(!item){document.getElementById('title').textContent='Canvas not yet linked';document.getElementById('canvasName').textContent='No project selected';document.getElementById('message').textContent='Select a project from the POS-Lite aggregate view to see its proposed Canvas relationship.';document.getElementById('outcome').textContent='Back to project outcomes';document.getElementById('outcome').href='./';return;}
+document.title=item.title+' · POS-Lite v0.36';
+document.getElementById('title').textContent=item.title;
+document.getElementById('canvasName').textContent=item.name;
+document.getElementById('outcome').href=item.href;
+document.getElementById('outcome').textContent=item.label+' ↗';
+})();
+</script></body></html>
