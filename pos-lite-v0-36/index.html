@@ -241,6 +241,23 @@
   var thought=document.getElementById('thought');
   var notice=document.getElementById('notice');
   function warn(message){notice.hidden=false;notice.textContent=message;}
+  // Preserve the established Original Front Porch → POS-Lite same-origin session contract.
+  // This is informational only; an incoming thought is never submitted or sent to Genesis automatically.
+  try{
+    var frontPorchKey='proam.frontPorch.context.v1';
+    var frontPorchRaw=sessionStorage.getItem(frontPorchKey);
+    if(frontPorchRaw){
+      var frontPorchPacket=JSON.parse(frontPorchRaw);
+      var age=Date.now()-frontPorchPacket.at;
+      if(typeof frontPorchPacket.text==='string' && frontPorchPacket.text.trim() &&
+         Number.isFinite(frontPorchPacket.at) && age>=0 && age<3600000){
+        thought.value=frontPorchPacket.text.slice(0,4000);
+        warn('Context received from the Original Front Porch. Review or revise it before continuing into Genesis. Nothing has been automatically submitted.');
+      }else{
+        sessionStorage.removeItem(frontPorchKey);
+      }
+    }
+  }catch(error){ /* An invalid or unavailable local record must never prevent orientation. */ }
   document.getElementById('askNav').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});thought.focus();});
   document.getElementById('goGenesis').addEventListener('click',function(){
     var text=thought.value.trim();
