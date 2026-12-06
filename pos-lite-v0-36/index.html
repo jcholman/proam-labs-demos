@@ -74,6 +74,9 @@
     .cardLinks{display:flex;gap:9px;margin-top:8px;flex-wrap:wrap}
     .cardLinks a{font-size:.74rem;color:#74dfdc;text-decoration:underline;text-underline-offset:3px}
     .cardLinks a:hover{color:#fff}
+    .cardLinks a.canvasLink{color:#f1d89e;border:1px solid #9d8148;border-radius:7px;padding:3px 7px;text-decoration:none}
+    .cardLinks a.canvasLink:hover{border-color:#f1d89e;background:#4f422244}
+    .cardLinks a.canvasReady{color:#7be9df;border-color:#4b999c}
     .cards.list-view .card{grid-template-columns:80px minmax(0,1fr);gap:11px}
     .cards.list-view .previewLink{aspect-ratio:1.1}
     .cards.list-view .stat{padding:2px}.cards.list-view .metrics{margin:4px 0}
@@ -140,7 +143,7 @@
         <div class="intro-copy"><h2 id="becoming-heading">What's Becoming</h2><p class="subcopy">Alpha's CoLab · an outcome-based derivative preview of future Genesis Canvases.</p></div>
         <div class="viewToggles" role="group" aria-label="Project layout"><button type="button" id="gridView" aria-label="Show cards" aria-pressed="true">▦</button><button type="button" id="listView" aria-label="Show compact list" aria-pressed="false">☰</button></div>
       </div>
-      <div class="statusbar"><span>Five linked public outcomes · Canvas and artifact counts not yet synchronized.</span><a href="https://preview.proamlabs.org/colab/alpha/">Explore Alpha's CoLab ↗</a></div>
+      <div class="statusbar"><span>Five linked outcomes · Open each outcome or its Canvas destination (planned links clearly identified).</span><a href="https://preview.proamlabs.org/colab/alpha/">Explore Alpha's CoLab ↗</a></div>
       <div class="cards" id="cards">
         <article class="card">
           <a class="previewLink" href="../genesis/" aria-label="Open Genesis Workbench"><img src="../genesis/assets/genesis-splash-alpha.webp" alt="The Next Evolution of Intelligence: Start anywhere, become anything, come back anytime." loading="lazy"><span class="previewFlag">Current welcome artwork</span></a>
@@ -148,7 +151,7 @@
             <div class="cardTitle"><h3><a href="../genesis/">Genesis Workbench</a></h3><span class="pill published">CURRENT</span></div>
             <div class="metrics"><div class="stat"><strong>1</strong><span>Public outcome</span></div><div class="stat"><strong>—</strong><span>Linked cubes</span></div><div class="stat"><strong>—</strong><span>Artifacts</span></div></div>
             <div class="outcome"><strong>Workbench</strong> · Canvas #1 candidate</div>
-            <div class="cardLinks"><a href="../genesis/">Open outcome ↗</a></div>
+            <div class="cardLinks"><a href="../genesis/">View outcome ↗</a><a class="canvasLink canvasReady" href="../genesis/" aria-label="Open current Genesis workbench Canvas">Open Canvas ↗</a></div>
           </div>
         </article>
         <article class="card">
@@ -160,7 +163,7 @@
             <div class="cardTitle"><h3><a href="../the-foundation-org/">The Foundation</a></h3><span class="pill concept">CONCEPT</span></div>
             <div class="metrics"><div class="stat"><strong>1</strong><span>Public outcome</span></div><div class="stat"><strong>—</strong><span>Linked cubes</span></div><div class="stat"><strong>—</strong><span>Artifacts</span></div></div>
             <div class="outcome"><strong>Community</strong> · Site and services</div>
-            <div class="cardLinks"><a href="../the-foundation-org/">Explore homepage ↗</a></div>
+            <div class="cardLinks"><a href="../the-foundation-org/">View outcome ↗</a><a class="canvasLink" href="canvas.html?project=foundation" aria-label="Open The Foundation planned Canvas destination">Canvas · Planned ↗</a></div>
           </div>
         </article>
         <article class="card">
@@ -172,7 +175,7 @@
             <div class="cardTitle"><h3><a href="../showcase/trinity/">The Trinity</a></h3><span class="pill published">DEMO</span></div>
             <div class="metrics"><div class="stat"><strong>1</strong><span>Public outcome</span></div><div class="stat"><strong>—</strong><span>Linked cubes</span></div><div class="stat"><strong>—</strong><span>Artifacts</span></div></div>
             <div class="outcome"><strong>Career</strong> · Master representation</div>
-            <div class="cardLinks"><a href="../showcase/trinity/">Explore Trinity ↗</a><a href="../showcase/trinity/master.html">The Master ↗</a></div>
+            <div class="cardLinks"><a href="../showcase/trinity/">View outcome ↗</a><a href="../showcase/trinity/master.html">The Master ↗</a><a class="canvasLink" href="canvas.html?project=trinity" aria-label="Open The Trinity planned Canvas destination">Canvas · Planned ↗</a></div>
           </div>
         </article>
         <article class="card">
@@ -184,7 +187,7 @@
             <div class="cardTitle"><h3><a href="../showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html">Alignment Assessment</a></h3><span class="pill review">EVIDENCE</span></div>
             <div class="metrics"><div class="stat"><strong>1</strong><span>Public outcome</span></div><div class="stat"><strong>—</strong><span>Linked cubes</span></div><div class="stat"><strong>—</strong><span>Artifacts</span></div></div>
             <div class="outcome"><strong>Opportunity</strong> · UPS alignment example</div>
-            <div class="cardLinks"><a href="../showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html">Open assessment ↗</a></div>
+            <div class="cardLinks"><a href="../showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html">View outcome ↗</a><a class="canvasLink" href="canvas.html?project=alignment" aria-label="Open Alignment Assessment planned Canvas destination">Canvas · Planned ↗</a></div>
           </div>
         </article>
         <article class="card">
@@ -196,7 +199,7 @@
             <div class="cardTitle"><h3><a href="../pos-lite-v4-0-shell/">POS-Lite</a></h3><span class="pill candidate">DEMO</span></div>
             <div class="metrics"><div class="stat"><strong>1</strong><span>Public outcome</span></div><div class="stat"><strong>—</strong><span>Linked cubes</span></div><div class="stat"><strong>—</strong><span>Artifacts</span></div></div>
             <div class="outcome"><strong>Orientation</strong> · Mobile bridge</div>
-            <div class="cardLinks"><a href="../pos-lite-v4-0-shell/">Current CoLab outcome ↗</a><a href="https://jcholman.github.io/thinking-graph-arena/pos-lite/">Original v0.35 ↗</a></div>
+            <div class="cardLinks"><a href="../pos-lite-v4-0-shell/">View outcome ↗</a><a href="https://jcholman.github.io/thinking-graph-arena/pos-lite/">Original v0.35 ↗</a><a class="canvasLink" href="canvas.html?project=poslite" aria-label="Open POS-Lite planned Canvas destination">Canvas · Planned ↗</a></div>
           </div>
         </article>
       </div>
@@ -222,7 +225,7 @@
           </div>
         </details>
       </div>
-      <p class="policy">Qualification labels above reproduce the original v0.35 demonstration data, not a live Thinking Graph readback. Project/Canvas membership, linked artifact totals and provider attribution are <strong>not synchronized</strong>. This is a derivative UX candidate, not a canonical register.</p>
+      <p class="policy">Qualification labels above reproduce the original v0.35 demonstration data, not a live Thinking Graph readback. Project/Canvas membership, linked artifact totals and provider attribution are <strong>not synchronized</strong>. The linked public outcomes are current demonstrations; only the Genesis workbench has a working Canvas destination. Other project Canvas links are explicitly provisional. This is a derivative UX candidate, not a canonical register.</p>
     </section>
   </main>
 </div>
