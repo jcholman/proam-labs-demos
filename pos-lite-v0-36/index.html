@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081a29">
+  <meta name="robots" content="noindex,follow">
+  <meta name="description" content="POS-Lite v0.36: a project-aware, derivative aggregate preview of Alpha's CoLab outcomes with a preserved observation queue.">
+  <title>POS-Lite v0.36 · What's Becoming · proAM Labs</title>
+  <style>
+    :root{--bg:#061727;--bg2:#0c2638;--panel:#0c2838;--panel2:#102d41;--border:#31576a;--bright:#43e8e5;--mint:#66ebc7;--gold:#e6c078;--text:#ecf7fb;--muted:#a4bdcb;--grey:#7894a8}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:25px}
+    body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 60% 16%,#10344a 0,transparent 52%),linear-gradient(180deg,#051421,#081a29 45%,#071522);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:inherit;text-decoration:none}
+    a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--bright);outline-offset:3px}
+    button,textarea{font:inherit}
+    button{cursor:pointer}
+    button:disabled{cursor:not-allowed}
+    .screen{max-width:1020px;margin:0 auto;padding:20px 19px 100px}
+    .skip{position:absolute;left:-3000px;top:0;background:#fff;color:#000;padding:10px;z-index:100}
+    .skip:focus{left:10px}
+    .branding{display:flex;align-items:center;gap:13px;margin:9px 0 23px}
+    .branding img{width:57px;height:57px;flex:none;object-fit:contain}
+    .branding .brand-title{font-size:clamp(1.3rem,3vw,1.7rem);font-weight:770;letter-spacing:-.035em;line-height:1.14}
+    .branding .sub{color:var(--muted);font-size:.86rem;margin-top:4px}
+    .mode{margin-left:auto;border:1px solid var(--border);border-radius:28px;padding:6px 11px;font-size:.71rem;white-space:nowrap;color:var(--muted)}
+    .hero{border:1px solid #38bac5;background:linear-gradient(120deg,rgba(20,62,80,.92),rgba(8,34,52,.96));box-shadow:0 0 0 2px rgba(40,216,218,.1),inset 0 -1px 28px rgba(23,173,208,.12);border-radius:17px;overflow:hidden;position:relative;padding:22px 23px 24px}
+    .hero:after{content:"";position:absolute;height:32px;bottom:-16px;left:5%;right:5%;border-top:2px solid #46d4e7;border-radius:50%;box-shadow:0 -6px 19px #2ed6ef;opacity:.6;pointer-events:none}
+    .hero-inner{display:flex;gap:18px;align-items:start;position:relative;z-index:1}
+    .cube{width:79px;height:79px;flex:none;display:grid;place-items:center;border:1px solid #65d4eb;background:linear-gradient(155deg,#184962,#0d2739);box-shadow:inset 0 0 25px #137a94,0 0 12px #124a61;border-radius:14px}
+    .cube svg{width:65px;height:65px;fill:none;stroke:#6ce4f5;stroke-width:1.5;stroke-linejoin:round}
+    .heroMain{flex:1;min-width:0}
+    h1{margin:0;font-size:clamp(1.25rem,3.3vw,1.87rem);line-height:1.23;letter-spacing:-.02em}
+    .hero p{font-size:.88rem;color:#c5e1e7;margin:6px 0 13px}
+    .thoughtRow{display:flex;gap:8px;align-items:center;background:#082332;border:1px solid #31afbd;border-radius:13px;padding:5px}
+    #thought{resize:vertical;min-height:42px;max-height:155px;flex:1;min-width:0;border:0;background:transparent;padding:9px;color:var(--text);outline:0;font-size:.89rem}
+    #thought::placeholder{color:#91acbb}
+    #goGenesis{display:grid;place-items:center;min-width:43px;min-height:43px;background:var(--bright);color:#082a37;border:0;border-radius:10px;font-size:1.4rem;font-weight:700}
+    .heroNotice{margin:7px 0 0;font-size:.75rem;color:var(--muted)}
+    .heroNotice[hidden]{display:none}
+    .intro{display:flex;align-items:center;gap:12px;margin:29px 2px 15px}
+    .intro svg{width:43px;height:43px;fill:none;stroke:var(--bright);stroke-width:1.75;flex:none}
+    .intro-copy{flex:1;min-width:0}
+    h2{font-size:clamp(1.28rem,3vw,1.7rem);line-height:1.17;letter-spacing:-.015em;margin:0 0 4px}
+    .subcopy{margin:0;color:var(--muted);font-size:.8rem}
+    .viewToggles{display:flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;gap:2px;padding:3px}
+    .viewToggles button{border:0;min-width:34px;height:32px;border-radius:7px;background:transparent;color:var(--muted);font-size:1rem}
+    .viewToggles button[aria-pressed=true]{background:#123b52;color:var(--bright);box-shadow:inset 0 0 0 1px #40d4d8}
+    .statusbar{display:flex;justify-content:space-between;gap:15px;align-items:start;margin:0 2px 13px;color:#b5cdd9;font-size:.78rem}
+    .statusbar a{color:#83e6e5;text-decoration:underline}
+    .cards{display:flex;flex-direction:column;gap:12px}
+    .card{border:1px solid var(--border);border-radius:15px;padding:11px;display:grid;grid-template-columns:minmax(120px,39%) minmax(0,1fr);gap:14px;background:linear-gradient(130deg,rgba(14,51,65,.85),rgba(8,31,46,.99));box-shadow:0 2px 12px #020c1620;min-width:0}
+    .card:hover{border-color:#3b9aa8}
+    .previewLink{display:block;min-width:0;border:1px solid #648597;border-radius:11px;overflow:hidden;aspect-ratio:1.61;position:relative;background:linear-gradient(160deg,#0c2435,#123c4d);isolation:isolate}
+    .previewLink:focus-visible{outline-offset:2px}
+    .previewFrame{width:100%;height:100%;overflow:hidden;position:relative;background:#102b3b}
+    .previewFrame iframe{position:absolute;top:0;left:0;width:1160px;height:790px;border:0;transform:scale(var(--scale,.25));transform-origin:top left;pointer-events:none;background:#fff}
+    .previewFrame .placeholder{font-size:.72rem;font-weight:740;color:#bcdde8;position:absolute;top:45%;left:5%;right:5%;text-align:center}
+    .previewFrame iframe{z-index:2}
+    .previewLink img{display:block;width:100%;height:100%;object-fit:cover}
+    .previewFlag{position:absolute;bottom:5px;left:5px;z-index:4;padding:2px 6px;border-radius:5px;color:#f1fbfb;font-size:.58rem;background:#061727ce}
+    .cardBody{display:flex;flex-direction:column;min-width:0}
+    .cardTitle{display:flex;justify-content:space-between;gap:6px;align-items:start}
+    .cardTitle h3{font-size:clamp(.99rem,2.4vw,1.3rem);margin:0;font-weight:780;line-height:1.22;letter-spacing:-.02em}
+    .cardTitle h3 a:hover{text-decoration:underline;text-decoration-color:var(--bright)}
+    .pill{border:1px solid currentColor;padding:4px 8px;font-size:.64rem;font-weight:790;border-radius:30px;white-space:nowrap;flex:none}
+    .pill.published{color:#69edc2}.pill.concept{color:var(--gold)}.pill.review{color:#76d9ed}.pill.candidate{color:#e5c077}
+    .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:10px 0}
+    .stat{border:1px solid #2f5266;background:#0b2b3b;border-radius:9px;min-width:0;padding:6px 3px;text-align:center}
+    .stat strong{display:block;font-size:.99rem;line-height:1.25}.stat span{display:block;color:#aec7d4;font-size:.63rem;line-height:1.25}
+    .outcome{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:.72rem;color:#b5d5e0;margin-top:auto}
+    .outcome strong{color:#5fdfdd;font-weight:680}
+    .cardLinks{display:flex;gap:9px;margin-top:8px;flex-wrap:wrap}
+    .cardLinks a{font-size:.74rem;color:#74dfdc;text-decoration:underline;text-underline-offset:3px}
+    .cardLinks a:hover{color:#fff}
+    .cards.list-view .card{grid-template-columns:80px minmax(0,1fr);gap:11px}
+    .cards.list-view .previewLink{aspect-ratio:1.1}
+    .cards.list-view .stat{padding:2px}.cards.list-view .metrics{margin:4px 0}
+    .divider{border:0;border-top:1px solid #255468;margin:25px 0 18px}
+    .obsHeading{display:flex;gap:11px;align-items:center;margin:0 2px 12px}
+    .obsHeading svg{width:36px;height:36px;fill:none;stroke:var(--bright);stroke-width:1.9;flex:none}
+    .obsHeading>div{flex:1}
+    .smallCount{color:var(--muted);font-size:.78rem;white-space:nowrap}
+    .channels{display:flex;flex-direction:column;gap:10px}
+    details.channel{border:1px solid #2e5c6a;border-radius:12px;background:#0b293a;overflow:hidden}
+    details.channel[open]{border-color:#378d9b}
+    .channel summary{display:flex;align-items:center;gap:12px;padding:11px 13px;cursor:pointer;list-style:none;font-weight:720}
+    .channel summary::-webkit-details-marker{display:none}
+    .channel .channelIcon{width:31px;height:31px;border-radius:9px;display:grid;place-items:center;flex:none;background:#194153;color:var(--bright);font-size:1.02rem}
+    .channel .channelCount{margin-left:auto;font-size:.71rem;color:var(--muted);font-weight:450}
+    .channel .chev{font-weight:500;font-size:1.05rem;color:#8fabb8}
+    .channel[open] .chev{transform:rotate(90deg)}
+    .obsRows{padding:0 12px 12px}
+    .obs{display:flex;align-items:center;gap:8px;padding:9px 2px;border-top:1px solid #24475a}
+    .obsId{font-size:.76rem;font-weight:770;color:#40d6e7;flex:0 0 77px}
+    .obsMain{min-width:0;flex:1}
+    .obsMain strong{font-size:.84rem;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .obsMain small{display:block;color:var(--muted);font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .obsState{font-size:.66rem;border:1px solid #779dab;color:#a0bdcc;border-radius:15px;padding:3px 7px;white-space:nowrap}
+    .obsState.qualified{color:#66e5b5;border-color:#27927f}
+    .obsState.review,.obsState.watch{color:#e8c67c;border-color:#a37a36}
+    .noChannel{padding:0 15px 12px;color:var(--muted);font-size:.79rem;margin:0}
+    .policy{font-size:.78rem;color:var(--muted);line-height:1.5;margin:14px 2px 0}
+    .foot{height:78px;position:fixed;z-index:15;bottom:0;left:0;right:0;background:rgba(5,19,32,.96);border-top:1px solid #275064;backdrop-filter:blur(17px);display:flex;justify-content:space-around;align-items:center;gap:4px;padding:8px max(8px,calc((100vw - 980px)/2))}
+    .foot a,.foot button{display:grid;justify-items:center;gap:2px;align-items:center;min-width:62px;border:0;background:none;color:#a0b9c7;font-size:.75rem;padding:3px}
+    .foot a.active{color:#4fe8e9}
+    .foot svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+    @media(max-width:650px){.screen{padding:12px 12px 94px}.branding{gap:8px;margin:6px 2px 19px}.branding img{width:42px;height:42px}.branding .brand-title{font-size:1.2rem}.branding .sub{font-size:.72rem}.mode{font-size:.59rem;padding:4px 7px}.hero{padding:15px 13px 20px}.hero-inner{gap:12px}.cube{width:50px;height:50px;border-radius:11px}.cube svg{width:44px;height:44px}h1{font-size:1.15rem}.hero p{font-size:.79rem}.intro{margin-top:22px;gap:7px}.intro svg{width:30px;height:30px}.statusbar{font-size:.68rem}.card{grid-template-columns:minmax(105px,42%) minmax(0,1fr);gap:8px;padding:8px}.cardTitle h3{font-size:.92rem}.pill{font-size:.56rem;padding:3px 5px}.metrics{gap:4px;margin:6px 0}.stat strong{font-size:.78rem}.stat span{font-size:.57rem}.outcome{font-size:.64rem}.cardLinks{gap:5px}.cardLinks a{font-size:.68rem}.obsId{flex-basis:65px;font-size:.68rem}.obsMain strong{font-size:.75rem}.obsMain small{font-size:.68rem}.obsState{font-size:.58rem;padding:2px 5px}.channel .channelCount{font-size:.65rem}}
+    @media(max-width:375px){.card{grid-template-columns:38% minmax(0,1fr)}.outcome strong{font-size:.6rem}.previewFlag{font-size:.54rem}.cardTitle h3{font-size:.87rem}.pill{font-size:.51rem}.stat span{font-size:.53rem}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+<a class="skip" href="#projects">Skip to projects</a>
+<div class="screen">
+  <header class="branding">
+    <img src="../showcase/assets/proam-logo.png" width="57" height="57" alt="proAM Labs emblem">
+    <div><div class="brand-title">proAM Labs · POS-Lite</div><div class="sub">Personal Mobile Bridge · v0.36</div></div>
+    <div class="mode">DEMO MODE</div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="next-heading">
+      <div class="hero-inner">
+        <div class="cube" aria-hidden="true"><svg viewBox="0 0 80 80"><path d="M40 7 70 24v34L40 75 10 58V24z M10 24l30 18 30-18M40 42v33 M40 7v35"/><circle cx="40" cy="41" r="8" fill="#f1d78f" stroke="#f1d78f"/></svg></div>
+        <div class="heroMain">
+          <h1 id="next-heading">What are we going to do, next?</h1>
+          <p>Begin with an opportunity, priority, or change. Explore what is becoming across your Canvases.</p>
+          <div class="thoughtRow">
+            <textarea id="thought" rows="1" maxlength="4000" placeholder="Jot a thought, explore a change, or open an opportunity…" aria-label="What do you want to do next?"></textarea>
+            <button id="goGenesis" type="button" title="Continue in Genesis" aria-label="Continue in Genesis">→</button>
+          </div>
+          <p class="heroNotice" id="notice" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </section>
+    <section id="projects" aria-labelledby="becoming-heading">
+      <div class="intro">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 14 22 5l18 9-18 9z M4 22l18 9 18-9 M4 30l18 9 18-9"/></svg>
+        <div class="intro-copy"><h2 id="becoming-heading">What's Becoming</h2><p class="subcopy">Alpha's CoLab · an outcome-based derivative preview of future Genesis Canvases.</p></div>
+        <div class="viewToggles" role="group" aria-label="Project layout"><button type="button" id="gridView" aria-label="Show cards" aria-pressed="true">▦</button><button type="button" id="listView" aria-label="Show compact list" aria-pressed="false">☰</button></div>
+      </div>
+      <div class="statusbar"><span>Five linked public outcomes · Canvas and artifact counts not yet synchronized.</span><a href="https://preview.proamlabs.org/colab/alpha/">Explore Alpha's CoLab ↗</a></div>
+      <div class="cards" id="cards">
+        <article class="card">
+          <a class="previewLink" href="../genesis/" aria-label="Open Genesis Workbench"><img src="../genesis/assets/genesis-splash-alpha.webp" alt="The Next Evolution of Intelligence: Start anywhere, become anything, come back anytime." loading="lazy"><span class="previewFlag">Current welcome artwork</span></a>
+          <div class="cardBody">
+            <div class="cardTitle"><h3><a href="../genesis/">Genesis Workbench</a></h3><span class="pill published">CURRENT</span></div>
+            <div class="metrics"><div class="stat"><strong>1</strong><span>Public outcome</span></div><div class="stat"><strong>—</strong><span>Linked cubes</span></div><div class="stat"><strong>—</strong><span>Artifacts</span></div></div>
+            <div class="outcome"><strong>Workbench</strong> · Canvas #1 candidate</div>
+            <div class="cardLinks"><a href="../genesis/">Open outcome ↗</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="previewLink" href="../the-foundation-org/" aria-label="Open The Foundation concept homepage">
+            <div class="previewFrame" data-frame><span class="placeholder">The Foundation · Home</span><iframe title="Visual preview of The Foundation homepage" aria-hidden="true" tabindex="-1" loading="lazy" scrolling="no" src="../the-foundation-org/"></iframe></div>
+            <span class="previewFlag">Foundation homepage</span>
+          </a>
+          <div class="cardBody">
+            <div class="cardTitle"><h3><a href="../the-foundation-org/">The Foundation</a></h3><span class="pill concept">CONCEPT</span></div>
+            <div class="metrics"><div class="stat"><strong>1</strong><span>Public outcome</span></div><div class="stat"><strong>—</strong><span>Linked cubes</span></div><div class="stat"><strong>—</strong><span>Artifacts</span></div></div>
+            <div class="outcome"><strong>Community</strong> · Site and services</div>
+            <div class="cardLinks"><a href="../the-foundation-org/">Explore homepage ↗</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="previewLink" href="../showcase/trinity/" aria-label="Open The Trinity">
+            <div class="previewFrame" data-frame><span class="placeholder">The Trinity · Master Resume</span><iframe title="Visual preview of The Master resume" aria-hidden="true" tabindex="-1" loading="lazy" scrolling="no" src="../showcase/trinity/master.html"></iframe></div>
+            <span class="previewFlag">The Master resume</span>
+          </a>
+          <div class="cardBody">
+            <div class="cardTitle"><h3><a href="../showcase/trinity/">The Trinity</a></h3><span class="pill published">DEMO</span></div>
+            <div class="metrics"><div class="stat"><strong>1</strong><span>Public outcome</span></div><div class="stat"><strong>—</strong><span>Linked cubes</span></div><div class="stat"><strong>—</strong><span>Artifacts</span></div></div>
+            <div class="outcome"><strong>Career</strong> · Master representation</div>
+            <div class="cardLinks"><a href="../showcase/trinity/">Explore Trinity ↗</a><a href="../showcase/trinity/master.html">The Master ↗</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="previewLink" href="../showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html" aria-label="Open UPS alignment assessment example">
+            <div class="previewFrame" data-frame><span class="placeholder">Alignment · Evidence Assessment</span><iframe title="Visual preview of UPS Alignment evidence assessment" aria-hidden="true" tabindex="-1" loading="lazy" scrolling="no" src="../showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html"></iframe></div>
+            <span class="previewFlag">UPS evidence example</span>
+          </a>
+          <div class="cardBody">
+            <div class="cardTitle"><h3><a href="../showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html">Alignment Assessment</a></h3><span class="pill review">EVIDENCE</span></div>
+            <div class="metrics"><div class="stat"><strong>1</strong><span>Public outcome</span></div><div class="stat"><strong>—</strong><span>Linked cubes</span></div><div class="stat"><strong>—</strong><span>Artifacts</span></div></div>
+            <div class="outcome"><strong>Opportunity</strong> · UPS alignment example</div>
+            <div class="cardLinks"><a href="../showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html">Open assessment ↗</a></div>
+          </div>
+        </article>
+        <article class="card">
+          <a class="previewLink" href="../pos-lite-v4-0-shell/" aria-label="Open POS-Lite v4.0 shell demonstration">
+            <div class="previewFrame" data-frame><span class="placeholder">POS-Lite · Observation Queue</span><iframe title="Visual preview of original POS-Lite observation queue" aria-hidden="true" tabindex="-1" loading="lazy" scrolling="no" src="https://jcholman.github.io/thinking-graph-arena/pos-lite/"></iframe></div>
+            <span class="previewFlag">Original v0.35 queue</span>
+          </a>
+          <div class="cardBody">
+            <div class="cardTitle"><h3><a href="../pos-lite-v4-0-shell/">POS-Lite</a></h3><span class="pill candidate">DEMO</span></div>
+            <div class="metrics"><div class="stat"><strong>1</strong><span>Public outcome</span></div><div class="stat"><strong>—</strong><span>Linked cubes</span></div><div class="stat"><strong>—</strong><span>Artifacts</span></div></div>
+            <div class="outcome"><strong>Orientation</strong> · Mobile bridge</div>
+            <div class="cardLinks"><a href="../pos-lite-v4-0-shell/">Current CoLab outcome ↗</a><a href="https://jcholman.github.io/thinking-graph-arena/pos-lite/">Original v0.35 ↗</a></div>
+          </div>
+        </article>
+      </div>
+    </section>
+    <hr class="divider">
+    <section id="observations" aria-labelledby="observations-heading">
+      <div class="obsHeading">
+        <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 18 14 6l7 12v16a8 8 0 0 1-16 0V18zM23 18l7-12 8 12v16a8 8 0 0 1-16 0V18zM14 18h16M7 25h14M23 25h14"/></svg>
+        <div><h2 id="observations-heading">Observations by Channel</h2><p class="subcopy">Multiple LLM channels supported as a presentation concept; attribution is not yet verified.</p></div>
+        <div class="smallCount">5 legacy samples</div>
+      </div>
+      <div class="channels">
+        <details class="channel"><summary><span class="channelIcon" aria-hidden="true">✦</span><span>ChatGPT</span><span class="channelCount">0 attributed</span><span class="chev">›</span></summary><p class="noChannel">No observations imported with verified ChatGPT provenance.</p></details>
+        <details class="channel"><summary><span class="channelIcon" aria-hidden="true">✧</span><span>Gemini</span><span class="channelCount">0 attributed</span><span class="chev">›</span></summary><p class="noChannel">No observations imported with verified Gemini provenance.</p></details>
+        <details class="channel"><summary><span class="channelIcon" aria-hidden="true">❋</span><span>Claude</span><span class="channelCount">0 attributed</span><span class="chev">›</span></summary><p class="noChannel">No observations imported with verified Claude provenance.</p></details>
+        <details class="channel" open><summary><span class="channelIcon" aria-hidden="true">◇</span><span>Legacy demo · unattributed</span><span class="channelCount">5 observations</span><span class="chev">›</span></summary>
+          <div class="obsRows">
+            <div class="obs"><span class="obsId">OBS-1047</span><span class="obsMain"><strong>Dynamic Arena Website Strategy</strong><small>Oct 25 · Human orientation and contextual search</small></span><span class="obsState qualified">QUALIFIED</span></div>
+            <div class="obs"><span class="obsId">OBS-1081</span><span class="obsMain"><strong>Switching Quarterbacks and Euphemisms</strong><small>Oct 25 · Model substitution and continuity</small></span><span class="obsState review">REVIEW</span></div>
+            <div class="obs"><span class="obsId">OBS-0988</span><span class="obsMain"><strong>Atlas mythology explanation</strong><small>Oct 24 · Potential foreword material</small></span><span class="obsState review">REVIEW</span></div>
+            <div class="obs"><span class="obsId">OBS-1103</span><span class="obsMain"><strong>Research Program Setup</strong><small>Oct 24 · Recognition Package source boundary</small></span><span class="obsState qualified">QUALIFIED</span></div>
+            <div class="obs"><span class="obsId">OBS-1033</span><span class="obsMain"><strong>Decision Models Watch</strong><small>Oct 23 · Architectural relevance watch</small></span><span class="obsState watch">WATCH</span></div>
+          </div>
+        </details>
+      </div>
+      <p class="policy">Qualification labels above reproduce the original v0.35 demonstration data, not a live Thinking Graph readback. Project/Canvas membership, linked artifact totals and provider attribution are <strong>not synchronized</strong>. This is a derivative UX candidate, not a canonical register.</p>
+    </section>
+  </main>
+</div>
+<nav class="foot" aria-label="Main navigation">
+  <a class="active" href="#projects" aria-current="page"><svg viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5zM3 13l9 5 9-5M3 18l9 5 9-5"/></svg>Projects</a>
+  <button type="button" id="askNav"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg>Ask</button>
+  <a href="#observations"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></svg>Depth</a>
+  <a href="https://jcholman.github.io/thinking-graph-arena/"><svg viewBox="0 0 24 24"><path d="M5 19 19 5M8 5h11v11"/></svg>Arena</a>
+</nav>
+<script>
+(function(){
+  'use strict';
+  var thought=document.getElementById('thought');
+  var notice=document.getElementById('notice');
+  function warn(message){notice.hidden=false;notice.textContent=message;}
+  document.getElementById('askNav').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});thought.focus();});
+  document.getElementById('goGenesis').addEventListener('click',function(){
+    var text=thought.value.trim();
+    if(!text){window.location.assign('../genesis/');return;}
+    var packet={schema:'proam.front-porch-to-genesis.v0.1',text:text.slice(0,4000),at:Date.now(),source:'pos-lite-v0.36-aggregate',source_coverage:'USER_AUTHORED_UNVERIFIED'};
+    try{
+      sessionStorage.setItem('proam.genesis.frontPorch.handoff.v0.1',JSON.stringify(packet));
+      var check=JSON.parse(sessionStorage.getItem('proam.genesis.frontPorch.handoff.v0.1')||'null');
+      if(!check||check.text!==packet.text){throw Error('Handoff readback failed');}
+      window.location.assign('../genesis/');
+    }catch(error){warn('Local handoff unavailable. Copy your thought into Genesis manually.');thought.focus();thought.select();}
+  });
+  var cards=document.getElementById('cards');
+  var grid=document.getElementById('gridView');
+  var list=document.getElementById('listView');
+  function setList(on){cards.classList.toggle('list-view',on);list.setAttribute('aria-pressed',String(on));grid.setAttribute('aria-pressed',String(!on));}
+  grid.addEventListener('click',function(){setList(false);});
+  list.addEventListener('click',function(){setList(true);});
+  function sizeFrames(){
+    document.querySelectorAll('[data-frame]').forEach(function(frame){
+      var bounds=frame.getBoundingClientRect();
+      frame.style.setProperty('--scale',String(bounds.width/1160));
+    });
+  }
+  if(typeof ResizeObserver!=='undefined'){
+    var observer=new ResizeObserver(sizeFrames);
+    document.querySelectorAll('[data-frame]').forEach(function(frame){observer.observe(frame);});
+  }
+  window.addEventListener('resize',sizeFrames);
+  sizeFrames();
+})();
+</script>
+</body>
+</html>
