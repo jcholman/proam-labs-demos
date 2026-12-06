@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Alpha's CoLab: the first explorer's living projects in the proAM Labs Genesis vision. Explore The Foundation, The Trinity, POS-Lite, and Alignment Assessment.">
+<meta name="description" content="Alpha's CoLab: the first explorer's living projects in the proAM Labs Genesis vision. Explore Genesis Workbench, The Foundation, The Trinity, Alignment Assessment, and POS-Lite.">
 <meta name="robots" content="noindex,follow">
 <meta name="theme-color" content="#0a1c2b">
 <title>Alpha's CoLab | Projects from Genesis · proAM Labs</title>
@@ -48,6 +48,26 @@ h2{font:400 clamp(2rem,4vw,3rem)/1.12 Georgia,serif;margin:9px 0 0}
 .projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .project{min-width:0;display:flex;flex-direction:column;border:1px solid #3b5b67;background:linear-gradient(165deg,#123242,#0b2333 85%);border-radius:13px;padding:27px}
 .project.featured{border-color:#9e8659;background:linear-gradient(165deg,#233b42,#102b38 90%)}
+.project.genesis{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.project.important{border-color:#64898e}
+.project-header{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.project-header .meta{margin:0}
+.badge{padding:4px 9px;border:1px solid var(--teal);border-radius:999px;color:var(--teal);font-size:.67rem;font-weight:750;letter-spacing:.06em}
+.badge.proposed{border-color:var(--gold);color:var(--gold)}
+.preview{display:block;position:relative;overflow:hidden;isolation:isolate;width:100%;aspect-ratio:1.8;border:1px solid #587b8b;border-radius:11px;background:linear-gradient(140deg,#123a4b,#0a1d2c);margin-bottom:18px}
+.preview img{display:block;width:100%;height:100%;object-fit:cover}
+.preview .live-frame{position:relative;width:100%;height:100%;overflow:hidden}
+.preview .live-frame iframe{position:absolute;z-index:2;left:0;top:0;display:block;width:1150px;height:810px;border:0;background:#faf7f1;transform:scale(var(--preview-scale,.35));transform-origin:top left;pointer-events:none}
+.preview .fallback{position:absolute;inset:0;display:grid;place-items:center;padding:12px;background:linear-gradient(140deg,#23485b,#0c2132);color:#e5eff2;font-size:clamp(.75rem,1.8vw,1rem);text-align:center}
+.preview .tag{position:absolute;bottom:7px;left:7px;z-index:4;padding:2px 8px;background:#071c2cdd;color:#fff;font-size:.65rem;font-weight:650;border-radius:5px;line-height:1.5}
+.preview:hover,.preview:focus-visible{border-color:var(--teal)}
+.project .projectActions{display:flex;gap:9px;flex-wrap:wrap;margin-top:auto;padding-top:17px;border-top:1px solid var(--line)}
+.project .projectActions a{padding:7px 10px;display:inline-flex;align-items:center;min-height:40px;border:1px solid #6d929a;border-radius:7px;color:var(--teal);text-decoration:none;font-weight:700;font-size:.83rem}
+.project .projectActions a.primary{background:var(--teal);color:#082b34;border-color:var(--teal)}
+.project .projectActions a.planned{color:var(--gold);border-color:#b39a5f}
+.project .projectActions a:hover{text-decoration:underline}
+.project .explain{font-size:.82rem;color:var(--mist);margin:0 0 12px}
+
 .project-top{display:flex;gap:13px;align-items:start}
 .glyph{width:52px;height:52px;flex:0 0 52px;display:grid;place-items:center;border:1px solid #6b8991;border-radius:11px;color:var(--teal);font:600 1.6rem Georgia,serif}
 .featured .glyph{border-color:var(--gold);color:var(--gold)}
@@ -72,7 +92,7 @@ h2{font:400 clamp(2rem,4vw,3rem)/1.12 Georgia,serif;margin:9px 0 0}
 .begin .cta{background:#153449;border-color:#153449;color:#fff}
 .note{color:var(--mist);font-size:.83rem;max-width:960px}
 .site-footer{padding:25px 0 45px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:var(--mist);font-size:.84rem}
-@media(max-width:850px){.hero{grid-template-columns:1fr;gap:25px;padding:45px 0 30px}.canvas{max-width:460px}.section-heading{display:block}.section-heading p{margin:13px 0 0}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;gap:25px;padding:45px 0 30px}.canvas{max-width:460px}.section-heading{display:block}.section-heading p{margin:13px 0 0}.project.genesis{grid-template-columns:1fr}}
 @media(max-width:680px){.top{align-items:flex-start;flex-direction:column;padding:13px 0;gap:9px}nav{gap:9px 19px}.wrap{padding:0 18px}.projects,.continuity-grid{grid-template-columns:1fr}.project{padding:22px}.begin{grid-template-columns:1fr;padding:24px}.hero{padding-top:36px}.canvas .mark{font-size:4.8rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -94,41 +114,74 @@ h2{font:400 clamp(2rem,4vw,3rem)/1.12 Georgia,serif;margin:9px 0 0}
     </div>
     <aside class="canvas" aria-label="Alpha CoLab identity">
       <div class="submark">Explorer 001</div><div class="mark">α</div><div class="submark">Alpha's CoLab</div><hr>
-      <p>Four projects. Different purposes. Related where useful, independent where necessary. Human direction remains the authority.</p>
+      <p>Five projects. Different purposes. Related where useful, independent where necessary. Human direction remains the authority.</p>
     </aside>
   </section>
   <div class="scope"><strong>Public concept demonstration.</strong> This is a curated collection of existing work—not a provisioned account or authenticated Genesis instance. The CoLab's individual workspace, automated project materialization, live Athena, and cross-device continuity are future capabilities.</div>
   <section id="projects" aria-labelledby="projects-heading">
     <div class="section-heading">
       <div><div class="eyebrow">01 · Living projects</div><h2 id="projects-heading">What Alpha chose to explore.</h2></div>
-      <p>These projects are not a prescribed product catalog. They're working expressions of interests that became prototypes, tools, or service concepts.</p>
+      <p>The latest public outcomes offer visual reminders of what each project is about. The related Canvas links show where the work can continue, or what remains to be connected.</p>
     </div>
     <div class="projects">
-      <article class="project featured" aria-labelledby="foundation-title">
-        <div class="project-top"><div class="glyph" aria-hidden="true">F</div><div><div class="meta">Community · Service concept</div><h3 id="foundation-title">The Foundation</h3></div></div>
+      <article class="project featured genesis" aria-labelledby="genesis-title">
+        <div>
+          <div class="project-header"><div class="meta">01 · Workbench · Canvas</div><span class="badge">CURRENT DEMO</span></div>
+          <h3 id="genesis-title">Genesis Workbench</h3>
+          <p class="question"><strong>Starting question:</strong> What if everything you're exploring could retain its context and continue becoming?</p>
+          <p>Genesis is becoming an AI-assisted workbench for the Explorer, Experimenter, and Architect. The welcome experience invites a person to begin anywhere, create, and return.</p>
+          <p class="explain">A real browser-local demonstration, not yet a synchronized, authenticated CoLab workspace.</p>
+          <div class="projectActions"><a class="primary" href="https://jcholman.github.io/proam-labs-demos/genesis/">View outcome ↗</a><a href="https://jcholman.github.io/proam-labs-demos/genesis/">Open Canvas ↗</a></div>
+        </div>
+        <a class="preview" href="https://jcholman.github.io/proam-labs-demos/genesis/" aria-label="View Genesis Workbench and its Next Evolution of Intelligence welcome artwork">
+          <img src="https://jcholman.github.io/proam-labs-demos/genesis/assets/genesis-splash-alpha.webp" alt="Genesis welcome: The Next Evolution of Intelligence, with the proAM Labs emblem and the invitation Start anywhere. Become anything. Come back anytime." loading="lazy">
+          <span class="tag">Current Genesis welcome</span>
+        </a>
+      </article>
+      <article class="project important" aria-labelledby="foundation-title">
+        <div class="project-header"><div class="meta">02 · Community · Service concept</div><span class="badge proposed">CONCEPT</span></div>
+        <a class="preview" href="https://jcholman.github.io/proam-labs-demos/the-foundation-org/" aria-label="View The Foundation concept website">
+          <div class="live-frame" data-preview><div class="fallback">The Foundation — Homepage</div><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Noninteractive view of the current Foundation homepage" src="https://jcholman.github.io/proam-labs-demos/the-foundation-org/"></iframe></div>
+          <span class="tag">Foundation homepage</span>
+        </a>
+        <h3 id="foundation-title">The Foundation</h3>
         <p class="question"><strong>Starting question:</strong> How might people preserve career identity and find meaningful community support without starting over?</p>
-        <p>An individual-first community and career-service concept, with public pages exploring identity, resources, continuity, and opportunities.</p>
-        <footer><a href="https://jcholman.github.io/proam-labs-demos/the-foundation-org/">Explore the concept ↗</a><a href="https://github.com/jcholman/proam-labs-demos/tree/main/the-foundation-org">Inspect source ↗</a></footer>
+        <p>An individual-first community and career-service concept, with public pages exploring identity, resources, continuity, and opportunity.</p>
+        <div class="projectActions"><a class="primary" href="https://jcholman.github.io/proam-labs-demos/the-foundation-org/">View outcome ↗</a><a class="planned" href="https://jcholman.github.io/proam-labs-demos/pos-lite-v0-36/canvas.html?project=foundation">Canvas · Planned ↗</a></div>
       </article>
       <article class="project" aria-labelledby="trinity-title">
-        <div class="project-top"><div class="glyph" aria-hidden="true">T</div><div><div class="meta">Career · Evidence and expression</div><h3 id="trinity-title">The Trinity</h3></div></div>
+        <div class="project-header"><div class="meta">03 · Career · Evidence and expression</div><span class="badge">PUBLIC DEMO</span></div>
+        <a class="preview" href="https://jcholman.github.io/proam-labs-demos/showcase/trinity/master.html" aria-label="View The Master Resume">
+          <div class="live-frame" data-preview><div class="fallback">The Trinity — The Master Resume</div><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Noninteractive view of The Master Resume" src="https://jcholman.github.io/proam-labs-demos/showcase/trinity/master.html"></iframe></div>
+          <span class="tag">The Master Resume</span>
+        </a>
+        <h3 id="trinity-title">The Trinity</h3>
         <p class="question"><strong>Starting question:</strong> What if one evidence-grounded career history could support multiple accurate professional expressions?</p>
-        <p>A candidate representation and presentation-contract demonstration: distinct expressions built from a shared evidence base, not invented qualifications.</p>
-        <footer><a href="https://jcholman.github.io/proam-labs-demos/showcase/trinity/">Explore The Trinity ↗</a><a href="https://github.com/jcholman/proam-labs-demos/tree/main/showcase/trinity">Inspect source ↗</a></footer>
-      </article>
-      <article class="project" aria-labelledby="pos-title">
-        <div class="project-top"><div class="glyph" aria-hidden="true">P</div><div><div class="meta">Understanding · Decision support</div><h3 id="pos-title">POS-Lite</h3></div></div>
-        <p class="question"><strong>Starting question:</strong> When does an observation become useful enough to inform a decision or action?</p>
-        <p>A browser-local exploration of observation, review, continuity, and decision readiness. The candidate comparison shell is not a live agent service.</p>
-        <footer><a href="https://jcholman.github.io/proam-labs-demos/pos-lite-v4-0-shell/">Explore POS-Lite ↗</a><a href="https://jcholman.github.io/thinking-graph-arena/pos-lite/">See original POS-Lite v0.35 ↗</a></footer>
+        <p>A candidate representation demonstration built from shared evidence, including the public Master Resume.</p>
+        <div class="projectActions"><a class="primary" href="https://jcholman.github.io/proam-labs-demos/showcase/trinity/master.html">View outcome ↗</a><a href="https://jcholman.github.io/proam-labs-demos/showcase/trinity/">Explore Trinity ↗</a><a class="planned" href="https://jcholman.github.io/proam-labs-demos/pos-lite-v0-36/canvas.html?project=trinity">Canvas · Planned ↗</a></div>
       </article>
       <article class="project" aria-labelledby="alignment-title">
-        <div class="project-top"><div class="glyph" aria-hidden="true">A</div><div><div class="meta">Opportunity · Evidence qualification</div><h3 id="alignment-title">The Alignment Assessment</h3></div></div>
-        <p class="question"><strong>Starting question:</strong> How can an opportunity be assessed against demonstrated capability without stretching or inventing evidence?</p>
-        <p>A real-opportunity, public read-only example of alignment and claim fidelity within Resume-to-Submission. This is a specific demonstration, not a generalized live assessment service.</p>
-        <footer><a href="https://jcholman.github.io/proam-labs-demos/showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html">Explore alignment example ↗</a><a href="https://jcholman.github.io/proam-labs-demos/rts-checkpoint-pilot-v0-3/">Explore RTS journey ↗</a></footer>
+        <div class="project-header"><div class="meta">04 · Opportunity · Evidence qualification</div><span class="badge">EVIDENCE DEMO</span></div>
+        <a class="preview" href="https://jcholman.github.io/proam-labs-demos/showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html" aria-label="View UPS alignment assessment example">
+          <div class="live-frame" data-preview><div class="fallback">Alignment Assessment — UPS</div><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Noninteractive view of the UPS Alignment Assessment" src="https://jcholman.github.io/proam-labs-demos/showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html"></iframe></div>
+          <span class="tag">UPS alignment assessment</span>
+        </a>
+        <h3 id="alignment-title">Alignment Assessment</h3>
+        <p class="question"><strong>Starting question:</strong> How can an opportunity be assessed against demonstrated capability without inventing evidence?</p>
+        <p>A read-only example of opportunity alignment and claim fidelity within Resume-to-Submission, not a live assessment service.</p>
+        <div class="projectActions"><a class="primary" href="https://jcholman.github.io/proam-labs-demos/showcase/trinity/ups-r26025132/alignment-evidence-v0-3.html">View outcome ↗</a><a class="planned" href="https://jcholman.github.io/proam-labs-demos/pos-lite-v0-36/canvas.html?project=alignment">Canvas · Planned ↗</a></div>
       </article>
-    </div>
+      <article class="project" aria-labelledby="pos-title">
+        <div class="project-header"><div class="meta">05 · Orientation · Context and outcomes</div><span class="badge">v0.36</span></div>
+        <a class="preview" href="https://jcholman.github.io/proam-labs-demos/pos-lite-v0-36/" aria-label="Open POS-Lite v0.36 What's Becoming">
+          <div class="live-frame" data-preview><div class="fallback">POS-Lite v0.36 — What's Becoming</div><iframe loading="lazy" scrolling="no" tabindex="-1" aria-hidden="true" title="Noninteractive view of POS-Lite v0.36 aggregate orientation screen" src="https://jcholman.github.io/proam-labs-demos/pos-lite-v0-36/"></iframe></div>
+          <span class="tag">What's Becoming · v0.36</span>
+        </a>
+        <h3 id="pos-title">POS-Lite</h3>
+        <p class="question"><strong>Starting question:</strong> What work is becoming, what was materialized, and where can the explorer continue?</p>
+        <p>The latest orientation view connects public outcomes with their real or planned Canvas destinations, while keeping historical observations available.</p>
+        <div class="projectActions"><a class="primary" href="https://jcholman.github.io/proam-labs-demos/pos-lite-v0-36/">View outcome ↗</a><a class="planned" href="https://jcholman.github.io/proam-labs-demos/pos-lite-v0-36/canvas.html?project=poslite">Canvas · Planned ↗</a><a href="https://jcholman.github.io/thinking-graph-arena/pos-lite/">Original v0.35 ↗</a></div>
+      </article>    </div>
   </section>
   <section class="continuity" id="how" aria-labelledby="how-heading">
     <div class="eyebrow">02 · How an explorer builds</div><h2 id="how-heading">Interests become projects. Projects keep becoming.</h2>
@@ -143,7 +196,25 @@ h2{font:400 clamp(2rem,4vw,3rem)/1.12 Georgia,serif;margin:9px 0 0}
     <p>Explore today's browser-local Genesis demonstration. An individual authenticated CoLab for every explorer is the product direction, not a capability this public page already provides.</p></div>
     <a class="cta" href="https://jcholman.github.io/proam-labs-demos/athena-to-genesis-v0-3/?entry=genesis">Begin with Athena → Genesis ↗</a>
   </section>
+  <p class="note">Previews use the latest publicly available versions of the linked demonstrations, not saved Canvas snapshots. Their content can change when source pages change. Project-specific Canvas links remain provisional until corresponding Canvases are created and qualified.</p>
   <p class="note">Alpha is the first public explorer and the current human product authority for this development. Future CoLab participants will retain their own direction, privacy, and authorization boundaries. Project demonstrations may contain illustrative, synthetic, or already-public personal career material; inspect each project's disclosures before entering information.</p>
 </main>
 <div class="wrap"><footer class="site-footer"><span>Alpha's CoLab · A different way of seeing.</span><a href="https://jcholman.github.io/proam-labs-demos/showcase/">Back to proAM Labs ↗</a><span>Public first-explorer concept · 2026</span></footer></div>
+<script>
+(function(){
+  'use strict';
+  function sizePreviews(){
+    document.querySelectorAll('[data-preview]').forEach(function(frame){
+      var width=frame.getBoundingClientRect().width;
+      if(width>0)frame.style.setProperty('--preview-scale',String(width/1150));
+    });
+  }
+  if(typeof ResizeObserver!=='undefined'){
+    var observer=new ResizeObserver(sizePreviews);
+    document.querySelectorAll('[data-preview]').forEach(function(frame){observer.observe(frame)});
+  }
+  window.addEventListener('resize',sizePreviews);
+  sizePreviews();
+})();
+</script>
 </body></html>
