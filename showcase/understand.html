@@ -45,6 +45,16 @@ h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}.hero h1{ma
 .live-readout .readout-eyebrow{font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:#ecd08d}.live-readout h3{font-size:19px;color:#fff0c5;margin:5px 0 6px}.live-readout p{color:#bdd0cf;font-size:12px;margin:0}
 .below{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px;margin-top:22px}
 .feature{padding:25px;background:#082837a8;border:1px solid #d0a76049;border-radius:13px}.feature .index{font-size:11px;font-weight:750;color:var(--gold);letter-spacing:.18em}.feature h3{font-size:22px;color:#f8e6bd;margin:8px 0}.feature p{font-size:13px;color:#b8cbce;margin:0}
+/* Additive Genesis Context Landscape embed: keeps Recognition Ridge and existing sections unchanged. */
+.landscape-embed{grid-column:1/-1;grid-row:2;min-width:0;overflow:hidden;border:1px solid var(--border);border-radius:16px;background:linear-gradient(150deg,#092c3c,#041624)}
+.landscape-embed-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:13px;padding:24px 25px 20px}
+.landscape-embed-head h3{font:normal clamp(24px,3.2vw,34px)/1.2 Georgia,serif;color:var(--goldlight);margin:7px 0 9px}
+.landscape-embed-head p{font-size:13px;color:#b8cbce;max-width:730px;margin:0}
+.landscape-embed-open{display:inline-block;flex-shrink:0;border:1px solid #d5ad6b88;border-radius:9px;padding:10px 13px;color:#ffe0ac;background:#1a3a49;text-decoration:none;font-size:13px;font-weight:650}
+.landscape-embed-open:hover{background:#285164}
+.landscape-embed iframe{display:block;width:100%;height:1110px;border:0;background:#04101e}
+.landscape-embed-foot{margin:0;padding:13px 24px 17px;border-top:1px solid #d5ad6b33;color:#9dbac3;font-size:11px}
+@media(max-width:760px){.landscape-embed-head{padding:19px 16px;align-items:flex-start}.landscape-embed iframe{height:1350px}.landscape-embed-foot{padding:12px 16px}}
 .recognition{display:flex;gap:18px;align-items:center;border-top:1px solid #d5ac6b44;border-bottom:1px solid #d5ac6b44;margin:30px 0;padding:23px 4px}.recognition .mark{font-size:34px;color:var(--gold);font-family:Georgia,serif}.recognition p{font:20px/1.45 Georgia,serif;letter-spacing:.01em;color:#f8e3b5;margin:0}
 .sources{border-top:1px solid #d0a65d44;color:#b4c4c5;font-size:12px;padding:23px 0;margin-top:30px;display:flex;gap:15px;align-items:center}.sources img{width:62px;height:62px;border-radius:50%}.sources p{margin:0}.sources small{display:block;font-size:11px;color:#9ab1b6;margin-top:4px}
 footer{border-top:1px solid #ab8c554d;padding-top:23px;margin-top:22px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px;color:#b6c7c9}
@@ -89,6 +99,15 @@ footer{border-top:1px solid #ab8c554d;padding-top:23px;margin-top:22px;display:f
 <section class="recognition"><span class="mark" aria-hidden="true">“</span><p>Recognition is where we notice a pattern worth exploring. Qualification is where we determine what the evidence can actually support.</p></section>
 <section class="below" id="meaning" aria-label="How meaning emerges">
  <article class="feature"><div class="index">01 / OBSERVE</div><h3>The individual threads</h3><p>Every observation carries its own time, perspective, context, and uncertainty. A thread can be preserved without being accepted as truth.</p></article>
+ <section class="landscape-embed" id="genesis-context-landscape" aria-labelledby="landscape-title">
+  <div class="landscape-embed-head"><div>
+   <div class="kicker">01 / OBSERVE · Spatial context</div>
+   <h3 id="landscape-title">A Landscape of Understanding</h3>
+   <p>Individual context threads remain independent. Explore how related ideas stack, separate, and connect on the Genesis workbench.</p>
+  </div><a class="landscape-embed-open" href="../genesis-context-landscape-v0-3/" target="_blank" rel="noopener noreferrer">Open full interactive demo ↗</a></div>
+  <iframe src="../genesis-context-landscape-v0-3/" title="Interactive Genesis Context Landscape v0.3 — select, separate, and explore context stacks" loading="lazy"></iframe>
+  <p class="landscape-embed-foot">Exploratory illustration only · Example context threads and relationships · No real data, automation, or external writes.</p>
+ </section>
  <article class="feature"><div class="index">02 / RECOGNIZE</div><h3>Where the fabric rises</h3><p>As relationships emerge, a ridge may become visible. The experience can help someone navigate toward the signal beneath the surface.</p></article>
  <article class="feature"><div class="index">03 / QUALIFY</div><h3>Understanding with boundaries</h3><p>A meaningful pattern still needs provenance, testing, and human judgment. Understanding does not automatically authorize action.</p></article>
 </section>
