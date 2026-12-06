@@ -139,6 +139,12 @@ These interactive prototypes show how that approach is being developed—and wha
 
 **Current website order:** ARENA → PRACTICE → **UNDERSTAND** → SIGNAL. UNDERSTAND is now the fourth page of the public showcase, with the dark interactive surface preserved and Gabriel Millien credited via a direct LinkedIn-post link. The illustration has no live Thinking Graph data or authority to make decisions.
 
+## Genesis — Context Landscape v0.3 · Stacks on the Surface of Understanding
+
+[**Open Genesis Context Landscape v0.3 — Interactive iPhone-Friendly Demo**](https://jcholman.github.io/proam-labs-demos/genesis-context-landscape-v0-3/) — Explore six illustrative glass Context Stacks distributed across the Genesis Surface of Understanding. Select a stack, pull its individual context cubes apart, inspect what each layer represents, toggle relationships, adjust zoom, and return to the landscape. The self-contained HTML uses CSS interactions without JavaScript and is designed for mobile Safari.
+
+**Review boundary:** PUBLIC EXPLORATORY CONCEPT, PENDING ALPHA iPHONE ACCEPTANCE. All stack labels, cube descriptions and relationships are demonstration content, not qualified or canonical Thinking Graph relationships. No real conversation contents, model execution, authentication, cloud sync, or external writes. The existing [UNDERSTAND · Interactive Recognition Ridge](https://jcholman.github.io/proam-labs-demos/showcase/understand.html) is unchanged; embedding the Context Landscape on that page is explicitly deferred until Alpha verifies this GitHub Pages route.
+
 ## The Trinity — MASTER + Career Expressions + Presentation Contracts
 
 [Open The Trinity](https://jcholman.github.io/proam-labs-demos/showcase/trinity/) — Start with one evidence-grounded **MASTER** candidate representation, then compare three simultaneous professional expressions: **Business Intelligence & Analytics**, **AI & Technical Product**, and **Data Governance & Integration**.
