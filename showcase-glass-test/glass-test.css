@@ -1,0 +1,160 @@
+/*
+ * proAM Labs / Genesis design experiment — Smoked Glass v0.1
+ * Isolated at /showcase-glass-test/; no accepted showcase rules changed.
+ * The text region reads as a separate, previewable Canvas artifact.
+ */
+body.glass-test {
+  --glass-gold: rgba(238,205,145,.42);
+  --glass-text: #f7f3e9;
+  --glass-muted: #d1dddc;
+  --glass-rim: rgba(255,255,255,.13);
+}
+body.glass-test:not(.glass-dark) {
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(42,86,100,.26),transparent 37%),
+    radial-gradient(ellipse at 88% 62%,rgba(177,139,77,.22),transparent 40%),
+    linear-gradient(160deg,#eee8db 0%,#dcd3c3 58%,#ebe3d5 100%);
+  background-attachment:fixed;
+}
+body.glass-test.glass-dark {
+  background:
+    radial-gradient(ellipse at 10% 18%,rgba(33,114,129,.31),transparent 39%),
+    radial-gradient(ellipse at 90% 70%,rgba(177,132,59,.16),transparent 36%),
+    linear-gradient(155deg,#061824,#031420 58%,#051b27);
+  background-attachment:fixed;
+}
+/* The experiment marker is part of the copy, not the accepted site. */
+.glass-test-ribbon {
+  position:relative;z-index:25;display:flex;align-items:center;justify-content:center;
+  gap:12px 25px;flex-wrap:wrap;padding:10px 20px;
+  background:linear-gradient(105deg,#102d3d,#183e4b 52%,#0a2535);
+  border-bottom:1px solid rgba(241,205,146,.5);
+  color:#fff3d8;font:650 12px/1.45 system-ui,sans-serif;
+  letter-spacing:.035em;text-align:center;
+}
+.glass-test-ribbon span {opacity:.89}
+.glass-test-ribbon a {color:#fff3d8;text-decoration:underline;text-underline-offset:4px}
+.glass-test-ribbon a:hover {color:#ffffff}
+/* Each block is perceptually distinct, yet remains part of the same page. */
+body.glass-test .glass-hero-copy,
+body.glass-test .value-intro-copy,
+body.glass-test .glass-tuner-intro,
+body.glass-test:not(.glass-dark) .hero:not(.value-intro-tuner),
+body.glass-test .card,
+body.glass-test .callout,
+body.glass-test .site-note,
+body.glass-test .practice-path,
+body.glass-test .arena-controls,
+body.glass-test .front-porch-invitation,
+body.glass-test .listen-hero > div:first-child,
+body.glass-test .listen-note,
+body.glass-test .player-panel,
+body.glass-test .content-card,
+body.glass-test.glass-dark .hero,
+body.glass-test.glass-dark .panel,
+body.glass-test.glass-dark .feature,
+body.glass-test.glass-dark .recognition,
+body.glass-test.glass-dark .landscape-embed,
+body.glass-test.glass-dark .sources,
+body.glass-test.glass-dark .forward {
+  background:linear-gradient(135deg,rgba(17,42,55,.86) 0%,rgba(25,57,65,.77) 48%,rgba(13,31,45,.89) 100%);
+  border:1px solid var(--glass-gold);
+  border-radius:17px;
+  box-shadow:
+    0 20px 46px rgba(9,22,32,.24),
+    0 4px 12px rgba(9,22,32,.10),
+    inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter:blur(15px) saturate(115%);
+  backdrop-filter:blur(15px) saturate(115%);
+}
+body.glass-test .glass-hero-copy,
+body.glass-test .value-intro-copy,
+body.glass-test .glass-tuner-intro,
+body.glass-test:not(.glass-dark) .hero:not(.value-intro-tuner),
+body.glass-test .listen-hero > div:first-child {padding:clamp(23px,3vw,42px)}
+body.glass-test .glass-hero-copy {margin:0 0 25px;max-width:900px}
+body.glass-test .glass-tuner-intro {margin:0 0 18px}
+body.glass-test:not(.glass-dark) .hero:not(.value-intro-tuner) {align-items:center}
+body.glass-test .site-note {max-width:unset;margin:20px 0 0;padding:16px 21px}
+body.glass-test .practice-path,body.glass-test .arena-controls {padding:15px 20px;margin:20px 0}
+body.glass-test .front-porch-invitation {margin-top:35px;padding:35px 22px}
+body.glass-test .listen-note {padding:15px 18px;box-shadow:inset 3px 0 0 #d7b577,0 8px 22px #0002}
+body.glass-test .player-panel,body.glass-test .content-card {padding:clamp(19px,2vw,30px)}
+/* Contrast is deliberate: glass is smoked, but text remains readable. */
+body.glass-test:not(.glass-dark) :is(
+  .glass-hero-copy,.value-intro-copy,.glass-tuner-intro,
+  .hero:not(.value-intro-tuner),.card,.callout,.site-note,.practice-path,
+  .arena-controls,.front-porch-invitation,.listen-hero > div:first-child,
+  .listen-note,.player-panel,.content-card
+){color:var(--glass-text)}
+body.glass-test:not(.glass-dark) :is(
+  .glass-hero-copy,.value-intro-copy,.glass-tuner-intro,
+  .hero:not(.value-intro-tuner),.card,.callout,.site-note,
+  .front-porch-invitation,.listen-hero > div:first-child,.listen-note,.content-card
+) :is(h1,h2,h3,p,span,li,strong,em,label) {color:inherit}
+body.glass-test:not(.glass-dark) :is(
+  .value-intro-copy,.glass-tuner-intro,.glass-hero-copy,.card,.front-porch-invitation,
+  .hero:not(.value-intro-tuner),.listen-hero > div:first-child
+) :is(.sub,.intro,.site-intro,.tuner-support,.tuner-lede,.caption,.smallprint,
+  .field small,.costfield small,.range-ends,.big-note,.big-label,.stat span,.calcrow span)
+  {color:var(--glass-muted)}
+body.glass-test .eyebrow,
+body.glass-test .site-kicker,
+body.glass-test .tuner-overline,
+body.glass-test .cardhead .eyebrow {color:#f2d69a !important}
+body.glass-test :is(.glass-hero-copy,.value-intro-copy,.glass-tuner-intro,.card,.site-note,.front-porch-invitation,.listen-hero > div:first-child) a:not(.button):not(.primary):not(.secondary) {
+  color:#ffdea5;text-underline-offset:4px
+}
+/* Calculator numbers and fields retain clear hierarchy and usable touch targets. */
+body.glass-test .card {overflow:hidden}
+body.glass-test .cardhead {border-color:rgba(240,210,155,.24)}
+body.glass-test .card .field+.field,
+body.glass-test .card .calculation {border-color:rgba(240,210,155,.21)}
+body.glass-test .card :is(.big-value,.field output,.stat strong,.calcrow strong,.explain strong) {color:#fff1d4}
+body.glass-test .card :is(.costs,.stat,.formula) {
+  color:#eaf3f1;background:rgba(4,22,32,.43);border-color:rgba(255,233,185,.2)
+}
+body.glass-test .card .costfield input {background:#fff9ec;color:#102b3a;border-color:#e5d1a8}
+body.glass-test .card .cardbody,
+body.glass-test .card .results,
+body.glass-test .card .explain {color:#eaf3f1}
+body.glass-test .card .primary,
+body.glass-test .button.solid {background:#efd49d;color:#102b3a;border-color:#efd49d}
+body.glass-test .card .secondary {background:rgba(255,255,255,.11);color:#fff4df;border-color:rgba(255,255,255,.5)}
+body.glass-test .callout {border-left:3px solid #e4c185}
+body.glass-test .tuner-lede {font-style:normal}
+body.glass-test .site-note {font-size:12px;line-height:1.6}
+body.glass-test .practice-path span+span:before {color:#edc788}
+body.glass-test .arena-controls button {color:#fff6e6;border-color:#cbb087}
+body.glass-test .arena-controls button[aria-pressed=true] {background:#e8c58d;color:#092635;border-color:#e8c58d}
+body.glass-test .front-porch-invitation .button {color:#fff2d8;border-color:#eed5a3}
+body.glass-test .front-porch-invitation .button.solid {color:#102b3a}
+body.glass-test .listen-hero .listen-note {color:#f9e6bd}
+body.glass-test .content-card :is(h2,h3,p,li) {color:inherit}
+/* UNDERSTAND is already a dark environment: preserve its visualizations and accent colors. */
+body.glass-test.glass-dark .hero {margin:24px 0 22px;padding:42px 25px}
+body.glass-test.glass-dark .panel {overflow:hidden}
+body.glass-test.glass-dark .feature {padding:25px}
+body.glass-test.glass-dark .recognition {padding:24px 22px;margin:26px 0}
+body.glass-test.glass-dark .sources {padding:20px;margin-top:23px}
+body.glass-test.glass-dark .landscape-embed {overflow:hidden}
+body.glass-test.glass-dark .control,
+body.glass-test.glass-dark .live-readout {background:rgba(6,27,40,.46);border-color:rgba(225,194,134,.28)}
+body.glass-test.glass-dark .landscape-embed iframe,
+body.glass-test.glass-dark .figure canvas {box-shadow:none}
+@media(max-width:700px) {
+  body.glass-test .glass-hero-copy,
+  body.glass-test .value-intro-copy,
+  body.glass-test .glass-tuner-intro,
+  body.glass-test:not(.glass-dark) .hero:not(.value-intro-tuner),
+  body.glass-test .listen-hero > div:first-child {padding:23px 20px}
+  body.glass-test .card,
+  body.glass-test .glass-hero-copy,
+  body.glass-test .value-intro-copy,
+  body.glass-test .player-panel,
+  body.glass-test.glass-dark .panel {border-radius:13px;box-shadow:0 12px 28px rgba(8,27,38,.22),inset 0 1px 0 rgba(255,255,255,.1)}
+  body.glass-test.glass-dark .hero {margin:15px 0;padding:24px 15px}
+  body.glass-test .practice-path,body.glass-test .arena-controls {padding:13px}
+  .glass-test-ribbon{font-size:11px;gap:5px 15px}
+}
+@media(prefers-reduced-motion:reduce) {body.glass-test * {scroll-behavior:auto}}
