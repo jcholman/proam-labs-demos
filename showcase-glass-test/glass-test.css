@@ -296,3 +296,15 @@ body.glass-test button:disabled{cursor:not-allowed;opacity:.62}
   body.glass-test :is(.button,.primary,.secondary,.btn,.arena-controls button,
     .carousel-arrows button,#carousel-play,.next-link a,.viewer-head a){transition:none}
 }
+
+/* Tune In begins with an eyebrow outside a glass panel: give it its own dark chip. */
+body.glass-test:not(.glass-dark) .site-main > .site-kicker{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:7px 12px;
+  border:1px solid rgba(241,210,154,.7);
+  border-radius:8px;
+  background:rgba(9,34,48,.94);
+  color:#ffe1a5!important;
+}
