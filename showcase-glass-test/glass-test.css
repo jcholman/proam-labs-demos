@@ -158,3 +158,153 @@ body.glass-test.glass-dark .figure canvas {box-shadow:none}
   .glass-test-ribbon{font-size:11px;gap:5px 15px}
 }
 @media(prefers-reduced-motion:reduce) {body.glass-test * {scroll-behavior:auto}}
+
+
+/* Smoked Glass v0.2 — uniform title labels + readable, touch-friendly controls.
+ * Overrides are scoped to the experimental test only.
+ * Title labels are consistently GOLD ON SMOKED GLASS, not white on parchment.
+ * Button hierarchy: GOLD FILLED primary, DARK OUTLINED secondary.
+ */
+body.glass-test{
+  --glass-action-gold:#f0d49d;
+  --glass-action-ink:#102b3a;
+  --glass-action-light:#fff5e3;
+  --glass-action-border:rgba(245,214,158,.77);
+  --glass-action-outline:rgba(8,30,43,.76);
+}
+body.glass-test :is(.site-kicker,.eyebrow,.tuner-overline,.player-label,.kicker,.readout-eyebrow){
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:11px;
+  font-weight:760;
+  line-height:1.5;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#f1d49d!important;
+}
+body.glass-test :is(
+  .glass-hero-copy,.value-intro-copy,.glass-tuner-intro,
+  .card,.content-card,.listen-hero>div:first-child,
+  .player-panel,.front-porch-invitation
+) :is(h1,h2,h3) {
+  font-family:Georgia,"Times New Roman",serif;
+  color:#fff2d9;
+  line-height:1.17;
+  text-wrap:balance;
+}
+body.glass-test .content-card .preview-state{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:8px 13px;
+  background:rgba(9,34,48,.94)!important;
+  color:#ffe2a5!important;
+  border:1px solid rgba(247,215,159,.63);
+  border-radius:8px;
+  font:750 11px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 10px rgba(0,0,0,.12);
+}
+body.glass-test .content-card .topic-tags span{
+  background:rgba(4,23,35,.44);
+  color:#fff2d9!important;
+  border:1px solid rgba(244,214,161,.61);
+  border-radius:8px;
+  padding:7px 11px;
+  line-height:1.45;
+}
+/* Normalize actionable link/button typography without reshaping special controls. */
+body.glass-test :is(
+  .button,.primary,.secondary,.btn,
+  .arena-controls button,.carousel-arrows button,#carousel-play,
+  .next-link a,.viewer-head a
+) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:10px 16px;
+  border-radius:9px;
+  font:700 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+  transition:filter .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+/* Filled CTA: always dark text on a solid warm-gold surface. */
+body.glass-test :is(
+  .button.solid,.primary,.btn:not(.btn-secondary),
+  .signal-tuner .tuner-listen,.arena-controls button[aria-pressed="true"]
+) {
+  background:var(--glass-action-gold)!important;
+  color:var(--glass-action-ink)!important;
+  border:1px solid var(--glass-action-gold)!important;
+}
+/* Outlined CTA: always pale text on an actual dark fill, never translucent parchment. */
+body.glass-test :is(
+  .button:not(.solid),.secondary,.btn.btn-secondary,
+  .arena-controls button:not([aria-pressed="true"]),
+  .carousel-arrows button,#carousel-play,.next-link a,.viewer-head a
+) {
+  background:var(--glass-action-outline)!important;
+  color:var(--glass-action-light)!important;
+  border:1px solid var(--glass-action-border)!important;
+}
+/* Specific dark-glass components whose internal inheritance previously lost contrast. */
+body.glass-test .player-panel .waveform-cta{
+  background:var(--glass-action-gold)!important;
+  color:var(--glass-action-ink)!important;
+  border:1px solid rgba(255,230,188,.85);
+}
+body.glass-test .player-panel .waveform-cta .play-symbol{
+  background:#102b3a;
+  color:#fff0d0!important;
+}
+body.glass-test .signal-tuner .tuner-listen{
+  min-height:44px;
+  border-radius:9px;
+  font-weight:750;
+}
+body.glass-test .site-links .begin-link{
+  background:#f4e5c5;
+  color:#122c3a!important;
+  border-color:#967849;
+  border-radius:8px;
+  font-weight:750;
+}
+body.glass-test :is(.button,.primary,.secondary,.btn,.arena-controls button,
+  .carousel-arrows button,#carousel-play,.next-link a,.viewer-head a):not(:disabled):hover{
+  filter:brightness(1.11);
+  box-shadow:0 4px 13px rgba(0,0,0,.18);
+}
+body.glass-test :is(a,button,input):focus-visible{
+  outline:3px solid #e8bd76;
+  outline-offset:3px;
+}
+body.glass-test button:disabled{cursor:not-allowed;opacity:.62}
+@media(max-width:700px){
+  body.glass-test :is(.button,.primary,.secondary,.btn,.arena-controls button,
+    .carousel-arrows button,#carousel-play,.next-link a,.viewer-head a){
+    min-height:44px;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  body.glass-test .content-card .preview-state{max-width:100%;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  body.glass-test :is(.button,.primary,.secondary,.btn,.arena-controls button,
+    .carousel-arrows button,#carousel-play,.next-link a,.viewer-head a){transition:none}
+}
+
+/* Tune In begins with an eyebrow outside a glass panel: give it its own dark chip. */
+body.glass-test:not(.glass-dark) .site-main > .site-kicker{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:7px 12px;
+  border:1px solid rgba(241,210,154,.7);
+  border-radius:8px;
+  background:rgba(9,34,48,.94);
+  color:#ffe1a5!important;
+}
