@@ -53,5 +53,7 @@ assert.equal(Object.keys(restored.record).length,0,'No storage write at boot');
 const blocked=environment('1',true);blocked.mod.initializeDockCollapse();blocked.listeners.click();
 assert(blocked.css.has('dock-collapsed'),'Still interactive without browser session storage');
 assert.equal(blocked.style['--dock-clearance'],'46px');
+assert(html.includes('src="assets/genesis-splash-alpha.webp"'),'The original Genesis welcome artwork remains on the stable route');
+assert(html.includes('class="inviteArtwork"')&&html.includes('Start anywhere'),'Splash visual and invitation retained');
 assert(html.includes('data-workspace-tab="EXPLORER"')&&html.includes('data-workspace-tab="EXPERIMENTER"')&&html.includes('data-workspace-tab="ARCHITECT"'),'Workspace tabs preserved');
 console.log('PASS v0.4.6 dock collapse: Lucide labels, session persistence, blocked storage, content safety, responsive clearance, original canvas records');
