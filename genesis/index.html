@@ -69,8 +69,8 @@ header{column-gap:10px;row-gap:8px}.brand{margin-right:0;flex:0 1 auto}.actions{
 .clock-weekday:after{content:"";display:inline-block;width:1px;height:16px;margin:0 0 -3px 8px;background:#456474}
 .clock-date{font-size:13px;font-weight:800;letter-spacing:.045em;color:#81ebf2;white-space:nowrap}
 .clock-source{align-self:flex-end;font-size:9px;color:#b9cbdc;white-space:nowrap}
-#bottom{bottom:calc(var(--dock-height) + 10px + env(safe-area-inset-bottom));justify-content:flex-end}
-#library,#help{bottom:calc(var(--dock-height) + 12px + env(safe-area-inset-bottom))}
+#bottom{bottom:calc(var(--dock-clearance,var(--dock-height)) + 10px + env(safe-area-inset-bottom));justify-content:flex-end}
+#library,#help{bottom:calc(var(--dock-clearance,var(--dock-height)) + 12px + env(safe-area-inset-bottom))}
 @media(max-width:960px){:root{--dock-height:105px}#workbenchDock{flex-wrap:wrap;gap:3px;padding-top:6px}.workbench-tabs{order:0;width:100%;justify-content:center}.workbench-tabs button{flex:1 1 0;max-width:240px}.app-tray{order:1;justify-content:flex-start}.device-clock{order:2}}
 @media(max-width:510px){:root{--dock-height:112px}.workbench-tabs button{min-width:0;padding:8px 4px;font-size:10px;letter-spacing:0}.app-token.secondary{display:none}.app-token{padding:5px 7px;font-size:10px}.device-clock{min-width:0;gap:5px}.led-screen{padding:4px 6px}.date-led-screen{gap:4px;padding:6px;font-size:10px}.clock-date{font-size:10px;letter-spacing:0}.clock-weekday{font-size:10px;letter-spacing:0}.clock-weekday:after{height:12px;margin-left:4px}.clock-source{font-size:8px}}
 @media(max-width:400px){:root{--dock-height:143px}#workbenchDock{justify-content:space-around}.workbench-tabs{width:100%}.device-clock{order:1;flex:1;justify-content:center}.app-tray{order:2;flex-basis:100%;justify-content:center;min-height:20px}.app-token{padding:2px 6px}.led-digit{width:15px}.led-a,.led-d,.led-g{left:3px}.date-led-screen{padding:5px}.clock-meta{gap:2px}}
@@ -103,7 +103,7 @@ body[data-theme="night"] #tabSwitchError{color:#ffb9aa}
 @media(max-width:370px){:root{--dock-height:178px}#workbenchDock .device-clock{grid-template-columns:minmax(74px,1fr) minmax(130px,1.5fr) minmax(43px,.51fr);gap:3px}#workbenchDock .date-segment{width:8px}#workbenchDock .time-module .led-digit{width:13px}#workbenchDock .athena-mark{max-height:43px}}
 
 /* v0.4.6 welcome: visual enrichment of original Start anywhere invitation, no modal. */
-#cornerInvite{width:min(520px,calc(100vw - 30px));padding:0;max-height:calc(100dvh - var(--headerBottom,170px) - var(--dock-height,166px) - 35px);overflow:auto;overscroll-behavior:contain}
+#cornerInvite{width:min(520px,calc(100vw - 30px));padding:0;max-height:calc(100dvh - var(--headerBottom,170px) - var(--dock-clearance,var(--dock-height,166px)) - 35px);overflow:auto;overscroll-behavior:contain}
 #cornerInvite .inviteTop{position:sticky;top:0;z-index:1;padding:8px 12px;background:var(--glass);border-bottom:1px solid var(--border);backdrop-filter:blur(18px)}
 #cornerInvite .inviteTop button{display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;padding:7px;border-radius:8px}
 #cornerInvite .inviteTop button svg{display:block;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -112,7 +112,21 @@ body[data-theme="night"] #tabSwitchError{color:#ffb9aa}
 #cornerInvite .inviteBody p{margin:0 0 11px}
 #cornerInvite .inviteActions{gap:8px}
 #cornerInvite .inviteActions button,#cornerInvite .inviteActions a{min-height:38px;display:inline-flex;align-items:center;justify-content:center}
-@media(max-width:680px){#cornerInvite{max-height:calc(100dvh - var(--headerBottom,170px) - var(--dock-height,166px) - 25px);width:min(390px,calc(100vw - 30px))}}
+@media(max-width:680px){#cornerInvite{max-height:calc(100dvh - var(--headerBottom,170px) - var(--dock-clearance,var(--dock-height,166px)) - 25px);width:min(390px,calc(100vw - 30px))}}
+
+/* Genesis v0.4.6: collapsible dock, Lucide right-edge chevrons */
+#workbenchDock{padding-right:max(58px,calc(49px + env(safe-area-inset-right)))}
+#dockToggle{position:absolute;top:7px;right:max(7px,env(safe-area-inset-right));z-index:3;display:grid;place-items:center;width:42px;height:42px;min-width:42px;min-height:42px;padding:8px;border:1px solid #729cb0;border-radius:12px;background:linear-gradient(135deg,#284965,#0a243b);box-shadow:0 3px 12px #0007;color:#ebf7ff;cursor:pointer;touch-action:manipulation;pointer-events:auto}
+#dockToggle:hover{background:#365a76}
+#dockToggle:focus-visible{outline:3px solid #8deff0;outline-offset:2px}
+#dockToggle .lucide{display:block;width:23px;height:23px}
+#dockToggle .lucide[hidden]{display:none!important}
+#workbenchDock.dock-collapsed{height:calc(46px + env(safe-area-inset-bottom));min-height:0;max-height:none;padding:0;border:0;box-shadow:none;background:transparent;display:block;pointer-events:none}
+#workbenchDock.dock-collapsed #dockWorkspaces,#workbenchDock.dock-collapsed #dockApps,#workbenchDock.dock-collapsed #dockClock{display:none!important}
+#workbenchDock.dock-collapsed #dockToggle{top:auto;bottom:calc(3px + env(safe-area-inset-bottom))}
+@media(max-width:960px){#workbenchDock .workbench-tabs{box-sizing:border-box;padding-right:43px}#workbenchDock #dockToggle{top:6px}}
+@media(max-width:510px){#workbenchDock .workbench-tabs{padding-right:44px}}
+@media(max-height:520px) and (orientation:landscape){#workbenchDock.dock-collapsed #dockToggle{top:auto}}
 
 </style></head>
 <body data-theme="day">
@@ -142,15 +156,15 @@ body[data-theme="night"] #tabSwitchError{color:#ffb9aa}
   </div>
 </div>
 <nav id="workbenchDock" aria-label="Workbench tabs, active application and device clock">
- <div class="workbench-tabs" role="tablist" aria-label="Working surface">
+ <div class="workbench-tabs" id="dockWorkspaces" role="tablist" aria-label="Working surface">
  <button type="button" role="tab" aria-selected="true" aria-controls="canvas" data-workspace-tab="EXPLORER" title="Explore original observations">◇ EXPLORER</button>
  <button type="button" role="tab" aria-selected="false" aria-controls="canvas" data-workspace-tab="EXPERIMENTER" title="Experiment with ideas independently">⚗ EXPERIMENTER</button>
  <button type="button" role="tab" aria-selected="false" aria-controls="canvas" data-workspace-tab="ARCHITECT" title="Develop candidate designs">⌗ ARCHITECT</button>
  </div>
- <div class="app-tray" aria-label="Active workbench application">
+ <div class="app-tray" id="dockApps" aria-label="Active workbench application">
  <span class="app-token" title="Genesis is active"><span class="app-dot" aria-hidden="true"></span>◈ Genesis</span>
  <span class="app-token secondary" title="Other application use monitoring is planned">＋ Apps later</span></div>
- <div class="device-clock" role="group" aria-label="Local device time, date and Athena emblem">
+ <div class="device-clock" id="dockClock" role="group" aria-label="Local device time, date and Athena emblem">
  <div class="truth-module time-module led-screen" id="ledScreen"><span id="ledClock" class="led-digits" aria-hidden="true"></span></div>
  <div class="truth-module date-module date-led-screen" id="dateModule" role="img" aria-label="Local device date"><span id="dateGlyphs" class="date-led-glyphs" aria-hidden="true"></span><time id="deviceDate" class="sr-only">DEC-04-2026</time><span id="deviceWeekday" class="sr-only">FRI</span></div>
  <div class="truth-module athena-module" title="Athena icon — visual identity, not a connected agent"><svg class="athena-mark" viewBox="0 0 100 100" role="img" aria-label="Athena helmet emerging from teal noise" xmlns="http://www.w3.org/2000/svg">
@@ -163,6 +177,10 @@ body[data-theme="night"] #tabSwitchError{color:#ffb9aa}
 </svg></div>
  <span class="truth-source" id="clockSource">LOCAL DEVICE · UNVERIFIED</span>
  </div>
+ <button type="button" id="dockToggle" aria-label="Collapse workbench dock" aria-expanded="true" aria-controls="dockWorkspaces dockApps dockClock" title="Collapse dock to show more context cubes">
+ <svg id="dockChevronDown" class="lucide lucide-chevron-down" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+ <svg id="dockChevronUp" class="lucide lucide-chevron-up" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" hidden><path d="m18 15-6-6-6 6"/></svg>
+ </button>
 </nav><div id="bottom"><div id="status" class="sr-only" role="status" aria-live="polite"></div><div id="zoom"><button id="minus" aria-label="Zoom out">−</button><span id="pct">100%</span><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit</button></div></div>
 <script src="./merge.js"></script>
 <script>
@@ -343,6 +361,34 @@ function dateGlyph(ch){
  for(const [name,coords] of Object.entries(ALPHA_SEGMENTS)){
  const path=document.createElementNS('http://www.w3.org/2000/svg','line');path.setAttribute('x1',coords[0]);path.setAttribute('y1',coords[1]);path.setAttribute('x2',coords[2]);path.setAttribute('y2',coords[3]);const on=set.includes(name);path.setAttribute('stroke',on?'#83f0f6':'#174652');path.setAttribute('stroke-width',on?'1.45':'.8');path.setAttribute('stroke-linecap','round');path.setAttribute('opacity',on?'1':'.2');svg.appendChild(path);}
  return svg;
+}
+
+
+/* UI-only dock preference; never modifies or saves context cube state. */
+const DOCK_STATE_KEY='proam.genesis.v0.4.6.dock.collapsed.session.v1';
+function updateDockClearance(){
+ const px=Math.max(0,Math.ceil($('workbenchDock').getBoundingClientRect().height));
+ document.documentElement.style.setProperty('--dock-clearance',px+'px');
+}
+function setDockCollapsed(collapsed,persist=true){
+ const dock=$('workbenchDock'),toggle=$('dockToggle');
+ dock.classList.toggle('dock-collapsed',collapsed);
+ document.body.classList.toggle('dock-collapsed',collapsed);
+ toggle.setAttribute('aria-expanded',String(!collapsed));
+ toggle.setAttribute('aria-label',collapsed?'Expand workbench dock':'Collapse workbench dock');
+ toggle.title=collapsed?'Expand workbench dock':'Collapse dock to show more context cubes';
+ $('dockChevronDown').hidden=collapsed;
+ $('dockChevronUp').hidden=!collapsed;
+ if(persist){try{sessionStorage.setItem(DOCK_STATE_KEY,collapsed?'1':'0')}catch{}}
+ updateDockClearance();
+}
+function initializeDockCollapse(){
+ let collapsed=false;
+ try{collapsed=sessionStorage.getItem(DOCK_STATE_KEY)==='1'}catch{}
+ setDockCollapsed(collapsed,false);
+ $('dockToggle').addEventListener('click',()=>setDockCollapsed(!$('workbenchDock').classList.contains('dock-collapsed')));
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateDockClearance).observe($('workbenchDock'));
+ window.addEventListener('resize',updateDockClearance);
 }
 
 function refreshDeviceClock(){
@@ -542,6 +588,6 @@ viewport.addEventListener('pointermove',e=>{if(!pointers.has(e.pointerId))return
 viewport.addEventListener('pointerup',e=>{pointers.delete(e.pointerId);if(pointers.size<2)pinch=null;drag=null;syncSizes()});viewport.addEventListener('pointercancel',e=>{pointers.delete(e.pointerId);pinch=null;drag=null});
 if(typeof ResizeObserver!=='undefined'){new ResizeObserver(()=>{syncSizes()}).observe(brickHost)}
 window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
-render();if(current().view.x===0&&current().view.y===0)fit();if(migrated)localSave();readHandoff();refreshDeviceClock();window.setInterval(refreshDeviceClock,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDeviceClock()});window.addEventListener('focus',refreshDeviceClock);const updateHeader=()=>document.documentElement.style.setProperty('--headerBottom',Math.ceil(document.querySelector('header').getBoundingClientRect().bottom)+'px');updateHeader();if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateHeader).observe(document.querySelector('header'));window.addEventListener('resize',updateHeader);warn(bootWarning?'Genesis v0.4.6 — '+bootWarning:migrated?'Genesis v0.4.6 — prior browser canvases reconciled into stable local storage; source records preserved':'Genesis v0.4.6 — Stable Workbench ready');
+initializeDockCollapse();render();if(current().view.x===0&&current().view.y===0)fit();if(migrated)localSave();readHandoff();refreshDeviceClock();window.setInterval(refreshDeviceClock,1000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDeviceClock()});window.addEventListener('focus',refreshDeviceClock);const updateHeader=()=>document.documentElement.style.setProperty('--headerBottom',Math.ceil(document.querySelector('header').getBoundingClientRect().bottom)+'px');updateHeader();if(typeof ResizeObserver!=='undefined')new ResizeObserver(updateHeader).observe(document.querySelector('header'));window.addEventListener('resize',updateHeader);warn(bootWarning?'Genesis v0.4.6 — '+bootWarning:migrated?'Genesis v0.4.6 — prior browser canvases reconciled into stable local storage; source records preserved':'Genesis v0.4.6 — Stable Workbench ready');
 })();
 </script></body></html>
