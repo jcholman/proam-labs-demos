@@ -1,0 +1,276 @@
+/* proAM Labs showcase — smoked-glass presentation (Alpha-reviewed v0.2). */
+body.showcase-glass {
+  --glass-gold: rgba(238,205,145,.42);
+  --glass-text: #f7f3e9;
+  --glass-muted: #d1dddc;
+  --glass-rim: rgba(255,255,255,.13);
+}
+body.showcase-glass:not(.glass-dark) {
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(42,86,100,.26),transparent 37%),
+    radial-gradient(ellipse at 88% 62%,rgba(177,139,77,.22),transparent 40%),
+    linear-gradient(160deg,#eee8db 0%,#dcd3c3 58%,#ebe3d5 100%);
+  background-attachment:fixed;
+}
+body.showcase-glass.glass-dark {
+  background:
+    radial-gradient(ellipse at 10% 18%,rgba(33,114,129,.31),transparent 39%),
+    radial-gradient(ellipse at 90% 70%,rgba(177,132,59,.16),transparent 36%),
+    linear-gradient(155deg,#061824,#031420 58%,#051b27);
+  background-attachment:fixed;
+}
+body.showcase-glass .glass-hero-copy,
+body.showcase-glass .value-intro-copy,
+body.showcase-glass .glass-tuner-intro,
+body.showcase-glass:not(.glass-dark) .hero:not(.value-intro-tuner),
+body.showcase-glass .card,
+body.showcase-glass .callout,
+body.showcase-glass .site-note,
+body.showcase-glass .practice-path,
+body.showcase-glass .arena-controls,
+body.showcase-glass .front-porch-invitation,
+body.showcase-glass .listen-hero > div:first-child,
+body.showcase-glass .listen-note,
+body.showcase-glass .player-panel,
+body.showcase-glass .content-card,
+body.showcase-glass.glass-dark .hero,
+body.showcase-glass.glass-dark .panel,
+body.showcase-glass.glass-dark .feature,
+body.showcase-glass.glass-dark .recognition,
+body.showcase-glass.glass-dark .landscape-embed,
+body.showcase-glass.glass-dark .sources,
+body.showcase-glass.glass-dark .forward {
+  background:linear-gradient(135deg,rgba(17,42,55,.86) 0%,rgba(25,57,65,.77) 48%,rgba(13,31,45,.89) 100%);
+  border:1px solid var(--glass-gold);
+  border-radius:17px;
+  box-shadow:
+    0 20px 46px rgba(9,22,32,.24),
+    0 4px 12px rgba(9,22,32,.10),
+    inset 0 1px 0 var(--glass-rim);
+  -webkit-backdrop-filter:blur(15px) saturate(115%);
+  backdrop-filter:blur(15px) saturate(115%);
+}
+body.showcase-glass .glass-hero-copy,
+body.showcase-glass .value-intro-copy,
+body.showcase-glass .glass-tuner-intro,
+body.showcase-glass:not(.glass-dark) .hero:not(.value-intro-tuner),
+body.showcase-glass .listen-hero > div:first-child {padding:clamp(23px,3vw,42px)}
+body.showcase-glass .glass-hero-copy {margin:0 0 25px;max-width:900px}
+body.showcase-glass .glass-tuner-intro {margin:0 0 18px}
+body.showcase-glass:not(.glass-dark) .hero:not(.value-intro-tuner) {align-items:center}
+body.showcase-glass .site-note {max-width:unset;margin:20px 0 0;padding:16px 21px}
+body.showcase-glass .practice-path,body.showcase-glass .arena-controls {padding:15px 20px;margin:20px 0}
+body.showcase-glass .front-porch-invitation {margin-top:35px;padding:35px 22px}
+body.showcase-glass .listen-note {padding:15px 18px;box-shadow:inset 3px 0 0 #d7b577,0 8px 22px #0002}
+body.showcase-glass .player-panel,body.showcase-glass .content-card {padding:clamp(19px,2vw,30px)}
+body.showcase-glass:not(.glass-dark) :is(
+  .glass-hero-copy,.value-intro-copy,.glass-tuner-intro,
+  .hero:not(.value-intro-tuner),.card,.callout,.site-note,.practice-path,
+  .arena-controls,.front-porch-invitation,.listen-hero > div:first-child,
+  .listen-note,.player-panel,.content-card
+){color:var(--glass-text)}
+body.showcase-glass:not(.glass-dark) :is(
+  .glass-hero-copy,.value-intro-copy,.glass-tuner-intro,
+  .hero:not(.value-intro-tuner),.card,.callout,.site-note,
+  .front-porch-invitation,.listen-hero > div:first-child,.listen-note,.content-card
+) :is(h1,h2,h3,p,span,li,strong,em,label) {color:inherit}
+body.showcase-glass:not(.glass-dark) :is(
+  .value-intro-copy,.glass-tuner-intro,.glass-hero-copy,.card,.front-porch-invitation,
+  .hero:not(.value-intro-tuner),.listen-hero > div:first-child
+) :is(.sub,.intro,.site-intro,.tuner-support,.tuner-lede,.caption,.smallprint,
+  .field small,.costfield small,.range-ends,.big-note,.big-label,.stat span,.calcrow span)
+  {color:var(--glass-muted)}
+body.showcase-glass .eyebrow,
+body.showcase-glass .site-kicker,
+body.showcase-glass .tuner-overline,
+body.showcase-glass .cardhead .eyebrow {color:#f2d69a !important}
+body.showcase-glass :is(.glass-hero-copy,.value-intro-copy,.glass-tuner-intro,.card,.site-note,.front-porch-invitation,.listen-hero > div:first-child) a:not(.button):not(.primary):not(.secondary) {
+  color:#ffdea5;text-underline-offset:4px
+}
+body.showcase-glass .card {overflow:hidden}
+body.showcase-glass .cardhead {border-color:rgba(240,210,155,.24)}
+body.showcase-glass .card .field+.field,
+body.showcase-glass .card .calculation {border-color:rgba(240,210,155,.21)}
+body.showcase-glass .card :is(.big-value,.field output,.stat strong,.calcrow strong,.explain strong) {color:#fff1d4}
+body.showcase-glass .card :is(.costs,.stat,.formula) {
+  color:#eaf3f1;background:rgba(4,22,32,.43);border-color:rgba(255,233,185,.2)
+}
+body.showcase-glass .card .costfield input {background:#fff9ec;color:#102b3a;border-color:#e5d1a8}
+body.showcase-glass .card .cardbody,
+body.showcase-glass .card .results,
+body.showcase-glass .card .explain {color:#eaf3f1}
+body.showcase-glass .card .primary,
+body.showcase-glass .button.solid {background:#efd49d;color:#102b3a;border-color:#efd49d}
+body.showcase-glass .card .secondary {background:rgba(255,255,255,.11);color:#fff4df;border-color:rgba(255,255,255,.5)}
+body.showcase-glass .callout {border-left:3px solid #e4c185}
+body.showcase-glass .tuner-lede {font-style:normal}
+body.showcase-glass .site-note {font-size:12px;line-height:1.6}
+body.showcase-glass .practice-path span+span:before {color:#edc788}
+body.showcase-glass .arena-controls button {color:#fff6e6;border-color:#cbb087}
+body.showcase-glass .arena-controls button[aria-pressed=true] {background:#e8c58d;color:#092635;border-color:#e8c58d}
+body.showcase-glass .front-porch-invitation .button {color:#fff2d8;border-color:#eed5a3}
+body.showcase-glass .front-porch-invitation .button.solid {color:#102b3a}
+body.showcase-glass .listen-hero .listen-note {color:#f9e6bd}
+body.showcase-glass .content-card :is(h2,h3,p,li) {color:inherit}
+body.showcase-glass.glass-dark .hero {margin:24px 0 22px;padding:42px 25px}
+body.showcase-glass.glass-dark .panel {overflow:hidden}
+body.showcase-glass.glass-dark .feature {padding:25px}
+body.showcase-glass.glass-dark .recognition {padding:24px 22px;margin:26px 0}
+body.showcase-glass.glass-dark .sources {padding:20px;margin-top:23px}
+body.showcase-glass.glass-dark .landscape-embed {overflow:hidden}
+body.showcase-glass.glass-dark .control,
+body.showcase-glass.glass-dark .live-readout {background:rgba(6,27,40,.46);border-color:rgba(225,194,134,.28)}
+body.showcase-glass.glass-dark .landscape-embed iframe,
+body.showcase-glass.glass-dark .figure canvas {box-shadow:none}
+@media(max-width:700px) {
+  body.showcase-glass .glass-hero-copy,
+  body.showcase-glass .value-intro-copy,
+  body.showcase-glass .glass-tuner-intro,
+  body.showcase-glass:not(.glass-dark) .hero:not(.value-intro-tuner),
+  body.showcase-glass .listen-hero > div:first-child {padding:23px 20px}
+  body.showcase-glass .card,
+  body.showcase-glass .glass-hero-copy,
+  body.showcase-glass .value-intro-copy,
+  body.showcase-glass .player-panel,
+  body.showcase-glass.glass-dark .panel {border-radius:13px;box-shadow:0 12px 28px rgba(8,27,38,.22),inset 0 1px 0 rgba(255,255,255,.1)}
+  body.showcase-glass.glass-dark .hero {margin:15px 0;padding:24px 15px}
+  body.showcase-glass .practice-path,body.showcase-glass .arena-controls {padding:13px}
+}
+@media(prefers-reduced-motion:reduce) {body.showcase-glass * {scroll-behavior:auto}}
+body.showcase-glass{
+  --glass-action-gold:#f0d49d;
+  --glass-action-ink:#102b3a;
+  --glass-action-light:#fff5e3;
+  --glass-action-border:rgba(245,214,158,.77);
+  --glass-action-outline:rgba(8,30,43,.76);
+}
+body.showcase-glass :is(.site-kicker,.eyebrow,.tuner-overline,.player-label,.kicker,.readout-eyebrow){
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:11px;
+  font-weight:760;
+  line-height:1.5;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:#f1d49d!important;
+}
+body.showcase-glass :is(
+  .glass-hero-copy,.value-intro-copy,.glass-tuner-intro,
+  .card,.content-card,.listen-hero>div:first-child,
+  .player-panel,.front-porch-invitation
+) :is(h1,h2,h3) {
+  font-family:Georgia,"Times New Roman",serif;
+  color:#fff2d9;
+  line-height:1.17;
+  text-wrap:balance;
+}
+body.showcase-glass .content-card .preview-state{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:8px 13px;
+  background:rgba(9,34,48,.94)!important;
+  color:#ffe2a5!important;
+  border:1px solid rgba(247,215,159,.63);
+  border-radius:8px;
+  font:750 11px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;
+  letter-spacing:.13em;
+  text-transform:uppercase;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 3px 10px rgba(0,0,0,.12);
+}
+body.showcase-glass .content-card .topic-tags span{
+  background:rgba(4,23,35,.44);
+  color:#fff2d9!important;
+  border:1px solid rgba(244,214,161,.61);
+  border-radius:8px;
+  padding:7px 11px;
+  line-height:1.45;
+}
+body.showcase-glass :is(
+  .button,.primary,.secondary,.btn,
+  .arena-controls button,.carousel-arrows button,#carousel-play,
+  .next-link a,.viewer-head a
+) {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  min-height:44px;
+  padding:10px 16px;
+  border-radius:9px;
+  font:700 13px/1.35 system-ui,-apple-system,"Segoe UI",sans-serif;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+  transition:filter .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+body.showcase-glass :is(
+  .button.solid,.primary,.btn:not(.btn-secondary),
+  .signal-tuner .tuner-listen,.arena-controls button[aria-pressed="true"]
+) {
+  background:var(--glass-action-gold)!important;
+  color:var(--glass-action-ink)!important;
+  border:1px solid var(--glass-action-gold)!important;
+}
+body.showcase-glass :is(
+  .button:not(.solid),.secondary,.btn.btn-secondary,
+  .arena-controls button:not([aria-pressed="true"]),
+  .carousel-arrows button,#carousel-play,.next-link a,.viewer-head a
+) {
+  background:var(--glass-action-outline)!important;
+  color:var(--glass-action-light)!important;
+  border:1px solid var(--glass-action-border)!important;
+}
+body.showcase-glass .player-panel .waveform-cta{
+  background:var(--glass-action-gold)!important;
+  color:var(--glass-action-ink)!important;
+  border:1px solid rgba(255,230,188,.85);
+}
+body.showcase-glass .player-panel .waveform-cta .play-symbol{
+  background:#102b3a;
+  color:#fff0d0!important;
+}
+body.showcase-glass .signal-tuner .tuner-listen{
+  min-height:44px;
+  border-radius:9px;
+  font-weight:750;
+}
+body.showcase-glass .site-links .begin-link{
+  background:#f4e5c5;
+  color:#122c3a!important;
+  border-color:#967849;
+  border-radius:8px;
+  font-weight:750;
+}
+body.showcase-glass :is(.button,.primary,.secondary,.btn,.arena-controls button,
+  .carousel-arrows button,#carousel-play,.next-link a,.viewer-head a):not(:disabled):hover{
+  filter:brightness(1.11);
+  box-shadow:0 4px 13px rgba(0,0,0,.18);
+}
+body.showcase-glass :is(a,button,input):focus-visible{
+  outline:3px solid #e8bd76;
+  outline-offset:3px;
+}
+body.showcase-glass button:disabled{cursor:not-allowed;opacity:.62}
+@media(max-width:700px){
+  body.showcase-glass :is(.button,.primary,.secondary,.btn,.arena-controls button,
+    .carousel-arrows button,#carousel-play,.next-link a,.viewer-head a){
+    min-height:44px;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  body.showcase-glass .content-card .preview-state{max-width:100%;white-space:normal}
+}
+@media(prefers-reduced-motion:reduce){
+  body.showcase-glass :is(.button,.primary,.secondary,.btn,.arena-controls button,
+    .carousel-arrows button,#carousel-play,.next-link a,.viewer-head a){transition:none}
+}
+body.showcase-glass:not(.glass-dark) .site-main > .site-kicker{
+  display:inline-flex;
+  align-items:center;
+  min-height:34px;
+  padding:7px 12px;
+  border:1px solid rgba(241,210,154,.7);
+  border-radius:8px;
+  background:rgba(9,34,48,.94);
+  color:#ffe1a5!important;
+}
