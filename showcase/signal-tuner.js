@@ -1,4 +1,4 @@
-/* Stay Tuned v0.3 — six approved audio channels; Descript remains the preview host. */
+/* Stay Tuned v0.3 + Continuous Listening v0.1 — six channels, Descript-hosted audio. */
 (() => {
   'use strict';
   const root = document.getElementById('stay-tuned');
@@ -47,6 +47,53 @@
   });
   const stationButtons = [...stations.querySelectorAll('button')];
   let selected = 0, soundEnabled = true, context = null, source = null, gain = null;
+  const helper = el('tuner-helper');
+  const defaultHelper = helper.textContent;
+  const protectedLinks = new Map();
+
+  // Descript is cross-origin: player-open is observable, internal Play/Pause is not.
+  // While its iframe is open, preserve the current listening page during navigation.
+  function protectLink(link) {
+    if (protectedLinks.has(link) || link.hasAttribute('download')) return;
+    const originalTarget = link.getAttribute('target');
+    if (originalTarget && originalTarget !== '_self') return;
+    const rawHref = link.getAttribute('href');
+    if (!rawHref) return;
+    let destination;
+    try { destination = new URL(rawHref, document.baseURI); } catch (_) { return; }
+    if (!['http:', 'https:'].includes(destination.protocol)) return;
+    const here = new URL(window.location.href);
+    if (destination.origin === here.origin && destination.pathname === here.pathname &&
+        destination.search === here.search && destination.hash) return; // in-page jump
+    protectedLinks.set(link, { target: originalTarget, rel: link.getAttribute('rel') });
+    link.setAttribute('target', '_blank');
+    const rel = new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
+    rel.add('noopener');
+    rel.add('noreferrer');
+    link.setAttribute('rel', [...rel].join(' '));
+  }
+  function setListeningMode(active) {
+    if (active) document.querySelectorAll('a[href]').forEach(protectLink);
+    else {
+      protectedLinks.forEach((original, link) => {
+        if (original.target === null) link.removeAttribute('target');
+        else link.setAttribute('target', original.target);
+        if (original.rel === null) link.removeAttribute('rel');
+        else link.setAttribute('rel', original.rel);
+      });
+      protectedLinks.clear();
+    }
+    helper.textContent = active
+      ? 'Listening mode: page links open in a new tab so this player stays here.'
+      : defaultHelper;
+    el('tuner-status-text').textContent = active ? 'Listening mode' : (selected >= 0 ? 'Signal found' : 'Searching');
+  }
+  // Includes dynamically inserted links and keyboard-activated anchors.
+  document.addEventListener('click', event => {
+    if (player.hidden) return;
+    const link = event.target.closest ? event.target.closest('a[href]') : null;
+    if (link) protectLink(link);
+  }, true);
   function stopNoise() {
     if (source) { try { source.stop(); } catch (_) {} source.disconnect(); source = null; }
     if (gain) { gain.disconnect(); gain = null; }
@@ -71,6 +118,7 @@
     if (player.hidden) return;
     frame.removeAttribute('src'); // unload the existing iframe: stops playback
     player.hidden = true;
+    setListeningMode(false);
     listen.hidden = false;
     listen.setAttribute('aria-expanded','false');
     if (restoreFocus) listen.focus();
@@ -110,6 +158,7 @@
     frame.title = channel.title + ' — Descript audio player';
     listen.hidden = true; listen.setAttribute('aria-expanded','true');
     player.hidden = false;
+    setListeningMode(true);
     frame.src = channel.embed; // load only on an explicit user click
     close.focus();
   });
