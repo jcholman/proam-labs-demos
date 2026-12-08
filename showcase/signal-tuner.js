@@ -67,7 +67,7 @@
         destination.search === here.search && destination.hash) return; // in-page jump
     protectedLinks.set(link, { target: originalTarget, rel: link.getAttribute('rel') });
     link.setAttribute('target', '_blank');
-    const rel = new Set((link.getAttribute('rel') || '').split(/\\s+/).filter(Boolean));
+    const rel = new Set((link.getAttribute('rel') || '').split(/\s+/).filter(Boolean));
     rel.add('noopener');
     rel.add('noreferrer');
     link.setAttribute('rel', [...rel].join(' '));
