@@ -18,11 +18,11 @@ Interactive product and architecture demos from proAM Labs.
 
 <div style="margin:14px 0 26px;padding:20px 23px;border-radius:16px;background:linear-gradient(135deg,rgba(16,44,57,.94),rgba(19,54,62,.87) 55%,rgba(10,33,47,.95));border:1px solid rgba(238,205,145,.62);box-shadow:0 16px 30px rgba(6,23,37,.25),inset 0 1px 0 rgba(255,255,255,.13);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#f5f2e7">
   <p style="margin:0 0 9px;color:#f5d49c;font-size:11px;font-weight:800;letter-spacing:.12em">v0.3 · UNDER REVIEW · ENTERPRISE PRODUCT VISION</p>
-  <p style="margin:0 0 13px;font-size:15px;line-height:1.55">Explore a configurable Genesis Enterprise Arena and see how selected requirements become an inspectable <strong>Organizational Intent &amp; Qualification Brief</strong>. Includes industry scenarios, a simulated test/hold decision, NIST-informed governance references, local Markdown/JSON exports, and a white-paper research preview.</p>
+  <p style="margin:0 0 13px;font-size:15px;line-height:1.55">Explore a configurable Genesis Enterprise Arena and see how selected requirements become an inspectable <strong>Organizational Intent &amp; Qualification Brief</strong>. Includes industry scenarios, a simulated test/hold decision, NIST-informed governance references, local Markdown/JSON exports, a white-paper research preview, and a **two-sided landscape enterprise print brief**.</p>
   <p style="margin:0"><a href="https://jcholman.github.io/proam-labs-demos/enterprise-arena-v0-3/" style="display:inline-flex;align-items:center;gap:8px;padding:11px 16px;background:#ecd19a;color:#0b2b39;text-decoration:none;font-weight:800;border-radius:9px">Explore the v0.3 interactive brochure ↗</a></p>
 </div>
 
-**Review boundary:** Exploratory and client-side only. No live Arena, independent test results, lead capture, customer data submission, NIST certification, or production capability is claimed. v0.2 remains preserved separately; the existing Genesis v0.4.6 workbench and five-page showcase are unchanged.
+**Print companion:** [Open the front-and-back print brief](https://jcholman.github.io/proam-labs-demos/enterprise-arena-v0-3/print.html) — fixed two-page US Letter landscape layout, intended for duplex printing or Save as PDF. The print view is a static summary; it does not capture visitor selections.\n\n**Review boundary:** Exploratory and client-side only. No live Arena, independent test results, lead capture, customer data submission, NIST certification, or production capability is claimed. v0.2 remains preserved separately; the existing Genesis v0.4.6 workbench and five-page showcase are unchanged.
 
 ## ARCHIVE · Genesis v0.4.6 Collapsible Dock — Mobile Landscape
 
