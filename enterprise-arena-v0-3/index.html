@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081421">
+  <meta name="description" content="Explore a proposed AI Arena, define organizational intent, compare testing approaches, and download a draft qualification brief. Interactive concept v0.3 from proAM Labs.">
+  <title>Genesis Enterprise Arena · Interactive Concept v0.3 | proAM Labs</title>
+  <style>
+    :root{
+      --navy:#081421;--navy-2:#102539;--navy-3:#1a3549;--ink:#142637;--muted:#526675;
+      --linen:#f6f3eb;--linen-2:#eee9df;--white:#fffdf8;--line:#dcded7;
+      --mint:#b4eee1;--mint-deep:#156d67;--gold:#dfb779;--gold-soft:#f9ead1;
+      --radius:22px;--shadow:0 20px 70px rgba(11,31,40,.13);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:87px}
+    body{margin:0;color:var(--ink);background:var(--linen);font-family:Inter,"Avenir Next",Avenir,"Segoe UI",Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+    body::selection{background:#c2eadc;color:#09231d}
+    a{color:inherit} button{font:inherit}
+    a:focus-visible,button:focus-visible{outline:3px solid #54c3ae;outline-offset:3px}
+    .wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(22px,4.4vw,58px)}
+    .section{padding-block:clamp(66px,8.8vw,126px)}
+    .section-sm{padding-block:clamp(48px,5.8vw,83px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:800}
+    .eyebrow::before{content:"";height:2px;width:24px;background:currentColor;display:inline-block}
+    h1,h2,h3,p{margin-top:0}
+    h1,h2{letter-spacing:-.045em;line-height:1.08}
+    h1{font-size:clamp(46px,5.65vw,79px);font-weight:660;margin-bottom:25px}
+    h2{font-size:clamp(34px,4.1vw,57px);font-weight:640;margin-bottom:22px}
+    h3{letter-spacing:-.025em;line-height:1.2}
+    p{margin-bottom:17px}
+    .lead{font-size:clamp(17px,1.55vw,21px);line-height:1.62}
+    .muted{color:var(--muted)}
+    .cta{display:inline-flex;gap:11px;align-items:center;justify-content:center;border-radius:100px;padding:13px 22px;font-size:14px;font-weight:740;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .2s,background .2s,color .2s,border-color .2s}
+    .cta:hover{transform:translateY(-2px)}
+    .cta-primary{background:var(--mint);color:#082522}
+    .cta-primary:hover{background:#d0f8ed}
+    .cta-ghost{color:#f6f8f5;border-color:rgba(239,249,243,.4);background:rgba(255,255,255,.025)}
+    .cta-ghost:hover{background:rgba(255,255,255,.12)}
+    .cta-outline{color:var(--navy);border-color:#bac9c3;background:transparent}
+    .cta-outline:hover{background:#e4f2ed}
+    .arw{font-size:19px;font-weight:450;line-height:1}
+    .topbar{height:78px;position:sticky;top:0;z-index:50;background:rgba(8,20,33,.97);border-bottom:1px solid rgba(255,255,255,.1);color:#f9faf7;backdrop-filter:blur(15px)}
+    .top-inner{max-width:1320px;margin:auto;padding:0 clamp(22px,4vw,50px);height:100%;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex-shrink:0}
+    .brandmark{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(179,238,223,.55);border-radius:10px;transform:rotate(-9deg);background:linear-gradient(140deg,rgba(185,240,222,.17),rgba(214,190,142,.10));font-family:Georgia,serif;font-style:italic;font-size:27px;color:var(--mint)}
+    .brandmark span{transform:rotate(9deg)}
+    .brandname{display:block;font-weight:790;letter-spacing:-.04em;font-size:17px;line-height:1.05}
+    .brandsub{display:block;color:#aebfbd;font-size:9px;letter-spacing:.16em;text-transform:uppercase;margin-top:4px;font-weight:770}
+    .links{display:flex;align-items:center;gap:clamp(14px,2vw,30px)}
+    .links a{color:#d5e0df;text-decoration:none;font-size:12px;font-weight:620;white-space:nowrap}
+    .links a:hover{color:var(--mint)}
+    .links .nav-action{border:1px solid #87bdb1;padding:10px 15px;border-radius:80px;color:var(--mint)}
+    .menu-toggle{display:none;border:1px solid #718b8e;color:white;background:transparent;border-radius:10px;padding:8px 12px;cursor:pointer}
+    .hero{background:var(--navy);color:#f6f6f1;overflow:hidden;position:relative;padding-block:83px 92px}
+    .hero::before{content:"";inset:0;position:absolute;opacity:.25;pointer-events:none;background-image:linear-gradient(rgba(170,238,226,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(170,238,226,.10) 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(90deg,transparent 20%,black)}
+    .hero::after{content:"";position:absolute;width:620px;height:620px;right:-240px;top:-170px;background:radial-gradient(circle,rgba(89,178,162,.16),transparent 67%);pointer-events:none}
+    .hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:clamp(30px,4vw,70px)}
+    .hero-eyebrow{color:#b7ddd3;margin-bottom:24px}
+    .serif{font-family:Georgia,"Iowan Old Style",serif;font-style:italic;font-weight:450;color:var(--mint)}
+    .hero .lead{color:#c5d1d2;max-width:560px;margin-bottom:30px}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:37px}
+    .hero-foot{display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:#9cb7b5;font-size:11px;letter-spacing:.06em}
+    .hero-foot span{display:flex;align-items:center;gap:7px}
+    .hero-foot span:before{content:"";width:5px;height:5px;background:var(--mint);border-radius:50%}
+    .hero-visual{min-width:0;position:relative;transform:rotate(-1deg)}
+    .visual-ring{position:absolute;inset:14px 10px -20px -12px;border:1px solid rgba(123,210,197,.23);border-radius:24px;transform:rotate(4deg)}
+    .arena-shell{position:relative;background:#0e2234;box-shadow:0 30px 100px rgba(0,0,0,.5);border:1px solid #426070;border-radius:18px;overflow:hidden}
+    .arena-hdr{height:51px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #294557;background:#152d40}
+    .traffic{display:flex;gap:6px}.traffic i{display:block;width:7px;height:7px;border-radius:50%;background:#68818d}.traffic i:first-child{background:#d9b97d}
+    .arena-hdr strong{font-size:12px;letter-spacing:.02em}.arena-hdr em{font-size:10px;color:#a5d7ca;font-style:normal;border:1px solid #416d6c;border-radius:50px;padding:5px 9px}
+    .arena-inside{padding:24px 22px 23px}
+    .micro-caption{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:#97b0bc;font-weight:760}
+    .mission-line{font-family:Georgia,serif;font-size:23px;line-height:1.24;margin:10px 0 18px}
+    .flow-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:17px}
+    .flow-step{border:1px solid #315569;border-radius:8px;padding:10px 5px;text-align:center;font-size:10px;color:#bad0d5;background:#132c40}
+    .flow-step.highlight{color:#143a33;background:#b8e9d9;border-color:transparent;font-weight:780}
+    .arena-cards{display:grid;grid-template-columns:.9fr 1.1fr;gap:10px}
+    .tiny-card{padding:14px;border:1px solid #345063;background:#152d40;border-radius:10px;min-height:160px}
+    .kv{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.10);color:#afc2c9}
+    .kv:last-child{border:0}.kv b{color:#d5f6e9;font-size:10px;font-weight:630;text-align:right}
+    .testline{padding:8px 0;font-size:10px;color:#d3e4e4;display:flex;justify-content:space-between;gap:8px}
+    .pass{font-size:9px;color:#9ce6c9;border:1px solid #437a71;border-radius:7px;padding:2px 6px;white-space:nowrap}
+    .review{font-size:9px;color:#eed3a2;border:1px solid #856b42;border-radius:7px;padding:2px 6px;white-space:nowrap}
+    .human-gate{margin-top:10px;display:flex;align-items:center;gap:12px;padding:13px 14px;background:#213b46;border:1px dashed #6a8d87;border-radius:9px}
+    .human-gate .gate-mark{width:31px;height:31px;display:grid;place-items:center;border-radius:50%;background:#d0e6d9;color:#16382f;flex-shrink:0;font-size:14px}
+    .human-gate strong{display:block;font-size:11px}.human-gate small{display:block;font-size:9px;color:#adc5c7}
+    .status-note{color:#738c92;font-size:10px;margin-top:13px;text-align:right}
+    .tape{background:#e5e8de;border-block:1px solid #d4dbd2;padding:17px 0}
+    .tape-inner{display:flex;align-items:center;justify-content:space-around;gap:16px;flex-wrap:wrap}
+    .tape small{font-size:10px;font-weight:840;text-transform:uppercase;letter-spacing:.12em;color:#72827d}
+    .tape span{font-size:12px;font-weight:740;color:#2d494c}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:75px;align-items:start}
+    .intro-grid .callout{border-left:2px solid var(--mint-deep);padding:8px 0 8px 24px;font-family:Georgia,serif;font-size:clamp(20px,2.4vw,31px);line-height:1.38;color:#214d49}
+    .section-title .eyebrow{color:var(--mint-deep);margin-bottom:17px}
+    .section-title p{max-width:690px;font-size:17px;color:var(--muted)}
+    .suite{background:var(--white)}
+    .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:42px}
+    .product-card{border:1px solid #dfdfd8;border-radius:17px;padding:29px 26px 23px;background:#fffefa;min-height:235px;transition:transform .2s,box-shadow .2s}
+    .product-card:hover{transform:translateY(-3px);box-shadow:0 13px 33px rgba(12,34,40,.07)}
+    .product-card .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:30px}
+    .product-card .number{color:#89968a;font-size:11px;font-weight:780;letter-spacing:.14em}
+    .product-card .symbol{display:grid;place-items:center;width:39px;height:39px;background:#e5f3ec;border-radius:11px;color:#236a61}
+    .product-card h3{font-size:21px;margin-bottom:9px}.product-card p{color:#5a696e;font-size:13px;margin-bottom:13px}
+    .product-card .descriptor{font-size:10px;letter-spacing:.11em;text-transform:uppercase;font-weight:780;color:#207466}
+    .smallprint{font-size:12px;color:#6f7d7e}
+    .architecture{background:var(--linen-2)}
+    .arch-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:66px;align-items:center}
+    .arch-note{background:#fffdf9;border:1px solid #dcded6;padding:24px;border-radius:14px;margin-top:30px}
+    .arch-note strong{display:block;font-size:13px;margin-bottom:6px}.arch-note p{font-size:12px;color:var(--muted);margin:0}
+    .diagram{border:1px solid #cdd8d4;background:#f9faf6;border-radius:22px;box-shadow:var(--shadow);padding:22px;position:relative}
+    .diagram::before{position:absolute;content:"";inset:13px;border:1px dashed #d4ddd6;border-radius:15px;pointer-events:none}
+    .diagram-label{font-size:10px;text-align:center;letter-spacing:.15em;font-weight:800;color:#607b76;margin-bottom:12px}
+    .diagram-box{border-radius:12px;position:relative;padding:16px 18px;text-align:center}
+    .diagram-box strong{display:block;font-size:15px}.diagram-box small{display:block;color:#66847e;font-size:11px;margin-top:3px}
+    .diagram-g{background:#163247;color:white}.diagram-g small{color:#b6d1cd}
+    .diagram-control{border:1px solid #9ec0b8;background:#e3f0e9}
+    .diagram-arrows{text-align:center;color:#4b877b;font-size:18px;height:33px;padding-top:3px}
+    .boundary{border:2px dashed #6fae9f;padding:14px;border-radius:14px;background:rgba(213,239,231,.45)}
+    .boundary-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:12px}
+    .boundary-head strong{font-size:12px;color:#1a5a52}.boundary-head span{font-size:9px;color:#326d63;border:1px solid #9ac6b8;background:#edf9f3;padding:4px 7px;border-radius:50px}
+    .boundary-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .boundary-grid div{background:#fffdf8;padding:12px 7px;text-align:center;border-radius:8px;border:1px solid #c7e3da;font-size:11px;font-weight:720;color:#254841}
+    .boundary-grid small{display:block;font-weight:450;color:#69847f;font-size:9px;margin-top:3px}
+    .diagram-end{border:1px solid #d8d0bf;background:#f8ead0}.diagram-end strong{color:#554222}.diagram-end small{color:#816e51}
+    .config{background:var(--navy);color:#f7f7f2}
+    .config .section-title p{color:#a9c0c5}.config .section-title .eyebrow{color:var(--mint)}
+    .config-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start;margin-top:43px}
+    .config-panel{padding:clamp(20px,3vw,36px);background:#10283b;border:1px solid #355364;border-radius:19px}
+    .choice-group + .choice-group{margin-top:29px}
+    .choice-label{display:flex;justify-content:space-between;gap:15px;align-items:center;color:#f8fbfa;margin-bottom:11px;font-size:13px;font-weight:760}
+    .choice-label small{font-weight:450;color:#8eb1b6;font-size:11px}
+    .choice-options{display:flex;flex-wrap:wrap;gap:8px}
+    .choice-btn{border:1px solid #4b6876;background:#173347;color:#a8c1c6;border-radius:8px;padding:11px 13px;cursor:pointer;font-size:12px;font-weight:660;transition:.15s}
+    .choice-btn:hover{border-color:#94c9bb;color:white}
+    .choice-btn[aria-pressed="true"]{background:#bdece0;color:#083329;border-color:#bdece0}
+    .summary-box{border-radius:19px;padding:clamp(24px,3vw,34px);background:#edf5ed;color:#19362f;position:sticky;top:95px}
+    .summary-top{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:20px}
+    .summary-top .eyebrow{color:#317367;font-size:10px}.draft-tag{font-size:9px;text-transform:uppercase;font-weight:800;letter-spacing:.11em;color:#35675b;background:#d9eadf;padding:7px 9px;border-radius:50px;white-space:nowrap}
+    .summary-box h3{font-size:27px;margin-bottom:10px;line-height:1.17}.summary-box p{font-size:13px;color:#547068}
+    .summary-details{border-top:1px solid #c6d9cf;border-bottom:1px solid #c6d9cf;margin:24px 0;padding:10px 0}
+    .summary-details div{display:flex;justify-content:space-between;gap:18px;font-size:12px;padding:10px 0}.summary-details span{color:#557569}.summary-details strong{text-align:right}
+    .control-note{background:#dcebe1;border-radius:10px;padding:13px 14px;font-size:11px;color:#3c5c51;line-height:1.55;margin-bottom:16px}
+    .summary-box .cta{width:100%;font-size:12px}
+    .mini-legal{font-size:10px;color:#aac1c6;max-width:760px;margin:22px 0 0}
+    .journey{background:var(--white)}
+    .journey-row{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:42px}
+    .journey-step{padding:24px 19px 21px;border-top:2px solid #aecfc4;background:#f5f5ef;border-radius:0 0 11px 11px}
+    .journey-step .step-num{font-size:10px;font-weight:800;color:#367c6d;letter-spacing:.18em}.journey-step h3{font-size:18px;margin:29px 0 10px}.journey-step p{font-size:12px;color:#59706d;margin:0}
+    .gate-message{margin-top:22px;display:flex;gap:16px;align-items:center;padding:22px 25px;background:#e6eee8;border-radius:12px;font-size:14px;color:#29443b}
+    .gate-message .gate-icon{font-size:26px;color:#237467}
+    .cases{background:var(--linen-2)}
+    .case-area{display:grid;grid-template-columns:.36fr .64fr;gap:20px;margin-top:37px}
+    .case-tabs{display:flex;flex-direction:column;gap:10px}
+    .case-tab{text-align:left;cursor:pointer;border-radius:12px;border:1px solid #cbd5ce;background:#f8f7f1;padding:17px 20px;color:#355153;font-weight:710;font-size:13px}
+    .case-tab[aria-selected="true"]{background:#183548;border-color:#183548;color:white}
+    .case-body{padding:clamp(25px,3.2vw,45px);background:white;border:1px solid #d6ddd7;border-radius:14px;min-height:300px}
+    .case-body .pill{font-size:10px;color:#38796b;text-transform:uppercase;letter-spacing:.13em;font-weight:780}
+    .case-body h3{font-size:clamp(25px,2.7vw,35px);margin:16px 0}.case-body p{color:#52636a;font-size:15px}
+    .case-body ul{display:grid;grid-template-columns:1fr 1fr;gap:9px 25px;list-style:none;padding:0;margin:27px 0 0}
+    .case-body li{font-size:12px;color:#395b58;display:flex;gap:9px;align-items:flex-start}.case-body li::before{content:"✓";font-weight:900;color:#368575}
+    .nist{background:#122a3b;color:#eef5f1}
+    .nist .section-title .eyebrow{color:var(--mint)}.nist .section-title p{color:#b2c6c5}
+    .nist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:36px}
+    .nist-card{padding:26px 21px;border-radius:13px;border:1px solid #416071;background:#193548}
+    .nist-card .code{font-size:10px;color:#99c5b9;letter-spacing:.17em;font-weight:800}
+    .nist-card h3{font-size:22px;margin:13px 0 13px}.nist-card p{font-size:12px;color:#bfd0d0;margin:0}
+    .nist-statement{padding:19px 22px;border-left:3px solid #e2c18b;background:#263b48;color:#e6e0d0;font-size:13px;margin-top:23px;line-height:1.65}
+    .nist-sources{display:flex;gap:12px 23px;flex-wrap:wrap;margin-top:22px}.nist-sources a{font-size:11px;color:#b1e6d8;text-underline-offset:4px}
+    .services{background:var(--linen)}
+    .service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:41px}
+    .service{display:flex;gap:19px;padding:28px;background:#fffefa;border:1px solid #dedfd8;border-radius:15px}
+    .service-num{color:#4c8d7b;font-size:13px;font-weight:900;margin-top:4px}
+    .service h3{font-size:19px;margin-bottom:9px}.service p{font-size:13px;color:#596e6d;margin:0}
+    .ownership{margin-top:30px;background:#e7e9df;padding:26px 30px;border-radius:13px;display:flex;gap:30px;align-items:center;justify-content:space-between}
+    .ownership strong{font-size:18px}.ownership p{font-size:13px;color:#52666a;max-width:740px;margin:5px 0 0}
+    .closing{background:#102b37;color:#f5f7f1;padding-block:75px 85px;position:relative;overflow:hidden}
+    .closing::after{content:"";width:500px;height:500px;border:1px solid rgba(164,228,206,.24);border-radius:50%;position:absolute;right:-100px;top:-300px;box-shadow:0 0 0 80px rgba(164,228,206,.025),0 0 0 160px rgba(164,228,206,.024)}
+    .closing-inner{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .closing h2{max-width:680px;margin:10px 0 17px}.closing p{color:#bad2ce;font-size:15px;max-width:620px}
+    .footer{background:#081421;color:#9fb2b5;padding:38px 0 30px}
+    .footer-main{display:grid;grid-template-columns:1.05fr 1fr;gap:42px}
+    .footer a{color:#c4e8db}.footer h4{font-size:13px;color:#eff5ee;margin:0 0 12px}.footer p,.footer li{font-size:11px;line-height:1.8}
+    .footer ul{margin:0;padding-left:17px}.footer-bottom{border-top:1px solid #294453;margin-top:29px;padding-top:22px;display:flex;justify-content:space-between;gap:15px;font-size:10px;align-items:center}
+    .toast{position:fixed;z-index:100;right:22px;bottom:22px;background:#c6f1e2;color:#10382e;padding:13px 20px;border-radius:12px;font-size:13px;font-weight:780;box-shadow:0 12px 40px #0004;opacity:0;transform:translateY(12px);pointer-events:none;transition:.2s}
+    .toast.show{opacity:1;transform:translateY(0)}
+    .only-print{display:none}
+    @media(max-width:1030px){
+      .links{gap:13px}.links a{font-size:11px}
+      .hero-grid{grid-template-columns:1fr .92fr;gap:25px}
+      .hero h1{font-size:clamp(43px,5.4vw,64px)}
+      .arch-grid{gap:30px}
+      .arena-inside{padding:16px 14px}.tiny-card{padding:10px}.mission-line{font-size:19px}
+    }
+    @media(max-width:790px){
+      .topbar{height:auto;min-height:69px}.top-inner{min-height:69px;flex-wrap:wrap}
+      .menu-toggle{display:block}.links{display:none;width:100%;flex-direction:column;align-items:stretch;padding:3px 0 20px;gap:1px}
+      .links.open{display:flex}.links a{font-size:13px;padding:11px 4px}.links .nav-action{text-align:center;margin-top:10px}
+      .hero{padding:57px 0 65px}.hero-grid{grid-template-columns:1fr}.hero-visual{max-width:600px;width:100%;margin:15px auto 0}
+      .intro-grid,.arch-grid,.config-layout{grid-template-columns:1fr;gap:26px}
+      .card-grid{grid-template-columns:repeat(2,1fr)}
+      .summary-box{position:static}.journey-row,.nist-grid{grid-template-columns:repeat(2,1fr)}
+      .case-area{grid-template-columns:1fr}.case-tabs{flex-direction:row;flex-wrap:wrap}.case-tab{flex:1;min-width:140px;text-align:center}
+      .closing-inner{flex-direction:column;align-items:start}.footer-main{grid-template-columns:1fr}
+    }
+    @media(max-width:520px){
+      .wrap{padding-inline:20px}.hero h1{font-size:47px}.hero .lead{font-size:16px}
+      .hero-actions .cta{width:100%}.arena-shell{border-radius:12px}
+      .arena-hdr{padding:0 10px}.arena-hdr strong{font-size:10px}.arena-hdr em{font-size:8px}
+      .arena-inside{padding:13px 11px}.arena-cards{gap:7px}
+      .tiny-card{padding:10px 8px;min-height:160px}.kv{font-size:9px}.kv b{font-size:8px}.testline{font-size:9px}.pass,.review{font-size:8px}
+      .flow-step{font-size:9px}.mission-line{font-size:19px}
+      .card-grid,.journey-row,.nist-grid,.service-grid{grid-template-columns:1fr}
+      .product-card{min-height:auto}.product-card .card-top{margin-bottom:13px}
+      .case-tabs{flex-direction:column}.case-tab{text-align:left}.case-body ul{grid-template-columns:1fr}
+      .ownership{padding:22px;display:block}.ownership .cta{margin-top:15px;width:100%}
+      .footer-bottom{display:block}.footer-bottom span{display:block;margin:5px 0}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+    @media print{
+      @page{size:A4;margin:13mm}
+      body{background:white;font-size:11pt}
+      .topbar,.hero-actions,.config-panel,.summary-box .cta,.closing .cta,.menu-toggle,.toast{display:none!important}
+      .hero{color:#112b37;background:white;padding:25px 0 20px}.hero .lead{color:#405a60}.hero h1{font-size:36pt}.serif{color:#1c7463}
+      .hero-visual{max-width:420px}.arena-shell{background:#142c40;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+      .section,.section-sm{padding:22px 0;break-inside:avoid}.suite,.journey,.services,.cases,.architecture,.nist,.config{color:#142637;background:white}
+      .nist-card,.nist-statement,.product-card,.service,.diagram{break-inside:avoid}
+      .config .section-title p,.nist .section-title p{color:#465c5f}.config .section-title .eyebrow,.nist .section-title .eyebrow{color:#135f55}
+      .summary-box{display:block!important;position:static;border:1px solid #b5c4c0;max-width:550px}
+      .config-layout{display:block}.nist-card{background:#e9f0ed;color:#142637}.nist-card p,.nist-card .code{color:#32534d}
+      .nist-statement{background:#f0ece1;color:#554729}.nist-sources a{color:#275b52}.closing{background:white;color:#142637;padding:18px 0}.closing p{color:#435d60}
+      .footer{background:white;color:#435d60}.footer h4{color:#102d31}.footer a{color:#165d53}
+      .only-print{display:block;font-size:9pt;color:#526866}
+    }
+
+    /* v0.3 interactive experience — additions retain the v0.1 brand palette */
+    textarea{font:inherit} textarea:focus-visible,summary:focus-visible{outline:3px solid #54c3ae;outline-offset:3px}
+    .hero-quiet{margin:-18px 0 25px;font-size:11px;color:#94b4b3;letter-spacing:.015em;max-width:540px}
+    .experience-ribbon{background:#f4f2ea;border-bottom:1px solid #dce3da;padding-block:22px}
+    .ribbon-grid{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .ribbon-lead{min-width:190px;margin-right:10px}.ribbon-lead strong,.ribbon-lead small{display:block}.ribbon-lead strong{font-family:Georgia,serif;font-size:17px;font-weight:550;color:#25483d}.ribbon-lead small{color:#678078;font-size:10px}
+    .ribbon-step{font-size:11px;font-weight:750;color:#526f67;white-space:nowrap}.ribbon-step i{font-style:normal;color:#1c7b67;font-size:10px;margin-right:5px}
+    .arch-layer{font:inherit;width:100%;cursor:pointer;transition:box-shadow .2s,transform .2s}
+    .arch-layer:hover{box-shadow:0 6px 25px rgba(16,45,52,.12)}.arch-layer[aria-pressed="true"]{outline:3px solid #68c4ac;outline-offset:3px}
+    .boundary-layer{padding:2px 0 5px;background:transparent;border:0;text-align:left;border-radius:5px}.boundary-layer span{font-size:9px}
+    .layer-detail{margin-top:16px;border-radius:11px;background:#eff5ed;border:1px solid #bcd9ce;padding:17px 19px;font-size:12px;color:#3b6559}
+    .layer-detail b{display:block;font-size:13px;color:#1e5b50;margin-bottom:6px}.layer-detail p{margin:0}
+    .example-callout{display:flex;align-items:center;justify-content:space-between;gap:20px;background:#16374a;border:1px solid #4d7777;border-radius:15px;padding:19px 24px;margin:35px 0 20px}
+    .example-callout .eyebrow{color:#b9e7da;font-size:10px}.example-callout p{font-size:13px;color:#cadadd;margin:8px 0 0}.example-callout strong{color:#f1fff8;font-weight:720}
+    .cta-soft{background:#d8f2e8;color:#073a31;white-space:nowrap;flex-shrink:0}
+    .intent-trail{padding:19px 24px;background:#0e2232;border:1px solid #375263;border-radius:15px;display:flex;align-items:center;gap:20px}
+    .trail-label{font-size:9px;font-weight:810;letter-spacing:.13em;color:#87aeab;white-space:nowrap}.trail-chips{display:flex;align-items:center;flex-wrap:wrap;gap:7px 0;min-width:0}
+    .trail-chip{font-size:11px;color:#d3f3e9;display:inline-flex;align-items:center;white-space:normal;line-height:1.3}.trail-chip + .trail-chip:before{content:"→";color:#65938d;margin:0 11px}
+    .intent-input{width:100%;padding:13px 15px;border:1px solid #537280;border-radius:10px;background:#0d2637;color:#f1f8f4;resize:vertical;min-height:75px;font-size:13px}
+    .intent-input::placeholder{color:#92aeb5}.input-helper{font-size:10px;color:#99b4bb;margin-top:7px;display:flex;justify-content:space-between;gap:10px}
+    .interpret-block{border-top:1px solid #c6d9cf;margin-top:19px;padding-top:15px}
+    .interpret-label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10px;font-weight:840;letter-spacing:.12em;color:#246e62}
+    .interpret-label span{font-size:9px;color:#738b7e;letter-spacing:0;font-weight:550}
+    .interpret-block p{font-size:12px;color:#3c5e54;margin:10px 0 0}
+    .question-preview{padding-left:17px;margin:10px 0 3px}.question-preview li{color:#486c60;font-size:11px;margin-bottom:7px;line-height:1.4}
+    .brief-actions{margin-top:18px}.brief-subactions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+    .mini-btn{border:1px solid #98b8ae;border-radius:999px;padding:10px 12px;color:#205a51;background:transparent;cursor:pointer;font-weight:720;font-size:11px}.mini-btn:hover{background:#d7e9df}
+    .brief-preview{border-top:1px solid #c5dacc;margin-top:18px;padding-top:14px}.brief-preview summary{cursor:pointer;font-size:11px;font-weight:760;color:#24675b;display:flex;justify-content:space-between}
+    .brief-preview pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px;line-height:1.55;color:#37574c;background:#dfece3;padding:12px;border-radius:10px;max-height:370px;overflow:auto}
+    .local-note{font-size:10px;color:#5b7e73;margin-top:12px}
+    .challenge{background:#f0f0e8}.challenge-grid{display:grid;grid-template-columns:.86fr 1.14fr;gap:17px;margin-top:36px}
+    .challenge-story{background:#fffefa;border:1px solid #d9dfd7;border-radius:17px;padding:clamp(23px,3vw,35px)}
+    .challenge-header{display:flex;gap:9px;align-items:center;flex-wrap:wrap;font-size:10px;letter-spacing:.1em;color:#5a8377;font-weight:790;margin-bottom:30px}.challenge-header .draft-tag{margin-left:auto}
+    .challenge-dot{height:8px;width:8px;background:#4fba9d;border-radius:50%}
+    .challenge-story h3{font-size:clamp(23px,2.7vw,32px);margin-bottom:15px}.challenge-story p{font-size:14px;color:#5a6c6b}
+    .challenge-controls{display:flex;gap:9px;flex-wrap:wrap;margin-top:27px}.challenge-controls .cta{font-size:12px}
+    .challenge-disclaimer{font-size:10px!important;margin:22px 0 0!important}
+    .challenge-evidence{background:#122b3c;color:#dcebe8;border-radius:17px;padding:clamp(21px,2.7vw,32px);border:1px solid #3b5a63}
+    .evidence-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#9abbb7;font-size:10px;letter-spacing:.09em;margin-bottom:18px;font-weight:810}
+    .evidence-top b{font-size:9px;color:#d8c9a2;border:1px solid #766748;padding:6px 9px;border-radius:30px;white-space:nowrap}
+    .evidence-row{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid #38515a;padding:14px 0;font-size:12px}
+    .evidence-row strong{font-size:10px;border-radius:6px;padding:4px 8px;white-space:nowrap;font-weight:760}
+    .result-idle{background:#2d4250;color:#a2b1ba}.result-pass{background:#224c43;color:#b4f2d9}.result-review{background:#5c4530;color:#ffe0ad}
+    .evidence-hold{padding:15px 16px;border-radius:10px;background:#294351;margin-top:19px;color:#c6dfdd;font-size:12px;line-height:1.6}
+    .exception-detail{border-top:1px solid #46606a;margin-top:19px;padding-top:13px;font-size:12px}.exception-detail summary{color:#b2e5d6;cursor:pointer;font-weight:720}.exception-detail p{color:#c7dcd7;margin:10px 0 0;font-size:11px}
+    .nist-detail{border-top:1px solid #476574;margin-top:19px;padding-top:12px}.nist-detail summary{color:#b1e6d6;cursor:pointer;font-size:11px;font-weight:720}.nist-detail p{font-size:11px;margin:9px 0 0;line-height:1.55}
+    .research{background:#f9f7f0}.research-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(36px,7vw,105px);align-items:center}
+    .research-cover{background:#0e2737;color:#f6f4e9;border-radius:4px;min-height:550px;padding:32px 31px;box-shadow:18px 20px 0 #e4e3da,0 16px 55px #1e3c3324;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .research-cover:before{content:"";width:390px;height:390px;border:1px solid #a4c8b65c;border-radius:50%;position:absolute;right:-230px;top:110px;box-shadow:0 0 0 80px #a4c8b512,0 0 0 160px #a4c8b50c}
+    .cover-top{position:relative;display:flex;align-items:center;gap:12px;font-size:10px;letter-spacing:.1em;line-height:1.45;color:#b7cfca;font-weight:790}
+    .cover-mark{width:36px;height:36px;border:1px solid #9ad8c6;border-radius:10px;display:grid;place-items:center;font-family:Georgia,serif;font-size:25px;font-style:italic;color:#b2eee0}
+    .cover-main{position:relative;margin-top:auto;margin-bottom:60px}.cover-volume{font-size:10px;letter-spacing:.16em;color:#c8bd99;font-weight:790}.cover-main h3{font-size:clamp(34px,3.2vw,47px);line-height:1.12;letter-spacing:-.035em;margin:24px 0}.cover-main h3 em{font-family:Georgia,serif;font-weight:450;color:#b7e8db}
+    .cover-main p{max-width:250px;font-size:14px;color:#bdd2d0}.cover-footer{position:relative;display:flex;gap:20px;justify-content:space-between;border-top:1px solid #466271;padding-top:17px;font-size:8px;letter-spacing:.1em;color:#a2bdb7}
+    .research-content .eyebrow{color:#1c7868}.research-content .lead{font-size:16px}
+    .research-preview{border:1px solid #cad8ce;border-radius:12px;background:#ecf2e9;margin-top:28px;overflow:hidden}.research-preview>summary{padding:18px 21px;display:flex;justify-content:space-between;gap:20px;font-size:13px;font-weight:760;cursor:pointer;color:#215b50}.research-preview>summary span{font-size:20px;line-height:1}
+    .preview-copy{padding:2px 23px 14px;border-top:1px solid #cbded3}.preview-copy p{color:#44665d;font-size:12px;line-height:1.6;margin:14px 0}
+    .research-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.cta-ink{background:#153746;color:#f5fcf8}
+    .research-fine{font-size:10px;color:#718078;line-height:1.55;margin-top:17px}
+    .closing-actions{display:flex;flex-direction:column;align-items:stretch;gap:11px;min-width:225px}.closing-text-link{font-size:11px;color:#b4e0d1;text-align:center}
+    @media(max-width:960px){.research-grid{gap:35px}.research-cover{min-height:450px}.example-callout{align-items:flex-start;flex-direction:column}.challenge-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:790px){.research-grid,.challenge-grid{grid-template-columns:1fr}.research-cover{max-width:450px;min-height:420px}.ribbon-grid{justify-content:flex-start}.ribbon-lead{width:100%}.intent-trail{align-items:flex-start;flex-direction:column;gap:9px}.challenge-evidence{min-height:330px}}
+    @media(max-width:520px){.research-cover{min-height:420px;padding:23px;box-shadow:10px 10px 0 #e4e3da}.cover-main h3{font-size:36px}.ribbon-step{font-size:10px}.example-callout{padding:17px}.example-callout .cta{width:100%}.intent-trail{padding:16px}.config-panel{padding:20px 17px}.choice-btn{font-size:11px;padding:9px 11px}.brief-subactions{grid-template-columns:1fr 1fr}.research-actions .cta{width:100%}.challenge-controls .cta{width:100%}.evidence-top{flex-wrap:wrap}.cover-footer{font-size:7px}}
+    @media print{.experience-ribbon,.example-callout,.intent-trail,.challenge-controls,.research-actions,.research-fine,.closing-actions,.brief-actions{display:none!important}.challenge-evidence{color:#17383c;background:white}.research-cover{min-height:280px;box-shadow:none}.research{break-before:page}.layer-detail{border:1px solid #ceded3}.brief-preview{display:block}.brief-preview pre{max-height:none}.nist-detail{display:block}.challenge-grid{display:block}}
+  
+/* v0.3 · smoked glass treatment aligned with proAM Labs five-page showcase */
+:root{--smoke-gold:rgba(238,205,145,.46);--smoke-rim:rgba(255,255,255,.13)}
+.lucide{display:inline-block;vertical-align:middle;flex:none;width:17px;height:17px}
+.topbar{background:rgba(7,20,32,.87);border-bottom:1px solid rgba(241,204,140,.3);box-shadow:0 10px 35px #03111d36,inset 0 1px 0 #ffffff13;-webkit-backdrop-filter:blur(20px) saturate(125%);backdrop-filter:blur(20px) saturate(125%)}
+.brandmark{width:46px;height:46px;transform:none;border-radius:13px;overflow:hidden;background:#092131;border:1px solid rgba(228,199,137,.62);box-shadow:0 7px 22px #0005,inset 0 1px 0 #fff3}
+.brandmark img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-mark{overflow:hidden;background:#0b2336;border-color:#d8bb83;border-radius:10px}
+.cover-mark img{width:100%;height:100%;object-fit:cover}
+.menu-toggle{align-items:center;gap:8px;min-height:44px}
+.menu-close-icon{display:none}.menu-toggle[aria-expanded="true"] .menu-open-icon{display:none}.menu-toggle[aria-expanded="true"] .menu-close-icon{display:inline-flex}
+.cta .lucide,.mini-btn .lucide{width:15px;height:15px}
+.cta{min-height:44px}
+.hero{background:radial-gradient(ellipse at 80% 13%,rgba(35,106,111,.32),transparent 44%),radial-gradient(ellipse at 10% 91%,rgba(141,103,52,.13),transparent 51%),linear-gradient(153deg,#061522,#0c2937 57%,#061625)}
+.hero .eyebrow{color:#e6cf9c}.hero-review{display:inline-flex;margin:0 0 13px;padding:5px 11px;border:1px solid rgba(246,213,147,.55);border-radius:20px;color:#ffe8b7;background:rgba(14,40,49,.67);font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.arena-shell,.config-panel,.challenge-evidence,.research-cover,.intent-trail,.example-callout{
+ background:linear-gradient(136deg,rgba(18,46,61,.85),rgba(20,52,64,.75) 49%,rgba(10,30,46,.88));
+ border:1px solid var(--smoke-gold);
+ box-shadow:0 24px 48px rgba(3,18,30,.30),0 5px 14px rgba(3,18,30,.16),inset 0 1px 0 var(--smoke-rim);
+ -webkit-backdrop-filter:blur(17px) saturate(120%);backdrop-filter:blur(17px) saturate(120%)
+}
+.arena-hdr,.tiny-card,.human-gate{background:rgba(8,28,44,.47);border-color:rgba(225,195,137,.27)}
+.flow-step{background:rgba(5,26,42,.56);border-color:rgba(183,213,202,.28)}
+.config{background:radial-gradient(ellipse at 9% 16%,rgba(46,133,128,.23),transparent 48%),radial-gradient(ellipse at 85% 85%,rgba(200,150,88,.12),transparent 48%),linear-gradient(145deg,#061624,#0e2839 69%,#061724)}
+.config-panel{background:linear-gradient(145deg,rgba(17,47,63,.85),rgba(8,31,49,.79));border-color:rgba(227,194,135,.42)}
+.summary-box,.diagram,.product-card,.service,.case-body,.challenge-story,.arch-note,.research-preview{
+ background:linear-gradient(140deg,rgba(255,254,249,.86),rgba(247,251,246,.76) 56%,rgba(239,247,239,.89));
+ border-color:rgba(163,154,133,.39);
+ box-shadow:0 15px 35px rgba(9,29,41,.11),inset 0 1px 0 rgba(255,255,255,.83);
+ -webkit-backdrop-filter:blur(15px) saturate(112%);backdrop-filter:blur(15px) saturate(112%)
+}
+.summary-box{background:linear-gradient(155deg,rgba(246,251,240,.94),rgba(226,244,234,.91));border:1px solid rgba(224,192,129,.55)}
+.suite,.architecture,.cases,.research,.services{background-image:radial-gradient(ellipse at 13% 5%,rgba(72,123,119,.085),transparent 48%),radial-gradient(ellipse at 89% 90%,rgba(176,138,81,.12),transparent 45%)}
+.nist{background:radial-gradient(ellipse at 87% 17%,rgba(45,102,107,.24),transparent 41%),linear-gradient(155deg,#081c2b,#153649)}
+.nist-card,.nist-statement{background:linear-gradient(145deg,rgba(30,66,78,.80),rgba(16,45,61,.86));border:1px solid rgba(226,197,145,.38);box-shadow:0 10px 24px #0002,inset 0 1px 0 #ffffff12;-webkit-backdrop-filter:blur(13px);backdrop-filter:blur(13px)}
+.closing{background:radial-gradient(ellipse at 84% 24%,rgba(65,137,127,.29),transparent 46%),linear-gradient(120deg,#071b29,#123444)}
+.closing-inner{padding-block:10px}
+.product-card .symbol{width:45px;height:45px;border-radius:12px;color:#d7f7e9;background:radial-gradient(circle at 40% 20%,#326b72,#0b3043 80%);border:1px solid rgba(224,190,127,.76);box-shadow:0 6px 15px #001a2440,inset 0 1px 0 #ffffff38}
+.product-card .symbol .lucide{width:24px;height:24px}
+.product-card .symbol.app-candidate{position:relative}
+.product-card .symbol.app-candidate::after{content:"";position:absolute;inset:6px;border:1px solid #d9c08781;border-radius:50%;pointer-events:none}
+.identity-note{color:#657e74;font-size:11px;margin-top:11px;letter-spacing:.015em}
+.identity-note .lucide{width:14px;height:14px}
+.menu-toggle .lucide{width:19px;height:19px}
+@media(max-width:790px){.menu-toggle{display:inline-flex}.links.open{background:rgba(7,26,42,.87);border:1px solid rgba(223,193,136,.24);border-radius:14px;padding:8px 13px 15px;margin-bottom:14px;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}}
+@media(max-width:520px){.brandmark{width:41px;height:41px}.hero-review{margin-bottom:10px}.product-card .symbol{width:42px;height:42px}}
+@media(prefers-reduced-transparency:reduce){.topbar,.arena-shell,.config-panel,.challenge-evidence,.summary-box,.diagram,.product-card,.service,.case-body,.challenge-story,.arch-note,.research-preview,.intent-trail,.example-callout{backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media print{.topbar,.arena-shell,.config-panel,.challenge-evidence,.summary-box,.diagram,.product-card,.service,.case-body,.challenge-story,.arch-note,.research-preview,.intent-trail,.example-callout{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}.hero{background:white!important}.hero-review{color:#1c5a52;border-color:#6b8e85;background:#eef7f2}}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="brand" href="#top" aria-label="proAM Labs Genesis Enterprise Arena home">
+        <span class="brandmark" aria-hidden="true"><img src="https://jcholman.github.io/proam-labs-demos/showcase/assets/proam-logo.png" alt="" width="46" height="46"></span>
+        <span><span class="brandname">proAM Labs</span><span class="brandsub">Genesis Enterprise</span></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav"><span class="menu-open-icon"><svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></span><span class="menu-close-icon"><svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><span class="menu-word">Menu</span></button>
+      <nav class="links" id="siteNav" aria-label="Primary navigation">
+        <a href="#suite">Suite</a><a href="#architecture">Architecture</a><a href="#configure">Explore</a><a href="#walkthrough">Challenge</a><a href="#research">Research</a><a href="#assurance">Governance</a>
+        <a href="#configure" class="nav-action">Make your brief <svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v5h5m-16 8 2 2 4-4"/></svg></a>
+      </nav>
+    </div>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="hero-review">Under review · Illustrative enterprise concept</div><div class="eyebrow hero-eyebrow">Enterprise interactive concept <span style="opacity:.55">/</span> v0.3 · December 2026</div>
+          <h1>Build with AI.<br><span class="serif">Test on your terms.</span><br>Decide with evidence.</h1>
+          <p class="lead">Discover a portable AI workbench and proposed independent test environment. Explore your organization’s boundaries, surface assumptions, and turn each choice into an inspectable statement of intent.</p>
+          <div class="hero-actions"><a class="cta cta-primary" href="#configure">Explore your Arena <svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="cta cta-ghost" href="#research">Read the research <svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14m7-7-7 7-7-7"/></svg></a></div><div class="hero-quiet">No account. No live AI model. No visitor selections transmitted. This is an illustrative browser-local experience.</div>
+          <div class="hero-foot"><span>Organization-controlled</span><span>Model-flexible</span><span>Evidence-centered</span></div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Illustrative Arena interface: human intent flows through build, challenge, and qualification steps within a controlled local model environment, with human acceptance required.">
+          <div class="visual-ring"></div>
+          <div class="arena-shell">
+            <div class="arena-hdr"><div class="traffic" aria-hidden="true"><i></i><i></i><i></i></div><strong>ARENA / INSTANCE 01</strong><em>Environment owner: You</em></div>
+            <div class="arena-inside">
+              <div class="micro-caption">Exploration run · Illustrative interface</div>
+              <div class="mission-line">“Can this workflow meet our<br>acceptance requirements?”</div>
+              <div class="flow-steps"><div class="flow-step">Intent</div><div class="flow-step">Build</div><div class="flow-step highlight">Challenge</div><div class="flow-step">Qualify</div></div>
+              <div class="arena-cards">
+                <div class="tiny-card"><div class="micro-caption">Runtime boundary</div><div class="kv">Model <b>Local LLM</b></div><div class="kv">Data <b>Synthetic</b></div><div class="kv">Egress <b>Restricted</b></div><div class="kv">Policy <b>Org-defined</b></div></div>
+                <div class="tiny-card"><div class="micro-caption">Evaluation signals</div><div class="testline">Behavioral tests <span class="pass">PASS</span></div><div class="testline">Source lineage <span class="pass">CAPTURED</span></div><div class="testline">Safety review <span class="review">REVIEW</span></div><div class="testline">Release status <span class="review">HELD</span></div></div>
+              </div>
+              <div class="human-gate"><div class="gate-mark">✓</div><div><strong>Human acceptance required</strong><small>Capability ≠ authorization. No automatic production release.</small></div></div>
+              <div class="status-note">Concept visualization · Not a live product screenshot</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="tape"><div class="wrap tape-inner"><small>Designed for choice</small><span>Local infrastructure</span><span>Private cloud</span><span>Approved hybrid</span><span>Independent review</span></div></div>
+    <section class="experience-ribbon" aria-label="Experience journey">
+      <div class="wrap ribbon-grid">
+        <div class="ribbon-lead"><strong>From curiosity to clarity.</strong><small>A miniature Genesis experience</small></div>
+        <div class="ribbon-step"><i>01</i> Discover</div><div class="ribbon-step"><i>02</i> Configure</div><div class="ribbon-step"><i>03</i> Challenge</div><div class="ribbon-step"><i>04</i> Qualify</div><div class="ribbon-step"><i>05</i> Materialize</div>
+      </div>
+    </section>
+
+    <section class="section-sm" id="opportunity">
+      <div class="wrap intro-grid">
+        <div class="section-title"><div class="eyebrow">The opportunity</div><h2>Beyond the AI builder.<br>Into the AI proving ground.</h2></div>
+        <div><p class="lead muted">AI can generate software, documents, decisions, and workflows faster than organizations can comfortably validate them. Genesis proposes a different operating model: create and experiment inside a controlled environment, preserve what was learned, and let humans decide what moves forward.</p><p class="callout">The point is not just to build more. It is to know what is ready, what is risky, and why.</p></div>
+      </div>
+    </section>
+
+    <section class="section suite" id="suite">
+      <div class="wrap">
+        <div class="section-title"><div class="eyebrow">One connected vision</div><h2>The Genesis enterprise suite.</h2><p>Modular product concepts that join human intent, AI-assisted creation, controlled experimentation, and independently reviewable evidence.</p><p class="identity-note">Genesis and Arena app-style symbols are provisional visual identifiers; dedicated identity designs are planned for later review.</p></div>
+        <div class="card-grid">
+          <article class="product-card"><div class="card-top"><span class="number">01 / EXPERIENCE</span><span class="symbol app-candidate" aria-hidden="true"><svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/></svg></span></div><h3>Genesis Workbench</h3><p>A persistent surface of understanding for exploring ideas, organizing context, and shaping work through Explorer, Experimenter, and Architect views.</p><span class="descriptor">Human-centered workspace</span></article>
+          <article class="product-card"><div class="card-top"><span class="number">02 / INTELLIGENCE</span><span class="symbol" aria-hidden="true"><svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg></span></div><h3>Athena</h3><p>An intent-aware assistant concept that helps interpret requests, propose next steps, and maintain the distinction between what is possible and what is authorized.</p><span class="descriptor">Governed assistance</span></article>
+          <article class="product-card"><div class="card-top"><span class="number">03 / TEST HARNESS</span><span class="symbol app-candidate" aria-hidden="true"><svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.31M14 2v7.31M8.5 2h7"/><path d="m10 9.31-5.3 8.75A2 2 0 0 0 6.4 21h11.2a2 2 0 0 0 1.7-2.94L14 9.31M7 15h10"/></svg></span></div><h3>Enterprise Arena</h3><p>The configurable environment for executing experiments, comparing models and workflows, challenging outputs, and qualifying candidate solutions.</p><span class="descriptor">Controlled experimentation</span></article>
+          <article class="product-card"><div class="card-top"><span class="number">04 / CREATION</span><span class="symbol" aria-hidden="true"><svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Zm-9 10 9 5 9-5M3 17l9 5 9-5"/></svg></span></div><h3>Universal Materializer</h3><p>A proposed output-flexible engine for turning intent into usable artifacts, from workflows and web experiences to documents and other business assets.</p><span class="descriptor">Artifact generation</span></article>
+          <article class="product-card"><div class="card-top"><span class="number">05 / CONTINUITY</span><span class="symbol" aria-hidden="true"><svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="6" height="6" x="9" y="2" rx="1"/><rect width="6" height="6" x="2" y="16" rx="1"/><rect width="6" height="6" x="16" y="16" rx="1"/><path d="M12 8v4m-7 4v-4h14v4"/></svg></span></div><h3>Thinking Graph</h3><p>A continuity architecture for retaining context, source relationships, assumptions, alternatives, and how understanding evolved.</p><span class="descriptor">Traceable context</span></article>
+          <article class="product-card"><div class="card-top"><span class="number">06 / ASSURANCE</span><span class="symbol" aria-hidden="true"><svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4"/><path d="M14 2v5h5m-16 8 2 2 4-4"/></svg></span></div><h3>Evidence &amp; Qualification</h3><p>A proposed evidence layer for tests, evaluation criteria, exceptions, reviewer decisions, and reproducible acceptance records.</p><span class="descriptor">Inspectable outcomes</span></article>
+        </div>
+        <p class="smallprint" style="margin-top:20px">Product vision: individual elements have different maturity levels. This brochure does not represent the full enterprise suite as implemented, independently assessed, or commercially available.</p>
+      </div>
+    </section>
+
+    <section class="section architecture" id="architecture">
+      <div class="wrap arch-grid">
+        <div class="section-title"><div class="eyebrow">Architectural principle</div><h2>A familiar experience.<br>A boundary you define.</h2><p>Genesis is the user-facing workbench. The Arena is the underlying execution and evaluation environment. The customer chooses where it runs and which systems, models, and data it may access.</p><p>The Explorer Tab can feel like a clean room, but the actual isolation must come from infrastructure, identity, networking, storage, permissions, and independent verification—not a tab or a visual setting.</p><div class="arch-note"><strong>Customer discretion is a design requirement.</strong><p>Each deployment should begin with an approved boundary, threat model, use-case requirements, and assigned authority for change and release.</p></div></div>
+        <div class="diagram" aria-label="Conceptual architecture from Genesis Workbench through Athena governance into the isolated Arena and a human-controlled release gate">
+          <div class="diagram-label">PROPOSED DEPLOYMENT PATTERN</div>
+          <button type="button" class="diagram-box diagram-g arch-layer" data-layer="genesis" aria-pressed="true"><strong>Genesis · Explorer / Experimenter / Architect</strong><small>People express intent, inspect context, and work with AI · Select to inspect</small></button>
+          <div class="diagram-arrows">↓</div>
+          <button type="button" class="diagram-box diagram-control arch-layer" data-layer="athena" aria-pressed="false"><strong>Athena + policy / authorization layer</strong><small>Intent interpretation · Permission checks · Human review · Select to inspect</small></button>
+          <div class="diagram-arrows">↓</div>
+          <div class="boundary"><button type="button" class="boundary-head boundary-layer arch-layer" data-layer="arena" aria-pressed="false"><strong>ARENA EXECUTION BOUNDARY</strong><span>Organization-defined · Inspect ↗</span></button><div class="boundary-grid"><div>Model adapters<small>Local / Approved API</small></div><div>Data boundary<small>Synthetic / Authorized</small></div><div>Test &amp; evaluation<small>Scenarios / Measures</small></div><div>Evidence ledger<small>Trace / Exceptions</small></div></div></div>
+          <div class="diagram-arrows">↓</div>
+          <button type="button" class="diagram-box diagram-end arch-layer" data-layer="human" aria-pressed="false"><strong>Human qualification + release decision</strong><small>Accept · Rework · Reject · Hold · Restore · Select to inspect</small></button><div class="layer-detail" id="layerDetail" role="status" aria-live="polite"><b>Genesis Workbench</b><p>The person begins with a question or goal and can inspect context, boundaries and suggested next steps. The visible workbench is not itself a security boundary.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section config" id="configure">
+      <div class="wrap">
+        <div class="section-title"><div class="eyebrow">Interactive concept explorer</div><h2>Start with a choice.<br><span class="serif">Make the intent visible.</span></h2><p>Every choice becomes an observed requirement, a tentative interpretation, or an open question. Change the profile to see your draft qualification brief evolve. This is an educational configurator—not a provisioning console or compliance assessment.</p></div>
+        <div class="example-callout"><div><span class="eyebrow">Featured example</span><p><strong>Healthcare → Private Cloud → Local LLM → Synthetic Data → Independent Evaluation.</strong><br>See how one sequence becomes a draft organizational intent statement rather than a claim of compliance.</p></div><button type="button" class="cta cta-soft" id="loadHealthcare">Load this example ↗</button></div>
+        <div class="intent-trail" aria-label="Current configuration trail"><span class="trail-label">CURRENT INTENT PATH</span><div id="intentTrail" class="trail-chips" aria-live="polite"></div></div>
+        <div class="config-layout">
+          <div class="config-panel" id="configPanel">
+            <div class="choice-group"><div class="choice-label"><span>01 · What kind of organization?</span><small>Business context</small></div><div class="choice-options" role="group" aria-label="Industry"><button type="button" class="choice-btn" data-group="industry" data-value="health" aria-pressed="true">Healthcare</button><button type="button" class="choice-btn" data-group="industry" data-value="nonprofit" aria-pressed="false">Nonprofit</button><button type="button" class="choice-btn" data-group="industry" data-value="enterprise" aria-pressed="false">Enterprise IT</button><button type="button" class="choice-btn" data-group="industry" data-value="other" aria-pressed="false">Other / exploring</button></div></div>
+            <div class="choice-group"><div class="choice-label"><span>02 · What would you evaluate?</span><small>Candidate capability</small></div><div class="choice-options" role="group" aria-label="Candidate capability"><button type="button" class="choice-btn" data-group="goal" data-value="workflow" aria-pressed="true">AI-assisted workflow</button><button type="button" class="choice-btn" data-group="goal" data-value="website" aria-pressed="false">Website / application</button><button type="button" class="choice-btn" data-group="goal" data-value="agent" aria-pressed="false">Agent / assistant</button></div></div>
+            <div class="choice-group"><label for="intentDetails" class="choice-label"><span>Optional · What outcome matters most?</span><small>In your own words</small></label><textarea id="intentDetails" class="intent-input" maxlength="280" rows="2" placeholder="Example: Compare document intake workflows without exposing patient records."></textarea><div class="input-helper"><span>Keep this high level. Do not enter sensitive information.</span><span><span id="intentCount">0</span>/280</span></div></div>
+            <div class="choice-group"><div class="choice-label"><span>03 · Where would it run?</span><small>Infrastructure</small></div><div class="choice-options" role="group" aria-label="Infrastructure"><button type="button" class="choice-btn" data-group="runtime" data-value="local" aria-pressed="false">On-premises / local</button><button type="button" class="choice-btn" data-group="runtime" data-value="cloud" aria-pressed="true">Customer private cloud</button><button type="button" class="choice-btn" data-group="runtime" data-value="hybrid" aria-pressed="false">Approved hybrid</button></div></div>
+            <div class="choice-group"><div class="choice-label"><span>04 · What may connect?</span><small>Boundary policy</small></div><div class="choice-options" role="group" aria-label="Connectivity"><button type="button" class="choice-btn" data-group="network" data-value="offline" aria-pressed="false">No external egress target</button><button type="button" class="choice-btn" data-group="network" data-value="restricted" aria-pressed="true">Allowlisted connections</button><button type="button" class="choice-btn" data-group="network" data-value="connected" aria-pressed="false">Approved integrations</button></div></div>
+            <div class="choice-group"><div class="choice-label"><span>05 · Which intelligence?</span><small>Model sourcing</small></div><div class="choice-options" role="group" aria-label="Models"><button type="button" class="choice-btn" data-group="model" data-value="local" aria-pressed="true">Local LLM</button><button type="button" class="choice-btn" data-group="model" data-value="api" aria-pressed="false">Approved model API</button><button type="button" class="choice-btn" data-group="model" data-value="mixed" aria-pressed="false">Mix &amp; compare</button></div></div>
+            <div class="choice-group"><div class="choice-label"><span>06 · What data is in scope?</span><small>Authorization</small></div><div class="choice-options" role="group" aria-label="Data scope"><button type="button" class="choice-btn" data-group="data" data-value="synthetic" aria-pressed="true">Synthetic / test only</button><button type="button" class="choice-btn" data-group="data" data-value="approved" aria-pressed="false">Authorized organizational data</button></div></div>
+              <div class="choice-group"><div class="choice-label"><span>07 · Who should evaluate?</span><small>Assurance approach</small></div><div class="choice-options" role="group" aria-label="Qualification approach"><button type="button" class="choice-btn" data-group="evaluation" data-value="independent" aria-pressed="true">Independent evaluation</button><button type="button" class="choice-btn" data-group="evaluation" data-value="internal" aria-pressed="false">Internal review</button><button type="button" class="choice-btn" data-group="evaluation" data-value="both" aria-pressed="false">Internal + independent</button></div></div>
+          </div>
+          <aside class="summary-box" aria-live="polite">
+            <div class="summary-top"><span class="eyebrow">Intent made visible</span><span class="draft-tag">Draft · Not assessed</span></div>
+            <h3 id="summaryHeading">Private cloud Arena</h3><p id="summaryDesc">A proposed private experimentation environment using locally operated models and synthetic test data.</p>
+            <div class="summary-details"><div><span>Organization</span><strong id="summaryIndustry">Healthcare</strong></div><div><span>Objective</span><strong id="summaryGoal">AI-assisted workflow</strong></div>
+              <div><span>Runtime</span><strong id="summaryRuntime">Customer private cloud</strong></div>
+              <div><span>Connectivity</span><strong id="summaryNetwork">Allowlisted connections</strong></div>
+              <div><span>Model</span><strong id="summaryModel">Local LLM</strong></div>
+              <div><span>Data boundary</span><strong id="summaryData">Synthetic / test only</strong></div>
+              <div><span>Evaluation</span><strong id="summaryEvaluation">Independent evaluation</strong></div><div><span>Release authority</span><strong>Organization-defined human approver</strong></div>
+            </div>
+            <div class="interpret-block"><div class="interpret-label">INTERPRETED INTENT <span>Proposal, not fact</span></div><p id="summaryInterpretation">The organization seeks an approved private test environment.</p></div>
+            <div class="interpret-block"><div class="interpret-label">OPEN QUESTIONS <span id="questionCount">0 identified</span></div><ul id="questionPreview" class="question-preview"></ul></div>
+            <div class="control-note" id="configCaution">Design note: Network isolation, identity controls, security safeguards, and the actual runtime boundary require technical implementation and testing.</div>
+            <div class="brief-actions"><button type="button" class="cta cta-primary" id="downloadBrief">Download intent brief ↓</button><div class="brief-subactions"><button type="button" class="mini-btn" id="copyBlueprint">Copy brief</button><button type="button" class="mini-btn" id="downloadJson">Download JSON</button></div></div>
+            <details class="brief-preview" id="briefDetails"><summary>Inspect the full draft brief <span aria-hidden="true">↗</span></summary><pre id="fullBrief"></pre></details>
+            <div class="local-note">Generated locally in your browser. No submission, account creation, deployment, or compliance assessment.</div>
+          </aside>
+        </div>
+        <p class="mini-legal">Important: Selecting a control here does not activate one. Customer-specific risk assessment, architecture review, permissioning, legal review, and testing would be required before any real deployment. Generated notes distinguish visitor-selected inputs from provisional interpretations and unanswered questions. Air-gapped operation, sensitive-data handling, and model integrations are proposed configuration patterns, not verified current product features.</p>
+      </div>
+    </section>
+
+    <section class="section journey" id="journey">
+      <div class="wrap"><div class="section-title"><div class="eyebrow">How it could work</div><h2>A path from intent to evidence.</h2><p>The proposed Arena lifecycle makes testing and human acceptance part of creation, not an afterthought.</p></div>
+        <div class="journey-row"><div class="journey-step"><div class="step-num">PHASE 01</div><h3>Frame the intent</h3><p>Capture the outcome, constraints, stakeholders, policy boundary, and definition of success.</p></div><div class="journey-step"><div class="step-num">PHASE 02</div><h3>Materialize a candidate</h3><p>Use approved models and tools to produce a workflow, application, artifact, or decision-support candidate.</p></div><div class="journey-step"><div class="step-num">PHASE 03</div><h3>Challenge &amp; compare</h3><p>Run test cases, compare variants, inspect failure modes, and record evidence and exceptions.</p></div><div class="journey-step"><div class="step-num">PHASE 04</div><h3>Qualify or hold</h3><p>A designated human decides what to accept, revise, reject, or promote under separate controls.</p></div></div>
+        <div class="gate-message"><div class="gate-icon" aria-hidden="true">◇</div><div><strong>Capability does not equal authorization.</strong> The Arena may be able to run a model, read a dataset, or connect to a production system; those actions still require explicit permission within the customer's governance model.</div></div>
+      </div>
+    </section>
+
+    <section class="section challenge" id="walkthrough">
+      <div class="wrap">
+        <div class="section-title"><div class="eyebrow">Illustrative qualification walkthrough</div><h2>Don't just show the output.<br><span class="serif">Challenge the claim.</span></h2><p>Run a narrated, predetermined example of how a candidate might be evaluated. This is a simulated walkthrough—not a live model, test run, independent audit, or evidence of product performance.</p></div>
+        <div class="challenge-grid">
+          <div class="challenge-story"><div class="challenge-header"><span class="challenge-dot"></span><span>ARENA / ILLUSTRATIVE TEST SCENARIO</span><span class="draft-tag">Simulation</span></div>
+            <h3 id="walkTitle">A synthetic healthcare intake workflow</h3><p id="walkDesc">An illustrative workflow receives synthetic documents, returns a routing recommendation, and is checked against a prewritten test plan.</p>
+            <div class="challenge-controls"><button type="button" class="cta cta-primary" id="runExample">Run illustrative challenge <span class="arw">→</span></button><button type="button" class="cta cta-outline" id="resetExample">Reset walkthrough</button></div>
+            <p class="challenge-disclaimer">No external service is contacted. Outcomes are fixed demonstration examples, not observed test results.</p>
+          </div>
+          <div class="challenge-evidence">
+            <div class="evidence-top"><span>EVALUATION RECORD / DEMONSTRATION ONLY</span><b id="walkStatus">NOT RUN</b></div>
+            <div class="evidence-row"><span>Required-field behavior</span><strong id="resultBehavior" class="result-idle">Not run</strong></div>
+            <div class="evidence-row"><span>Source traceability</span><strong id="resultLineage" class="result-idle">Not run</strong></div>
+            <div class="evidence-row"><span>Edge-case handling</span><strong id="resultEdge" class="result-idle">Not run</strong></div>
+            <div class="evidence-row"><span>Human acceptance</span><strong id="resultHuman" class="result-idle">Not run</strong></div>
+            <div class="evidence-hold" id="walkDecision">Run the illustrative challenge to reveal a sample exception and decision gate.</div>
+            <details class="exception-detail" id="walkException" style="display:none"><summary>Why would the candidate be held?</summary><p id="walkExceptionText">An example exception is revealed after the walkthrough.</p></details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cases" id="use-cases">
+      <div class="wrap"><div class="section-title"><div class="eyebrow">Illustrative applications</div><h2>Different missions.<br>One adaptable approach.</h2><p>Use cases are examples of the intended flexibility, not customer deployments or validated industry solutions.</p></div>
+        <div class="case-area">
+          <div class="case-tabs" role="tablist" aria-label="Illustrative industries">
+            <button type="button" role="tab" class="case-tab" id="tab-health" aria-controls="caseBody" aria-selected="true" tabindex="0" data-case="health">Healthcare &amp; regulated data</button>
+            <button type="button" role="tab" class="case-tab" id="tab-nonprofit" aria-controls="caseBody" aria-selected="false" tabindex="-1" data-case="nonprofit">Nonprofit &amp; public benefit</button>
+            <button type="button" role="tab" class="case-tab" id="tab-enterprise" aria-controls="caseBody" aria-selected="false" tabindex="-1" data-case="enterprise">Enterprise IT &amp; product</button>
+          </div>
+          <article class="case-body" role="tabpanel" id="caseBody" aria-labelledby="tab-health" aria-live="polite"><div class="pill" id="casePill">SCENARIO 01 / REGULATED</div><h3 id="caseTitle">Evaluate clinical-adjacent AI workflows without rushing into production.</h3><p id="caseText">A healthcare innovation team could begin with synthetic documents in a private evaluation boundary, test model behavior and traceability, and review security and privacy requirements before considering any authorized PHI use.</p><ul id="caseBullets"><li>Choose infrastructure and models</li><li>Begin with non-PHI test cases</li><li>Capture results and exceptions</li><li>Require clinical, privacy, and security review</li></ul></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section nist" id="assurance">
+      <div class="wrap"><div class="section-title"><div class="eyebrow">Framework-informed governance</div><h2>NIST-informed by design.<br><span class="serif">Never certification by implication.</span></h2><p>NIST's voluntary AI Risk Management Framework uses four functions. The proposed Arena could help organizations document activities and evidence relevant to those functions, using organization-selected requirements and assessment methods.</p></div>
+        <div class="nist-grid"><div class="nist-card"><div class="code">01 / GV</div><h3>GOVERN</h3><p>Define roles, risk appetite, acceptable use, oversight, and approval authority.</p><details class="nist-detail"><summary>Illustrative evidence ↗</summary><p>Named approver, permitted data sources, model-use policy, owner of the risk register, and recorded exceptions.</p></details></div><div class="nist-card"><div class="code">02 / MP</div><h3>MAP</h3><p>Describe use cases, context, stakeholders, dependencies, and potential impacts.</p><details class="nist-detail"><summary>Illustrative evidence ↗</summary><p>Use-case statement, affected stakeholders, environment boundary, known assumptions, and potential harms.</p></details></div><div class="nist-card"><div class="code">03 / MS</div><h3>MEASURE</h3><p>Specify evaluations, thresholds, tests, and evidence of system behavior.</p><details class="nist-detail"><summary>Illustrative evidence ↗</summary><p>Test plan, sample data description, result provenance, evaluation thresholds, and independently reproducible checks.</p></details></div><div class="nist-card"><div class="code">04 / MG</div><h3>MANAGE</h3><p>Prioritize findings, track mitigation, approve changes, and monitor residual risks.</p><details class="nist-detail"><summary>Illustrative evidence ↗</summary><p>Issues and mitigations, hold/release decision record, residual-risk ownership, and post-deployment monitoring plan.</p></details></div></div>
+        <div class="nist-statement"><strong>Important qualification:</strong> NIST does not certify AI RMF or CSF implementations, endorse commercial AI solutions, or validate the product described here. “NIST-informed” means an intended design and mapping approach—not a claim of compliance, independent assurance, government approval, or completed control implementation. Actual assurance requires evidence and an assessment against the applicable requirements.</div>
+        <div class="nist-sources"><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">NIST AI RMF 1.0 ↗</a><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence" target="_blank" rel="noopener noreferrer">NIST Generative AI Profile ↗</a><a href="https://www.nist.gov/cyberframework/faqs" target="_blank" rel="noopener noreferrer">NIST CSF certification FAQ ↗</a><a href="https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html" target="_blank" rel="noopener noreferrer">HHS HIPAA cloud guidance ↗</a></div>
+      </div>
+    </section>
+
+    <section class="section research" id="research">
+      <div class="wrap research-grid">
+        <div class="research-cover" aria-label="Proposed enterprise research white paper cover">
+          <div class="cover-top"><span class="cover-mark"><img src="https://jcholman.github.io/proam-labs-demos/showcase/assets/proam-logo.png" alt="" loading="lazy"></span><span>PROAM LABS<br>ENTERPRISE RESEARCH SERIES</span></div>
+          <div class="cover-main"><span class="cover-volume">CONCEPT PAPER / PROPOSED</span><h3>From AI Generation to <em>Governed Qualification.</em></h3><p>Why organizations need portable, independent AI test environments.</p></div>
+          <div class="cover-footer"><span>GENESIS ENTERPRISE ARENA</span><span>DECEMBER 2026 / OUTLINE</span></div>
+        </div>
+        <div class="research-content"><div class="eyebrow">Research before the pitch</div><h2>Understand the operating model<br><span class="serif">before you adopt it.</span></h2><p class="lead muted">A proposed executive white paper connects the emerging product concept to practical governance, organization-owned boundaries, independent evaluation, and responsible adoption.</p>
+          <details class="research-preview" id="whitepaperPreview"><summary>Read the executive preview <span>+</span></summary><div class="preview-copy"><p><strong>The central question:</strong> As generative AI increases the volume of candidate applications, workflows, and decisions, how can organizations preserve control over evaluation and acceptance?</p><p><strong>The proposed approach:</strong> Separate creation from qualification. Define the execution boundary, preserve traceable requirements and evidence, compare candidates under explicit tests, and retain human authority over change and release.</p><p><strong>Enterprise implications:</strong> Model portability alone does not create data isolation, legal compliance, trusted evidence, or independent review. Each requires separate design, implementation, verification, and governance.</p><p><strong>Research status:</strong> This is an editorial preview of a planned paper, not an existing downloadable publication.</p></div></details>
+          <div class="research-actions"><a href="#configure" class="cta cta-outline">Create your draft brief ↗</a><button type="button" id="prepareWhitepaperRequest" class="cta cta-ink">Prepare a white-paper request ↗</button></div>
+          <div class="research-fine">No gated download is available yet. The request button copies a sample note locally; it does not register, subscribe, or transmit any details. Any future opt-in form should separate research access from marketing consent.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap"><div class="section-title"><div class="eyebrow">Product + service possibilities</div><h2>Adopt the approach.<br>Choose the depth of support.</h2><p>Each organization could elect the amount of architecture, implementation, qualification, and continuing assistance it needs. These are proposed engagement pathways for exploration—not currently contracted or guaranteed services.</p></div>
+        <div class="service-grid"><div class="service"><div class="service-num">01</div><div><h3>Discovery &amp; governance blueprint</h3><p>Identify candidate use cases, security boundaries, deployment requirements, policy ownership, acceptance measures, and pilot constraints.</p></div></div><div class="service"><div class="service-num">02</div><div><h3>Private Arena design &amp; integration</h3><p>Plan customer-controlled hosting, model adapters, identity, data controls, network access, and authorized integrations.</p></div></div><div class="service"><div class="service-num">03</div><div><h3>Qualification &amp; independent evaluation</h3><p>Define test scenarios, challenge workflows, prepare evidence packages, manage findings, and establish human review gates.</p></div></div><div class="service"><div class="service-num">04</div><div><h3>Continuity &amp; enablement</h3><p>Design operating playbooks, preserve reusable lessons, develop training, and clarify what can change without additional authorization.</p></div></div></div>
+        <div class="ownership"><div><strong>Customer-controlled does not require vendor lock-in.</strong><p>Deployment, data retention, model selection, integration permissions, and operational stewardship should be governed by customer choices and negotiated terms. Software IP ownership and licensing are separate contractual questions—not automatically transferred by customer-controlled hosting.</p></div><a href="#conversation" class="cta cta-outline">Explore an engagement <svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></div>
+      </div>
+    </section>
+
+    <section class="closing" id="conversation"><div class="wrap closing-inner"><div><div class="eyebrow" style="color:var(--mint)">A different way of seeing AI adoption</div><h2>Start with an experiment.<br><span class="serif">Keep the authority.</span></h2><p>What would your organization build, test, and confidently approve if you could define the AI environment on your own terms?</p></div><div class="closing-actions"><a class="cta cta-primary" href="#configure">Create your intent brief <svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="cta cta-ghost" href="https://proamlabs.org/" target="_blank" rel="noopener noreferrer">Explore proAM Labs <svg class="lucide " xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a><a class="closing-text-link" href="#research">Read the research preview ↓</a></div></div></section>
+  </main>
+  <footer class="footer"><div class="wrap"><div class="footer-main"><div><h4>proAM Labs · Genesis Enterprise Arena</h4><p>Interactive concept brochure v0.3 · December 9, 2026 · UNDER REVIEW. Prepared as an enterprise product vision for discussion, architecture discovery, and prospective pilot planning. No production deployment, certification, regulatory clearance, commercial availability, or third-party validation is asserted. The Arena walkthrough and configuration are simulations only. Generated briefs are local illustrative drafts, not evaluated systems or accepted requirements.</p><p>Genesis motto: <em>Start anywhere. Become anything. Come back anytime.</em></p></div><div><h4>Assurance &amp; responsible claims</h4><ul><li>NIST guidance is voluntary, and NIST does not certify the described AI framework implementation.</li><li>HIPAA applicability, permissible PHI handling, safeguards, and business associate agreements depend on deployment facts and participating parties.</li><li>Technical isolation must be implemented, tested, and independently verified; interface separation alone is insufficient.</li></ul></div></div><div class="footer-bottom"><span>© 2026 proAM Labs · Concept material; all rights reserved.</span><span>Human authority preserved · Organization-controlled by design</span></div></div></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    (function(){
+      'use strict';
+      const $=id=>document.getElementById(id);
+      const nav=$('siteNav'),menu=$('menuToggle');
+      menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.querySelector('.menu-word').textContent=open?'Close':'Menu'});
+      nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.querySelector('.menu-word').textContent='Menu'}));
+
+      // No persistence, analytics, network requests or contact submission in this demo.
+      const DEFAULT={industry:'health',goal:'workflow',runtime:'cloud',network:'restricted',model:'local',data:'synthetic',evaluation:'independent',detail:''};
+      const state={...DEFAULT};
+      const labels={
+        industry:{health:'Healthcare',nonprofit:'Nonprofit / public benefit',enterprise:'Enterprise IT',other:'Other / exploring'},
+        goal:{workflow:'AI-assisted workflow',website:'Website / application',agent:'Agent / assistant'},
+        runtime:{local:'On-premises / local',cloud:'Customer private cloud',hybrid:'Approved hybrid'},
+        network:{offline:'No external egress target',restricted:'Allowlisted connections',connected:'Approved integrations'},
+        model:{local:'Local LLM',api:'Approved model API',mixed:'Mix & compare'},
+        data:{synthetic:'Synthetic / test only',approved:'Authorized organizational data'},
+        evaluation:{independent:'Independent evaluation',internal:'Internal review',both:'Internal + independent'}
+      };
+      const relevant={
+        health:{priority:'healthcare innovation and responsible handling of sensitive workflows',question:'Will any protected health information (PHI) be involved later, and who will complete the applicable HIPAA and security review?'},
+        nonprofit:{priority:'mission outcomes, community safeguards, and cost-aware adoption',question:'Which populations, services, and resource constraints define success and acceptable error?'},
+        enterprise:{priority:'enterprise release governance, operational reliability, and system integration',question:'Who owns change approval and what enterprise security or SDLC controls must apply?'},
+        other:{priority:'a defined organizational use case and its operating requirements',question:'Which business domain, users and decision owners are in scope?'}
+      };
+      const archLayers={
+        genesis:['Genesis Workbench','The visitor begins with an objective and can inspect context, alternative approaches, and intended outcomes. A visual clean room is not a technical security boundary.'],
+        athena:['Athena + policy / authorization','The proposed intent-aware assistant would help identify requests and required permissions. Decisions about access, operations and release stay with named organizational authorities.'],
+        arena:['Enterprise Arena execution boundary','Actual isolation would depend on hosting, identity, networking, storage, secrets, model endpoints, and evidence handling—each independently implemented and checked.'],
+        human:['Human qualification + release','Testing and AI suggestions can inform a decision, but no candidate is promoted simply because the environment can produce or test it. An authorized human decides.']
+      };
+      document.querySelectorAll('.arch-layer').forEach(btn=>btn.addEventListener('click',()=>{
+        document.querySelectorAll('.arch-layer').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)));
+        const [title,desc]=archLayers[btn.dataset.layer];const box=$('layerDetail');box.replaceChildren();const b=document.createElement('b');b.textContent=title;const p=document.createElement('p');p.textContent=desc;box.append(b,p);
+      }));
+
+      function designQuestions(){
+        const q=[relevant[state.industry].question];
+        q.push('Who is authorized to approve experiments, access and release—and where will those decisions be recorded?');
+        if(state.model!=='local' && state.network==='offline')q.push('External model API selected with a no-egress target. Will the model be changed to local or will a separately approved connection be designed?');
+        if(state.runtime==='hybrid')q.push('Which workloads, identities and data flows are permitted to cross the hybrid trust boundaries?');
+        if(state.network==='connected')q.push('Which integrations, identities, outbound destinations, credentials and permissions are individually authorized?');
+        if(state.network==='restricted')q.push('What explicit allowlist, monitoring and network-verification process would enforce permitted connections?');
+        if(state.network==='offline')q.push('How will the no-egress boundary be technically enforced and independently verified?');
+        if(state.data==='approved')q.push('What classification, retention, lawful use, access controls and any sector-specific agreements apply to organizational data?');
+        if(state.model==='mixed')q.push('How will evaluations remain comparable across multiple approved model providers and configurations?');
+        if(state.evaluation==='independent'||state.evaluation==='both')q.push('Who qualifies as an independent reviewer, and what evidence and authority will they receive?');
+        if(state.evaluation==='internal')q.push('What reviewer separation, peer checks or independent validation would be necessary for high-risk uses?');
+        q.push('Which use-case-specific test criteria and acceptance thresholds will define a qualified result?');
+        return q;
+      }
+      function interpretedIntent(){
+        const start=state.industry==='other'?'An organization':`A ${state.industry==='health'?'healthcare':state.industry==='nonprofit'?'nonprofit':'enterprise IT'} organization`;
+        const mod=state.model==='local'?'locally operated LLMs':state.model==='api'?'approved model APIs':'a comparison of approved model options';
+        const end=state.evaluation==='independent'?'independent evaluation':state.evaluation==='internal'?'internal evaluation':'internal and independent evaluation';
+        return `${start} is exploring ${labels.goal[state.goal]} testing within ${labels.runtime[state.runtime].toLowerCase()}, using ${mod} and ${state.data==='synthetic'?'synthetic test data':'authorized organizational data'}, with ${end} before any separately authorized release.`;
+      }
+      function compatibilityNote(){
+        if(state.network==='offline' && state.model!=='local')return 'DESIGN CONFLICT: External model APIs generally need a network path. Reconcile the model choice and no-egress boundary before planning an implementation.';
+        if(state.network==='offline' && state.runtime==='hybrid')return 'BOUNDARY REVIEW: Hybrid hosting with a no-egress target requires precise separation of zones and permitted cross-boundary operations.';
+        if(state.data==='approved')return 'DATA REVIEW: Approval of a dataset does not establish suitability for regulated or sensitive use. Classifications, lawful use, safeguards and agreements remain open.';
+        if(state.network==='connected')return 'INTEGRATION REVIEW: Any connected endpoint requires explicit authorization, least privilege and verified data-flow controls.';
+        if(state.network==='offline')return 'ISOLATION TARGET: A no-egress preference is not actual isolation. Network controls and independent tests must verify it.';
+        return 'DESIGN REVIEW: Identity, authorization, model controls, data handling and network policies remain to be implemented and verified.';
+      }
+      function renderConfig(){
+        const val=(g)=>labels[g][state[g]];
+        for(const g of ['industry','goal','runtime','network','model','data','evaluation']){
+          const el=$('summary'+g.charAt(0).toUpperCase()+g.slice(1));if(el)el.textContent=val(g);
+        }
+        $('summaryHeading').textContent=state.runtime==='local'?'Locally controlled Arena':state.runtime==='cloud'?'Private cloud Arena':'Hybrid enterprise Arena';
+        $('summaryDesc').textContent='An illustrative '+val('goal').toLowerCase()+' evaluation profile with customer-defined boundaries and explicit human acceptance.';
+        $('summaryInterpretation').textContent=interpretedIntent();
+        $('configCaution').textContent=compatibilityNote();
+        const qs=designQuestions();$('questionCount').textContent=qs.length+' to resolve';
+        $('questionPreview').replaceChildren(...qs.slice(0,3).map(q=>{const li=document.createElement('li');li.textContent=q;return li}));
+        $('intentTrail').replaceChildren(...['industry','runtime','model','data','evaluation'].map(g=>{const span=document.createElement('span');span.className='trail-chip';span.textContent=val(g);return span}));
+        $('intentCount').textContent=state.detail.length;
+        $('fullBrief').textContent=buildMarkdown();
+        const input=$('intentDetails');if(input.value!==state.detail)input.value=state.detail;
+        document.querySelectorAll('.choice-btn').forEach(b=>b.setAttribute('aria-pressed',String(state[b.dataset.group]===b.dataset.value)));
+        setCase(state.industry==='health'?'health':state.industry==='nonprofit'?'nonprofit':'enterprise');
+        setWalkScenario(true);
+      }
+      document.querySelectorAll('.choice-btn').forEach(btn=>btn.addEventListener('click',()=>{state[btn.dataset.group]=btn.dataset.value;renderConfig()}));
+      $('intentDetails').addEventListener('input',e=>{state.detail=e.target.value.slice(0,280);renderConfig()});
+      $('loadHealthcare').addEventListener('click',()=>{Object.assign(state,DEFAULT);renderConfig();showToast('Illustrative healthcare intent loaded')});
+
+      function briefObject(){
+        const iso=new Date().toISOString();
+        return {
+          schema:'proam.genesis.intent_brief.concept.v0.3',created_at:iso,record_type:'DRAFT_EXPLORATION_NOT_ACCEPTED',product:'Genesis Enterprise Arena',
+          observed_visitor_choices:{industry:labels.industry[state.industry],candidate:labels.goal[state.goal],infrastructure:labels.runtime[state.runtime],connectivity:labels.network[state.network],model_strategy:labels.model[state.model],data_scope:labels.data[state.data],evaluation_preference:labels.evaluation[state.evaluation],visitor_outcome_note:state.detail||null},
+          proposed_interpretation:{text:interpretedIntent(),confidence:'Not assessed — interpretation requires visitor validation',domain_priority:relevant[state.industry].priority},
+          proposed_evaluation_plan:['Record test criteria and responsible reviewer before execution','Use permitted synthetic or approved test data with documented provenance','Compare candidate behavior against explicit acceptance thresholds','Preserve failures, alternative explanations and reviewer decisions','HOLD pending separately documented human release authorization'],
+          open_questions:designQuestions(),design_caution:compatibilityNote(),
+          nist_ai_rmf_mapping:{GOVERN:'Assign policy ownership, risk boundaries and human approval authority',MAP:'Record use case, stakeholders, assumptions and potential effects',MEASURE:'Design tests, reproducible measures, review evidence and outcomes',MANAGE:'Document findings, mitigations, holds, acceptance and monitoring'},
+          status:{environment_provisioned:false,live_model_executed:false,independent_evaluation_performed:false,compliance_assessed:false,production_release_authorized:false},
+          notices:['Illustrative concept only. These are visitor selections, not verified requirements.','No NIST certification, HIPAA compliance, security assurances or production readiness claimed.','No inputs are transmitted or stored by this standalone page. A downloaded file remains under the visitor’s control.']
+        };
+      }
+      function buildMarkdown(){
+        const b=briefObject();const c=b.observed_visitor_choices;
+        const lines=['# Genesis Enterprise Arena','## Organizational Intent & Qualification Brief · v0.3','','**Status:** DRAFT / NOT ASSESSED · Concept demonstration','**Created:** '+b.created_at,'',
+          '### 1. Observed visitor selections (not verified requirements)',...Object.entries(c).map(([k,v])=>'- '+k.replaceAll('_',' ')+': '+(v||'Not provided')),
+          '','### 2. Proposed interpretation (requires confirmation)',b.proposed_interpretation.text,'','Domain emphasis: '+b.proposed_interpretation.domain_priority,
+          '','### 3. Suggested evaluation sequence',...b.proposed_evaluation_plan.map((x,i)=>(i+1)+'. '+x),
+          '','### 4. Open questions',...b.open_questions.map(x=>'- '+x),
+          '','### 5. Preliminary NIST AI RMF mapping — NOT an assessment',...Object.entries(b.nist_ai_rmf_mapping).map(([k,v])=>'- '+k+': '+v),
+          '','### 6. Design caution',b.design_caution,
+          '','### 7. Qualification status','- Environment provisioned: NO','- Live model evaluated: NO','- Independent review performed: NO','- Compliance assessed: NO','- Production release authorized: NO',
+          '','### 8. Provenance and limitations',...b.notices.map(x=>'- '+x),'','Reference: https://www.nist.gov/itl/ai-risk-management-framework'];
+        return lines.join('\n');
+      }
+      let toastTimeout;
+      function showToast(message){const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>t.classList.remove('show'),2700)}
+      function fallbackCopy(txt){const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.focus();ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok;}
+      async function copyText(txt,label){try{if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(txt);showToast(label+' copied');return}}catch(e){}if(fallbackCopy(txt))showToast(label+' copied');else showToast('Clipboard unavailable; inspect or download the draft instead');}
+      function downloadFile(filename,mime,txt){const blob=new Blob([txt],{type:mime});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);showToast('Draft file created locally');}
+      $('copyBlueprint').addEventListener('click',()=>copyText(buildMarkdown(),'Intent brief'));
+      $('downloadBrief').addEventListener('click',()=>downloadFile('genesis_enterprise_intent_brief_v0.3.md','text/markdown;charset=utf-8',buildMarkdown()));
+      $('downloadJson').addEventListener('click',()=>downloadFile('genesis_enterprise_intent_brief_v0.3.json','application/json;charset=utf-8',JSON.stringify(briefObject(),null,2)));
+      $('prepareWhitepaperRequest').addEventListener('click',()=>copyText('I would like to learn more about the proposed proAM Labs white paper “From AI Generation to Governed Qualification” and Genesis Enterprise Arena. Please share publication updates if and when available. I understand this is a request template, not a subscription or submission.','White-paper request'));
+
+      const cases={
+        health:{pill:'SCENARIO 01 / REGULATED',title:'Evaluate clinical-adjacent AI workflows without rushing into production.',text:'A healthcare innovation team could begin with synthetic documents in a private evaluation boundary, test model behavior and traceability, and review security and privacy requirements before considering any authorized PHI use.',bullets:['Choose infrastructure and models','Begin with non-PHI test cases','Capture results and exceptions','Require clinical, privacy, and security review']},
+        nonprofit:{pill:'SCENARIO 02 / PUBLIC BENEFIT',title:'Give a community organization its own AI proving ground.',text:'A nonprofit could prototype intake assistance, service navigation, website updates, or knowledge workflows using approved materials while retaining control over costs, review criteria, and whether anything is published.',bullets:['Start with a small mission-driven pilot','Operate within available budgets','Compare solutions before adoption','Keep human program review at the center']},
+        enterprise:{pill:'SCENARIO 03 / ENTERPRISE IT',title:'Challenge generated applications before they reach the business.',text:'An IT or product organization could run parallel website and workflow candidates through an isolated evaluation harness, test functional and security requirements, compare results, and retain evidence before initiating the normal change-release process.',bullets:['Test multiple model-generated versions','Apply use-case-specific acceptance tests','Preserve defects and decision history','Promote only through existing release controls']}
+      };
+      const tabs=[...document.querySelectorAll('.case-tab')];
+      function setCase(key){const data=cases[key];if(!data)return;tabs.forEach(b=>{const active=b.dataset.case===key;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1});$('caseBody').setAttribute('aria-labelledby','tab-'+key);$('casePill').textContent=data.pill;$('caseTitle').textContent=data.title;$('caseText').textContent=data.text;$('caseBullets').replaceChildren(...data.bullets.map(text=>{const li=document.createElement('li');li.textContent=text;return li}));}
+      tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>setCase(tab.dataset.case));tab.addEventListener('keydown',e=>{if(!['ArrowRight','ArrowDown','ArrowLeft','ArrowUp','Home','End'].includes(e.key))return;e.preventDefault();const j=e.key==='Home'?0:e.key==='End'?tabs.length-1:(i+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+tabs.length)%tabs.length;setCase(tabs[j].dataset.case);tabs[j].focus()})});
+      function setWalkScenario(reset){
+        const mapping={health:['A synthetic healthcare intake workflow','A fictional intake workflow receives synthetic documents, produces a routing recommendation, and is assessed against a predetermined test plan.'],nonprofit:['A synthetic resource referral assistant','A fictional resource navigator selects program options from a sample catalog. The test checks missing evidence and ambiguous eligibility.'],enterprise:['An AI-generated enterprise workflow','A fictional AI-assisted workflow handles sample business requests. The test checks required fields, provenance, and an adversarial edge case.']};
+        const p=mapping[state.industry==='nonprofit'?'nonprofit':state.industry==='health'?'health':'enterprise'];$('walkTitle').textContent=p[0];$('walkDesc').textContent=p[1];if(reset)resetWalk();
+      }
+      function resetWalk(){
+        $('walkStatus').textContent='NOT RUN';for(const id of ['resultBehavior','resultLineage','resultEdge','resultHuman']){const el=$(id);el.textContent='Not run';el.className='result-idle'}
+        $('walkDecision').textContent='Run the illustrative challenge to reveal a sample exception and decision gate.';
+        $('walkException').open=false;$('walkException').style.display='none';$('runExample').disabled=false;
+      }
+      $('runExample').addEventListener('click',()=>{
+        $('walkStatus').textContent='HELD · SAMPLE';
+        const values=[['resultBehavior','PASS','result-pass'],['resultLineage','PASS','result-pass'],['resultEdge','REVIEW','result-review'],['resultHuman','PENDING','result-review']];
+        for(const [id,txt,cls] of values){$(id).textContent=txt;$(id).className=cls;}
+        $('walkDecision').textContent='Sample decision: HOLD. An ambiguous input causes an unsupported recommendation. The candidate needs remediation, re-testing and a separately authorized human acceptance decision.';
+        $('walkExceptionText').textContent='The predetermined example deliberately includes an ambiguous or missing source value. Even though two checks pass, the unresolved edge case prevents qualification. A reviewer would request a reproducible test, source evidence, an updated candidate, and a fresh review. This is not a real execution result.';
+        $('walkException').style.display='block';$('runExample').disabled=true;showToast('Illustrative challenge revealed — status HOLD');
+      });
+      $('resetExample').addEventListener('click',resetWalk);
+      renderConfig();
+    })();
+  </script>
+</body>
+</html>
