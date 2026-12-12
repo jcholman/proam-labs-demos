@@ -46,3 +46,11 @@ The runtime blocked direct localhost/file/Internet navigation in headless Chromi
 - [ ] Existing `genesis/`, `continuity-search-v0-1/`, Main, staging and production behavior are unchanged.
 
 **Authority:** Draft PR review only. No merge, domain deployment, invitations, onboarding, or data processing authorization is implied.
+
+## iPhone file-preview limitation (observed December 12, 2026)
+
+A user opened the `index.html` attachment inside the ChatGPT iOS file viewer. The opening screen rendered, but tapping the choice cards only applied their CSS highlight, with no navigation. A controlled Chromium comparison reproduced the difference: with JavaScript enabled, `chooseTalent` opens `discover`; with JavaScript disabled, the click leaves `landing` visible.
+
+This confirms that **the interactive experience depends on JavaScript**, and the downloaded-file viewer is not a validated runtime. The page now includes a runtime-initialization warning that remains visible when scripts do not execute and disappears when initialization finishes.
+
+**Do not treat an HTML attachment preview as a functional test.** For live iPhone navigation, use an explicitly authorized, isolated same-origin browser-hosted test preview; independently test the real Genesis arrival before accepting a deployment. No production or staging deployment is authorized by this observation.
