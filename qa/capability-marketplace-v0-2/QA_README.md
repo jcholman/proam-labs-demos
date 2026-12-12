@@ -38,3 +38,14 @@ Local Chromium HTML review at 1440×900, 390×844 and 844×390 confirmed scripte
 The QA route is additive to `jcholman/proam-labs-demos` main GitHub Pages and therefore publicly reachable once the Pages deployment completes. Accepted `genesis/`, `continuity-search-v0-1/`, other demo pages, staging site and production website remain unchanged.
 
 **Decision gate after iPhone review:** ACT (revise), HOLD (needs qualification), or ACCEPT QA experience only. Production release requires new explicit human authorization.
+
+## Hosted QA validation receipt — December 12, 2026
+
+- **GitHub Pages:** action run [49014525475](https://github.com/jcholman/proam-labs-demos/actions/runs/49014525475) completed successfully for commit `3958855322ac94b1911919e19338a73a8db6896d`. Public QA URL content independently fetched and verified.
+- **Live browser navigation test:** [run 14488bbb](https://agent.tinyfish.ai/runs/14488bbb-779d-45f3-91c4-110e2e46b88d), completed. Talent → Knowledge work → Discover → Recognition → bilateral simulated acceptance → marketplace Genesis-style context → `Review handoff in Genesis` → the accepted `/proam-labs-demos/genesis/` arrival preview.
+- **Bilateral gate:** disabled with neither checkbox; still disabled with only talent acceptance; enabled only after both fictional perspectives accepted.
+- **Actual same-origin handoff:** Genesis displayed `Bring your thought into Genesis?` with `SYNTHETIC REVIEW CONTEXT — NOT VERIFIED`, the `Reporting confidence and data quality` thread, fictional talent/organization identities, and explicit review-before-placement controls (`New canvas` / `Use current canvas` / `Not now`).
+- **Preservation boundary:** test stopped at arrival review. No placement, canvas save, or production changes occurred.
+- **Still pending:** a real iPhone Safari/Chrome UX assessment, VoiceOver/accessibility and any authenticated multi-user functionality. The automated browser test does not substitute for real iOS QA or ratify the marketplace.
+
+**Disposition:** Browser-hosted QA preview OPEN for human review. No production release or live marketplace authorization.
