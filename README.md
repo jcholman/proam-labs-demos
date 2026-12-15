@@ -20,6 +20,14 @@ Interactive product and architecture demos from proAM Labs.
 
 **EDITORIAL REVIEW ONLY.** Responsive, self-contained candidate with the original chapter artwork. The public Signal Before Action carousel and showcase remain unchanged. The existing “Join the Moment” link is exploratory navigation, not a subscription, enrollment or lead-capture workflow. The engagement funnel and consent-based CTA destinations require separate review and Alpha acceptance before showcase promotion.
 
+## QA PREVIEW · Join the Moment v0.1 — Intent to Outcome
+
+[**Open Join the Moment · Interactive Engagement Experience**](https://jcholman.github.io/proam-labs-demos/qa/join-the-moment-v0-1/) · [**Companion: Signal Before Action editorial candidate**](https://jcholman.github.io/proam-labs-demos/qa/signal-before-action-v0-1/)
+
+Explore the progression **Chaos → Genesis → Metanoia → Alpha → Purposeful Order**. Choose visitor interests, optionally describe an intended outcome, explore relevant existing demos and resources, and copy or download a personal orientation. **Fit for Purpose** is the design philosophy; **Better Understanding → Better Decisions → Better Outcomes** supports the Alpha's own higher purpose.
+
+**QA ONLY · NO REGISTRATION OR CAPTURE.** Day/night view, browser-page-local selections, explicit outbound links and user-initiated email. No automatic submission, analytics, lead capture, live AI, or production enrollment. Public carousel, original editorial candidate, showcase, and accepted Genesis releases remain unchanged. Future CTA integration, consent-based opt-in, and follow-up require separate review and Alpha acceptance.
+
 ## QA PREVIEW · Capability Marketplace v0.2 — From Discovery to Genesis
 
 [**Explore Capability Marketplace · Interactive QA Preview**](https://jcholman.github.io/proam-labs-demos/qa/capability-marketplace-v0-2/) — Follow three possible work pathways—front-line, knowledge work, and fractional consulting—from discovering an opportunity through a proposed connection, mutual agreement, and an explicitly reviewed handoff into the Genesis Workbench. **Synthetic, browser-local demonstration only:** no live matching, real contracts, or production marketplace.
