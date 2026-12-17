@@ -8,6 +8,10 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## QA PREVIEW · Genesis Operational Canvas v0.1
+
+[**Open Operational Canvas · Architect / Experimenter / Explorer**](https://jcholman.github.io/proam-labs-demos/qa/operational-canvas-v0-1/) — A read-only governed replay observatory with four architecture diagrams, M1–M5 milestone orientation, interactive principle-to-evidence traceability (NIST AI RMF, NIST SP 800-207, NIST SP 800-53 and ISO/IEC 42001), and a reference publication folder pattern on Experimenter. **Illustrative public snapshot only.** Open a separately authorized local JSON snapshot to inspect actual evidence in memory; no upload, storage, external worker connection, certification claim or production promotion. Existing Genesis v0.4.6 remains unchanged.
+
 ## FEATURED · Genesis v0.4.6 — Current Accepted Workbench
 
 [**Open Genesis v0.4.6 — Explorer / Experimenter / Architect**](https://jcholman.github.io/proam-labs-demos/genesis/) · [**v0.4.6 Review Archive**](https://jcholman.github.io/proam-labs-demos/genesis-v0-4-6-preview/) · [**Release requirement #68**](https://github.com/jcholman/proam-labs-demos/issues/68)
