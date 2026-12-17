@@ -1,4 +1,4 @@
-/* Stay Tuned v0.3 + Continuous Listening v0.1 — seven channels, Descript-hosted audio. */
+/* Stay Tuned v0.3 + Continuous Listening v0.1 — data-driven channels, Descript-hosted audio. */
 (() => {
   'use strict';
   const root = document.getElementById('stay-tuned');
@@ -25,14 +25,19 @@
      embed:'https://share.descript.com/embed/AhV3svZ7pmH', share:'https://share.descript.com/view/AhV3svZ7pmH'},
     {position:120, code:'07', label:'LLM Continuity', title:'Designing LLM Continuity',
      note:'An exploration of preserving context, understanding, and continuity across AI conversations and working sessions.', duration:'1:03:40',
-     embed:'https://share.descript.com/embed/7Q6M0Dm6vni', share:'https://share.descript.com/view/7Q6M0Dm6vni'}
+     embed:'https://share.descript.com/embed/7Q6M0Dm6vni', share:'https://share.descript.com/view/7Q6M0Dm6vni'},
+    {position:140, code:'08', label:'Building in the Dark', title:'Building Products in the Dark',
+     note:'A reflection on building capability behind the scenes, professional identity, and the transition from preparation to public execution.', duration:'21:55',
+     embed:'https://share.descript.com/embed/YaDMOpAiPIa', share:'https://share.descript.com/view/YaDMOpAiPIa'}
   ];
   const el = id => document.getElementById(id);
   const dial = el('tuner-dial'), listen = el('tuner-listen'), player = el('tuner-player');
   const frame = el('tuner-frame'), close = el('tuner-close'), name = el('tuner-player-name');
   const direct = el('tuner-direct'), duration = el('tuner-duration'), sound = el('tuner-sound');
   const stations = el('tuner-stations');
-  for (let i = 0; i <= 48; i++) el('tuner-ticks').append(document.createElement('span'));
+  dial.max = String(channels[channels.length - 1].position);
+  stations.style.setProperty('--station-count', String(channels.length));
+  for (let i = 0; i <= (channels.length - 1) * 8; i++) el('tuner-ticks').append(document.createElement('span'));
   channels.forEach((channel,index) => {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'tuner-station';
