@@ -1,4 +1,4 @@
-/* Stay Tuned v0.3 + Continuous Listening v0.1 — six channels, Descript-hosted audio. */
+/* Stay Tuned v0.3 + Continuous Listening v0.1 — seven channels, Descript-hosted audio. */
 (() => {
   'use strict';
   const root = document.getElementById('stay-tuned');
@@ -22,14 +22,17 @@
      embed:'https://share.descript.com/embed/v12NJ2d0Wqs', share:'https://share.descript.com/view/v12NJ2d0Wqs'},
     {position:100, code:'06', label:'Agent Trust', title:'Fixing AI Bottlenecks with Agent Trust Architecture',
      note:'Truth, Trust, Practice, and knowing when a system should hold.', duration:'45:20',
-     embed:'https://share.descript.com/embed/AhV3svZ7pmH', share:'https://share.descript.com/view/AhV3svZ7pmH'}
+     embed:'https://share.descript.com/embed/AhV3svZ7pmH', share:'https://share.descript.com/view/AhV3svZ7pmH'},
+    {position:120, code:'07', label:'LLM Continuity', title:'Designing LLM Continuity',
+     note:'An exploration of preserving context, understanding, and continuity across AI conversations and working sessions.', duration:'1:03:40',
+     embed:'https://share.descript.com/embed/7Q6M0Dm6vni', share:'https://share.descript.com/view/7Q6M0Dm6vni'}
   ];
   const el = id => document.getElementById(id);
   const dial = el('tuner-dial'), listen = el('tuner-listen'), player = el('tuner-player');
   const frame = el('tuner-frame'), close = el('tuner-close'), name = el('tuner-player-name');
   const direct = el('tuner-direct'), duration = el('tuner-duration'), sound = el('tuner-sound');
   const stations = el('tuner-stations');
-  for (let i = 0; i <= 40; i++) el('tuner-ticks').append(document.createElement('span'));
+  for (let i = 0; i <= 48; i++) el('tuner-ticks').append(document.createElement('span'));
   channels.forEach((channel,index) => {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'tuner-station';
