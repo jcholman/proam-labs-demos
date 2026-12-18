@@ -8,6 +8,18 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## ORGANIZATIONAL WORKBENCH · proAM Labs Organization Genesis Workbench v0.2
+
+[**Open Organization Genesis Workbench — v0.2 · Genesis v0.4.6 baseline**](https://jcholman.github.io/proam-labs-demos/qa/organization-genesis-workbench-v0-2/)
+
+One Genesis Workbench, multiple purposeful Canvases. Built for the actual day-to-day needs of proAM Labs as a small startup, this organizational instance retains the native Genesis dock, editable Context Cubes, focus, zoom, layout controls, Canvas library and browser-local saving.
+
+- **Explorer:** Market Research & Signal Intelligence, Customer Research Sources, Resource Observatory and Work Marketplace.
+- **Experimenter:** Customer Discovery, Lean Canvas and Publishing.
+- **Architect:** Operational View and Architecture & Governance.
+
+**Working environment · under review.** Use it to develop real organizational work, test assumptions and preserve understanding. Organizational browser storage is separate from the original Genesis Workbench; JSON export provides a backup. Operational Detail currently opens the existing interactive observatory separately. Athena-assisted materialization and cross-device synchronization remain future capabilities. Basic Demo access only; no production showcase promotion.
+
 ## QA PREVIEW · Genesis Operational Canvas v0.1
 
 [**Open Operational Canvas · Architect / Experimenter / Explorer**](https://jcholman.github.io/proam-labs-demos/qa/operational-canvas-v0-1/) — A read-only governed replay observatory with four architecture diagrams, M1–M5 milestone orientation, interactive principle-to-evidence traceability (NIST AI RMF, NIST SP 800-207, NIST SP 800-53 and ISO/IEC 42001), and a reference publication folder pattern on Experimenter. **Illustrative public snapshot only.** Open a separately authorized local JSON snapshot to inspect actual evidence in memory; no upload, storage, external worker connection, certification claim or production promotion. Existing Genesis v0.4.6 remains unchanged.
