@@ -20,11 +20,11 @@ One Genesis Workbench, multiple purposeful Canvases. Built for the actual day-to
 
 **Working environment · under review.** Use it to develop real organizational work, test assumptions and preserve understanding. Organizational browser storage is separate from the original Genesis Workbench; JSON export provides a backup. Operational Detail currently opens the existing interactive observatory separately. Athena-assisted materialization and cross-device synchronization remain future capabilities. Basic Demo access only; no production showcase promotion.
 
-### Workflow surfaces · candidate v0.1
+### Workflow surfaces · source-reconciled candidate v0.2 · December 19, 2026
 
-- [**Convergence · vertical observation depth**](https://jcholman.github.io/proam-labs-demos/qa/operational-canvas-v0-1/#convergence) — inspect the proposed CRP, Ψ(u), C01–C07 and qualification relationships; no package semantics or actual replay qualification asserted.
-- [**Operational workflows · horizontal breadth**](https://jcholman.github.io/proam-labs-demos/qa/operational-canvas-v0-1/#workflows) — article, M1–M5, RTS and demo publication lanes. Reference counts dated December 18–19; not live telemetry.
-- In the [Organization Genesis Workbench](https://jcholman.github.io/proam-labs-demos/qa/organization-genesis-workbench-v0-2/), select **Experimenter → Operational Workflows** or **Architect → Convergence Depth** for editable context cubes. Register contract links once through **Contract links**; links stay in browser-local storage and can open source contracts, not execute them. Existing saved canvases and release gates are preserved.
+- [**Convergence · vertical observation depth**](https://jcholman.github.io/proam-labs-demos/qa/operational-canvas-v0-1/#convergence) — Final CRP → recognition and telemetry → Ψ(u) → independent qualification → human acceptance and value. C1–C6 reusable observation controls, scoped metrics and three evaluation lenses; no canonical promotion or new replay qualification.
+- [**Operational workflows · horizontal breadth**](https://jcholman.github.io/proam-labs-demos/qa/operational-canvas-v0-1/#workflows) — article, M1–M5, C01–C21 infrastructure readiness register (C01–C07 detail and remaining milestone ranges), RTS and demo publication lanes. Reference counts are dated, not live telemetry.
+- In the [Organization Genesis Workbench](https://jcholman.github.io/proam-labs-demos/qa/organization-genesis-workbench-v0-2/), select **Experimenter → Operational Workflows · v0.2** or **Architect → Convergence Qualification · v0.2** for editable context cubes. Register contract links once through **Contract links**; links stay in browser-local storage and can open source contracts, not execute them. Prior locally saved drafts remain selectable and are not overwritten; select v0.2 for the reconciled templates. No private source links or evidence are published. Existing release gates are preserved.
 
 ## QA PREVIEW · Genesis Operational Canvas v0.1
 
