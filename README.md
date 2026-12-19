@@ -20,6 +20,12 @@ One Genesis Workbench, multiple purposeful Canvases. Built for the actual day-to
 
 **Working environment · under review.** Use it to develop real organizational work, test assumptions and preserve understanding. Organizational browser storage is separate from the original Genesis Workbench; JSON export provides a backup. Operational Detail currently opens the existing interactive observatory separately. Athena-assisted materialization and cross-device synchronization remain future capabilities. Basic Demo access only; no production showcase promotion.
 
+### Workflow surfaces · candidate v0.1
+
+- [**Convergence · vertical observation depth**](https://jcholman.github.io/proam-labs-demos/qa/operational-canvas-v0-1/#convergence) — inspect the proposed CRP, Ψ(u), C01–C07 and qualification relationships; no package semantics or actual replay qualification asserted.
+- [**Operational workflows · horizontal breadth**](https://jcholman.github.io/proam-labs-demos/qa/operational-canvas-v0-1/#workflows) — article, M1–M5, RTS and demo publication lanes. Reference counts dated December 18–19; not live telemetry.
+- In the [Organization Genesis Workbench](https://jcholman.github.io/proam-labs-demos/qa/organization-genesis-workbench-v0-2/), select **Experimenter → Operational Workflows** or **Architect → Convergence Depth** for editable context cubes. Register contract links once through **Contract links**; links stay in browser-local storage and can open source contracts, not execute them. Existing saved canvases and release gates are preserved.
+
 ## QA PREVIEW · Genesis Operational Canvas v0.1
 
 [**Open Operational Canvas · Architect / Experimenter / Explorer**](https://jcholman.github.io/proam-labs-demos/qa/operational-canvas-v0-1/) — A read-only governed replay observatory with four architecture diagrams, M1–M5 milestone orientation, interactive principle-to-evidence traceability (NIST AI RMF, NIST SP 800-207, NIST SP 800-53 and ISO/IEC 42001), and a reference publication folder pattern on Experimenter. **Illustrative public snapshot only.** Open a separately authorized local JSON snapshot to inspect actual evidence in memory; no upload, storage, external worker connection, certification claim or production promotion. Existing Genesis v0.4.6 remains unchanged.
