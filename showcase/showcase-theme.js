@@ -13,9 +13,10 @@
  function init(){
   select(theme,false);
   document.querySelectorAll('button[data-showcase-theme]').forEach(function(b){b.addEventListener('click',function(){select(b.dataset.showcaseTheme,true);});});
-  document.addEventListener('click',function(e){document.querySelectorAll('details.practice-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.practice-menu[open]').forEach(function(d){d.open=false;d.querySelector('summary').focus();});});
-  document.querySelectorAll('.practice-menu-items a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});
+  document.querySelectorAll('details.showcase-menu').forEach(function(d){d.addEventListener('toggle',function(){if(d.open)document.querySelectorAll('details.showcase-menu[open]').forEach(function(other){if(other!==d)other.open=false;});});});
+  document.addEventListener('click',function(e){document.querySelectorAll('details.showcase-menu[open]').forEach(function(d){if(!d.contains(e.target))d.open=false;});});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('details.showcase-menu[open]').forEach(function(d){d.open=false;d.querySelector('summary').focus();});});
+  document.querySelectorAll('.showcase-menu-items a').forEach(function(a){a.addEventListener('click',function(){a.closest('details').open=false;});});
   window.addEventListener('storage',function(e){if(e.key===key)select(e.newValue,false);});
  }
  document.addEventListener('DOMContentLoaded',init);
