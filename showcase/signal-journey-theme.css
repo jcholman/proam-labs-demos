@@ -1,0 +1,32 @@
+/* Signal Before Action child routes share the SHOWCASE appearance preference. */
+html[data-showcase-theme=day]{color-scheme:light}
+html[data-showcase-theme=night]{color-scheme:dark}
+.journey-theme-controls{display:inline-flex;align-items:center;flex:none;gap:3px;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--panel,var(--navy));}
+.journey-theme-controls button{min-height:40px;border:0;background:transparent;color:var(--ink);padding:7px 10px;display:inline-flex;align-items:center;gap:5px;border-radius:999px;font:600 12px/1.2 system-ui,sans-serif;cursor:pointer}
+.journey-theme-controls button[aria-pressed=true]{background:#34495a;color:#f5f0df}
+html[data-showcase-theme=day] .journey-theme-controls{background:#f9f4e9;border-color:#c4b89a}
+html[data-showcase-theme=day] .journey-theme-controls button[aria-pressed=true]{background:#eadcc0;color:#132a42}
+.journey-theme-controls svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.header-return,.journey-sticky-return .header-return{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+.signal-story-page .header-return{margin-left:auto}
+html[data-showcase-theme=day] body.signal-story-page{--ink:#132a42;--muted:#465d68;--gold:#795817;--line:#c9bca0;--navy:#f6f5f1;background:#f6f5f1;color:var(--ink)}
+html[data-showcase-theme=day] .signal-story-page header{background:rgba(249,244,233,.96)}
+html[data-showcase-theme=day] .signal-story-page .sheet:before{background:radial-gradient(ellipse at 80% 20%,#e1d9c3aa,transparent 54%),linear-gradient(145deg,#f8f4e9,#eee8db 70%)}
+html[data-showcase-theme=day] .signal-story-page .second:before{background:radial-gradient(ellipse at 25% 20%,#c9d6d555,transparent 55%),linear-gradient(155deg,#f7f4ea,#eee8db 70%)}
+html[data-showcase-theme=day] .signal-story-page .sky{opacity:.12;fill:#94723b}
+html[data-showcase-theme=day] .signal-story-page :is(.subtitle,.bodycopy,.dedication,.note,.framework i){color:var(--muted)}
+html[data-showcase-theme=day] .signal-story-page .glass{background:linear-gradient(140deg,#fffcf5,#ece8dc);box-shadow:0 14px 35px #132a4218}
+html[data-showcase-theme=day] .signal-story-page .arc-curve{border-color:#a47b36;box-shadow:0 -1px 7px #a47b362b}
+html[data-showcase-theme=day] .signal-story-page .arc-stage-name{color:var(--ink)}
+html[data-showcase-theme=day] .signal-story-page :is(.arc-html>.arc-center,.arc-center.arc-stage .arc-stage-name){color:var(--gold)}
+html[data-showcase-theme=day] .signal-story-page .arc-marker{background:#a47b36;border-color:#795817;box-shadow:0 0 0 4px #a47b3625}
+html[data-showcase-theme=day] .signal-story-page .startext{fill:var(--ink)}
+html[data-showcase-theme=day] .signal-story-page .arcnum{fill:var(--gold)}
+html[data-showcase-theme=day] .signal-story-page :is(.btn,.journey-return-nav a[data-direction="next"]){background:var(--gold);color:#fffdf7}
+html[data-showcase-theme=day] .signal-story-page .btn:hover{background:#654710}
+html[data-showcase-theme=day] .signal-story-page dialog{background:#fffdf7;color:var(--ink)}
+html[data-showcase-theme=day] .signal-story-page .modal-head button{background:#eae1ce;color:var(--ink)}
+html[data-showcase-theme=day] .signal-engage-page .request-gate[data-ready=true]{color:var(--teal)}
+html[data-showcase-theme=day] .signal-engage-page .journey-return-nav a[data-direction="next"]{color:#fffdf7}
+@media(max-width:760px){.journey-theme-controls button{min-height:44px;padding:6px 8px}.signal-story-page .header-return,.signal-engage-page .journey-sticky-return .header-return{justify-content:space-between;gap:5px}.signal-story-page .return-to-signal,.signal-engage-page .return-to-signal{font-size:12px;padding:8px 9px;min-height:44px}.signal-story-page .sheet{scroll-margin-top:205px}.signal-engage-page #intent,.signal-engage-page #pathways,.signal-engage-page #outcome{scroll-margin-top:120px}}
+@media print{.journey-theme-controls,.journey-sticky-return{display:none!important}}
