@@ -62,6 +62,7 @@
     @media (prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important}}
   </style>
 <link rel="stylesheet" href="glass-panels.css?v=20261207-v1">
+<script src="showcase-theme.js?v=20261220-journey-theme"></script><link rel="stylesheet" href="showcase-theme.css?v=20261220-signal-nav">
 </head>
 <body class="showcase-glass">
   <aside class="activity-banner" aria-label="proAM Labs updates">
@@ -78,12 +79,12 @@
       <nav class="site-links" aria-label="Main navigation">
         <a href="index.html">01 · Value</a>
         <a href="arena.html">02 · Arena</a>
-        <a href="practice.html">03 · Practice</a>
+        <details class="showcase-menu"><summary>03 · Practice <span aria-hidden="true" class="showcase-chevron"></span></summary><div class="showcase-menu-items"><a href="practice.html">Practice overview</a><a href="genesis.html">Genesis availability</a><a href="practice.html#find-your-thread">Where did we leave off?</a></div></details>
         <a href="understand.html">04 · Understand</a>
-        <a href="signal.html">05 · Signal Before Action</a>
+        <details class="showcase-menu signal-menu"><summary>05 · Signal Before Action <span aria-hidden="true" class="showcase-chevron"></span></summary><div class="showcase-menu-items"><a href="signal.html">Signal Before Action overview</a><a href="signal-story.html#book">Discover the story</a><a href="join-the-moment.html#purpose">Recognize your purpose</a><a href="join-the-moment.html#pathways">Explore possibilities</a><a href="join-the-moment.html#outcome">Join the Moment</a></div></details>
         <a href="tune-in.html" aria-current="page">06 · Tune In</a>
         <a href="../colab/alpha/" aria-label="Explore Alpha’s CoLab projects">CoLab</a><a class="begin-link" href="../front-porch-v1-0/?v=standard-20261107">Begin <span aria-hidden="true">↗</span></a>
-      </nav>
+      <div class="theme-controls" role="group" aria-label="Website appearance"><button type="button" data-showcase-theme="day" aria-pressed="true" title="Day-time theme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg><span>Day</span></button><button type="button" data-showcase-theme="night" aria-pressed="false" title="Night-time theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 14A9 9 0 0 1 10 3.1 9 9 0 1 0 20.9 14Z"/></svg><span>Night</span></button></div></nav>
     </div>
   </header>
   <img class="site-banner" src="assets/parchment.jpg" width="2048" height="512" alt="proAM Labs. A different way of seeing. Fit for purpose.">
