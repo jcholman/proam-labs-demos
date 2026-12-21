@@ -8,9 +8,9 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
-## DEV REVIEW · SignalTracer — Personalized Intelligence v0.4
+## DEV REVIEW · SignalTracer — Personalized Intelligence v0.5
 
-[**Open SignalTracer · Alpha example & Genesis Explorer handoff**](https://jcholman.github.io/proam-labs-demos/qa/signaltracer-v0-3/) — Onboard → Discover → Qualify → Deliver → Explore. Jason Holman is the explicitly authorized first Alpha example; replace the example with your own profile or preserve it locally. Scan public GitHub releases and Hacker News, inspect rule-ranked signal candidates, expand evidence through Practice, or prepare a reviewed exploration context for Genesis.
+[**Open SignalTracer · Alpha example & Genesis Explorer handoff**](https://jcholman.github.io/proam-labs-demos/qa/signaltracer-v0-3/) — Onboard → Discover → Qualify → Deliver → Explore. Jason Holman is the explicitly authorized first Alpha example; replace the example with your own profile or preserve it locally. Scan public GitHub releases and Hacker News, choose a signal that catches your attention, and select Explore in Genesis. v0.5 keeps developer-facing JSON export, manual Practice qualification, and scan diagnostics in collapsed Advanced sections. Discovery settings remain editable; profile, source acquisition, and Genesis handoff contracts are unchanged.
 
 **Basic Demo DEV only.** The browser-local handoff uses Genesis v0.4.6's existing review gate: select New canvas to begin in Explorer, then Save when ready. No direct writes to Genesis storage from SignalTracer, no changes to accepted Genesis, no private briefing published, no account, scheduled monitoring, managed LLM, cloud synchronization or production promotion. Rule-based relevance and manual model precheck are not independent qualification. Mobile acceptance remains outstanding.
 
