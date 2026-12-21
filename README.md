@@ -8,11 +8,11 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
-## DEV REVIEW · SignalTracer — Personalized Intelligence v0.5
+## DEV REVIEW · SignalTracer — Personalized Intelligence v0.6
 
-[**Open SignalTracer · Alpha example & Genesis Explorer handoff**](https://jcholman.github.io/proam-labs-demos/qa/signaltracer-v0-3/) — Onboard → Discover → Qualify → Deliver → Explore. Jason Holman is the explicitly authorized first Alpha example; replace the example with your own profile or preserve it locally. Scan public GitHub releases and Hacker News, choose a signal that catches your attention, and select Explore in Genesis. v0.5 keeps developer-facing JSON export, manual Practice qualification, and scan diagnostics in collapsed Advanced sections. Discovery settings remain editable; profile, source acquisition, and Genesis handoff contracts are unchanged.
+[**Open SignalTracer · Alpha example & Genesis Explorer handoff**](https://jcholman.github.io/proam-labs-demos/qa/signaltracer-v0-3/?v=0.6) — Onboard → Discover → Trace → Explore. Jason Holman is the explicitly authorized first Alpha example. Discover public signals, select Trace this signal, review the relevance and question, and explore in Genesis. Evidence and artifacts: downloadable DEV telemetry candidate JSON, actual browser-generated Signal Artifact PDF, and initial Evidence Expansion thread Markdown share one trace identifier and captured evidence record. PDF uses standard fonts; unsupported glyphs are represented by code points; JSON and Markdown retain original Unicode.
 
-**Basic Demo DEV only.** The browser-local handoff uses Genesis v0.4.6's existing review gate: select New canvas to begin in Explorer, then Save when ready. No direct writes to Genesis storage from SignalTracer, no changes to accepted Genesis, no private briefing published, no account, scheduled monitoring, managed LLM, cloud synchronization or production promotion. Rule-based relevance and manual model precheck are not independent qualification. Mobile acceptance remains outstanding.
+**Basic Demo DEV only.** This is a new local deterministic projection, not canonical Telemetry v3.0, AI interpretation, independent qualification, historical PATCH or reconstruction. The registry's PR-TEL-001/PR-SAPDF-001/PR-EVID-001 remain BODY_VERIFICATION_REQUIRED and TST-001–003 NOT_RUN. No model service connected. The prior manual JSON workflow is not exposed in the normal experience. Genesis v0.4.6 existing local review gate remains unchanged. No direct Genesis storage writes, cloud account, billing, synchronization or production promotion. Mobile acceptance outstanding.
 
 ## ORGANIZATIONAL WORKBENCH · proAM Labs Organization Genesis Workbench v0.2
 
