@@ -8,6 +8,12 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## DEV REVIEW · SignalTracer — Personalized Intelligence v0.3.1
+
+[**Open SignalTracer · Live public-source discovery**](https://jcholman.github.io/proam-labs-demos/qa/signaltracer-v0-3/) — Onboard → Discover → Qualify → Deliver. Configure your interests and purpose locally, scan selected public GitHub releases and Hacker News, inspect rule-ranked signal candidates and expand selected evidence into the existing Practice workflow.
+
+**Basic Demo DEV only.** proAM Labs smoked glass, logo and Day/Night presentation; no private founder profile or briefing is published. On-demand browser requests only, no authentication, scheduled monitoring, managed LLM, cloud synchronization or production promotion. Rule-based relevance is not independent qualification; mobile browser acceptance remains outstanding.
+
 ## ORGANIZATIONAL WORKBENCH · proAM Labs Organization Genesis Workbench v0.2
 
 [**Open Organization Genesis Workbench — v0.2 · Genesis v0.4.6 baseline**](https://jcholman.github.io/proam-labs-demos/qa/organization-genesis-workbench-v0-2/)
