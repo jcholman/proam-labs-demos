@@ -8,6 +8,14 @@
 # proam-labs-demos
 Interactive product and architecture demos from proAM Labs.
 
+## UNDER REVIEW · proAM Labs SHOWCASE v2 — A Different Way of Seeing
+
+[**Open SHOWCASE v2 · assessment candidate**](https://jcholman.github.io/proam-labs-demos/showcase-v2/) · [**Open existing SHOWCASE · comparison baseline**](https://jcholman.github.io/proam-labs-demos/showcase/)
+
+Compare the existing public-benefit website with the strategic refinement: interconnected Career, Startup and Task possibilities; human purpose and illustrative participation pathways using the existing atomic emblem; proposed Participant Intelligence Briefing, workforce resilience and recognition of potentially harmful signals; the February 1 – May 1, 2027 pilot and prospective institutional evaluation. The existing smoked-glass, Day/Night, navigation, contact and demonstration capabilities are retained.
+
+**Assessment only · not PREVIEW or PRODUCTION.** The opportunity marketplace, protective capabilities and institutional observatory are concepts for evaluation, not operational services. No campaign activation, participant provisioning or established institutional partnership is represented. Baseline: [pinned SHOWCASE source](https://github.com/jcholman/proam-labs-demos/tree/35d59ff4ab9011b30af0e4263e7b98c5a306e7cd/showcase). Candidate acceptance and release authority remain with Alpha.
+
 ## DEV REVIEW · SignalTracer — Personalized Intelligence v0.8
 
 [**Open SignalTracer · Alpha example & Genesis Explorer handoff**](https://jcholman.github.io/proam-labs-demos/qa/signaltracer-v0-3/?v=0.7) — Onboard → Discover → Trace → Explore. Jason Holman is the explicitly authorized first Alpha example. Discover public signals, browse the complete retained scan in a bounded, continuously scrollable list (topic matches and source variety first), with overview counts, full-scan local search, source filter, optional source grouping and locally embedded verified GitHub owner thumbnails (fallback source tiles; not article-specific imagery), select Trace this signal, and explicitly choose whether it is worth pursuing in Genesis. Older saved briefings must be rescanned to recover records omitted by v0.6. The Alpha's exploration choice is recorded in the handoff, not treated as independent qualification. Evidence and artifacts: downloadable DEV telemetry candidate JSON, actual browser-generated Signal Artifact PDF, and initial Evidence Expansion thread Markdown share one trace identifier and captured evidence record. PDF uses standard fonts; unsupported glyphs are represented by code points; JSON and Markdown retain original Unicode.

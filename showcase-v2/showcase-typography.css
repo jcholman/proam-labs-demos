@@ -1,0 +1,41 @@
+/* proAM Labs SHOWCASE — shared editorial typography, v1.
+   Use semantic heading levels; .display-heading opts a peer section title
+   into the page-title scale without changing the document outline.
+   Standalone demo interfaces and diagram labels retain their own typography. */
+:root {
+  --proam-headline-font: Georgia, "Times New Roman", serif;
+  --proam-title-size: clamp(2.125rem, 5vw, 3.625rem);
+  --proam-section-size: clamp(1.625rem, 3.4vw, 2.25rem);
+  --proam-card-size: clamp(1.375rem, 2.6vw, 1.75rem);
+  --proam-subhead-size: clamp(1.125rem, 2vw, 1.5rem);
+  --proam-title-leading: 1.13;
+  --proam-heading-leading: 1.22;
+}
+/* Loaded last. Important declarations deliberately override legacy page-local
+   type rules only; colors, margins, component geometry and interactions stay local. */
+body:is(.showcase-glass,.signal-story-page,.signal-engage-page) main :is(h1,h2,h3):not(.flow-node h3) {
+  font-family: var(--proam-headline-font) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.02em !important;
+  line-height: var(--proam-heading-leading) !important;
+  text-wrap: balance;
+}
+body:is(.showcase-glass,.signal-story-page,.signal-engage-page) main :is(h1,.display-heading) {
+  font-size: var(--proam-title-size) !important;
+  line-height: var(--proam-title-leading) !important;
+  letter-spacing: -.025em !important;
+}
+body:is(.showcase-glass,.signal-story-page,.signal-engage-page) main h2:not(.display-heading) {
+  font-size: var(--proam-section-size) !important;
+}
+body:is(.showcase-glass,.signal-story-page,.signal-engage-page) main h3:not(.flow-node h3) {
+  font-size: var(--proam-subhead-size) !important;
+}
+body:is(.showcase-glass,.signal-story-page,.signal-engage-page) main :is(.cardhead,.player-panel,.panel-head,.controls) h2 {
+  font-size: var(--proam-card-size) !important;
+}
+/* Editorial subsections and the large diagram caption function as section headings. */
+body.signal-story-page main :is(.bodycopy,.end,.journey-bridge) h3,
+body.showcase-glass main .landscape-embed-head h3 {
+  font-size: var(--proam-section-size) !important;
+}

@@ -1,0 +1,22 @@
+/* SHOWCASE v2: component geometry only; existing theme, colors, typography and glass remain authoritative. */
+body.showcase-glass .v2-wide .value-intro-copy { width: 100%; max-width: none; }
+.v2-pathways { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,3vw,36px); margin:24px 0; }
+.v2-pathways article { min-width:0; border-top:1px solid var(--glass-gold); padding-top:18px; }
+.v2-pathways h3, .v2-example h3 { margin:0 0 10px; }
+.v2-pathways p, .v2-example p { font-size:1rem; line-height:1.6; margin:0 0 12px; }
+.v2-example { border:1px solid var(--glass-gold); border-radius:12px; padding:clamp(16px,2vw,24px); margin:20px 0; }
+.v2-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px; }
+body.showcase-glass .v2-actions a { min-height:44px; display:inline-flex; align-items:center; white-space:normal; text-align:left; }
+@media(max-width:760px){.v2-pathways { grid-template-columns:1fr; gap:12px; } .v2-actions a{max-width:100%;}}
+@media(prefers-reduced-transparency:reduce){body.showcase-glass .v2-wide .value-intro-copy{backdrop-filter:none;-webkit-backdrop-filter:none;}}
+
+/* Conceptual orientation: the canonical emblem is unchanged; labels are text, not new mark geometry. */
+.v2-orientation { display:grid; grid-template-columns:minmax(110px,170px) minmax(0,1fr); gap:clamp(16px,3vw,32px); align-items:center; border:1px solid var(--glass-gold); border-radius:12px; margin:24px 0; padding:clamp(16px,2.5vw,26px); }
+.v2-purpose { text-align:center; }
+.v2-purpose img { display:block; width:100%; max-width:150px; height:auto; margin:0 auto 12px; border-radius:50%; }
+.v2-purpose p, .v2-orientation h3 { margin:0 0 10px; }
+.v2-orientation p { font-size:1rem; line-height:1.6; }
+.v2-personas { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 24px; padding-left:1.25rem; margin:14px 0; font-size:1rem; line-height:1.55; }
+.v2-orientation-note { margin-bottom:0; }
+@media(max-width:760px) { .v2-orientation { grid-template-columns:1fr; } .v2-purpose img { max-width:118px; } }
+@media(max-width:420px) { .v2-personas { grid-template-columns:1fr; } }
