@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071623">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Veritas Project Navigator · v0.1 Frontend Review</title>
+<style>
+:root{color-scheme:dark;--bg:#071623;--panel:#102a3a;--panel2:#0b202e;--edge:#365768;--teal:#65f2d6;--gold:#e6c78d;--ink:#f0f7fb;--muted:#b9cad5}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(circle at 45% -10%,#1a4352,transparent 48%),var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:19px clamp(15px,4vw,48px);border-bottom:1px solid #29485b;background:#071725d9;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:13px;align-items:center}.mark{height:42px;width:42px;display:grid;place-items:center;color:#071725;background:linear-gradient(135deg,var(--gold),#89f1dd);border-radius:50%;font-family:Georgia,serif;font-size:25px}.brand strong{display:block;font-size:1.1rem;letter-spacing:.04em}.brand small{display:block;color:var(--muted);font-size:.76rem}
+.pill{border:1px solid #85714f;border-radius:99px;padding:6px 10px;color:var(--gold);font-size:.72rem;font-weight:700}
+main{max-width:1250px;margin:0 auto;padding:29px 18px 70px}.eyebrow{font-size:.72rem;font-weight:750;letter-spacing:.12em;color:var(--teal);text-transform:uppercase}h1{font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.2;margin:8px 0 6px}h2{font-size:1.18rem;margin:4px 0 12px}h3{font-size:1rem;margin:0 0 7px}.muted{color:var(--muted)}.lead{margin:0 0 22px;max-width:880px}.layout{display:grid;grid-template-columns:minmax(295px,.9fr) minmax(0,1.2fr);gap:17px}
+.card{background:linear-gradient(160deg,#112f3e,#0b2130);border:1px solid var(--edge);border-radius:15px;padding:20px;min-width:0;box-shadow:0 8px 28px #0002}
+label{display:block;color:#d9e7ec;font-size:.85rem;font-weight:700;margin:14px 0 7px}input,select{width:100%;font:inherit;background:#071c29;color:var(--ink);border:1px solid #4f7c89;padding:13px 12px;border-radius:9px;min-height:49px}
+input::placeholder{color:#a7bccc}input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hint{font-size:.79rem;color:var(--muted)}.divider{border:0;border-top:1px solid #375567;margin:16px 0}.status{display:inline-flex;gap:5px;align-items:center;padding:4px 9px;border:1px solid #597587;border-radius:99px;color:#cfdce6;font-size:.73rem;font-weight:700}.status.warn{color:#f5dca7;border-color:#897047}.status.good{color:#9dfad9;border-color:#558e80}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}.meta div{background:#081c29;border:1px solid #305064;border-radius:9px;padding:10px}.meta small{display:block;color:var(--muted);font-size:.75rem}.meta strong{display:block;font-size:.9rem;word-break:break-word}
+.preview{margin-top:14px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start}.art{border:1px solid #426779;border-radius:10px;min-height:104px;background:#0a1e2d;display:flex;align-items:center;justify-content:center;overflow:hidden}.art img{width:100%;display:block;cursor:zoom-in}.emptyart{font-size:.79rem;color:#b5cbd5;text-align:center;padding:8px}.preview p{margin:0;color:#d4e3eb;font-size:.91rem;line-height:1.6}.asset-label{font-size:.73rem;color:var(--gold);font-weight:700;margin-top:5px}
+button{cursor:pointer;border:1px solid #557d8f;background:#183b4c;color:var(--ink);font:inherit;font-weight:690;border-radius:9px;padding:11px 14px}button:hover{border-color:var(--teal)}button:disabled{opacity:.5;cursor:not-allowed}button.subtle{font-size:.84rem;background:#0e2937}.details{margin-top:16px;padding:13px;border:1px solid #3c6273;border-radius:10px;background:#091d29}
+details summary{cursor:pointer;font-weight:700;color:#cee7e4}.details p{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+.quadrants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin-top:16px}.quadrant{position:relative;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-height:145px;padding:16px;background:#0b2737;border:1px solid #507284;border-radius:12px}.quadrant:hover{box-shadow:0 0 18px #42e6d333}.quadrant[aria-checked=true]{border-color:#8cf2d7;outline:2px solid var(--teal);background:#174957}.quadrant[aria-checked=true]::after{content:'✓';position:absolute;top:8px;right:11px;color:var(--teal)}.quadrant b{font-size:.94rem}.quadrant span{font-size:.81rem;color:#b8cfda;font-weight:400}.quadrant .gate{color:var(--gold);font-weight:700;font-size:.72rem}
+.notice{margin-top:16px;background:#122c38;padding:12px;border-left:3px solid var(--gold);font-size:.84rem;color:#dfe9f0}.rows{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+footer{margin-top:19px;font-size:.77rem;color:#b9cad5}dialog{max-width:min(92vw,900px);border:1px solid #4b7f85;border-radius:13px;background:#071c29;color:white;padding:18px}dialog img{display:block;width:100%;max-height:70vh;object-fit:contain}dialog::backdrop{background:#000c}dialog p{font-size:.86rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:800px){.layout{grid-template-columns:1fr}.card{padding:16px}}@media(max-width:480px){main{padding:19px 11px 50px}.preview{grid-template-columns:110px minmax(0,1fr)}.quadrant{padding:11px;min-height:155px}.quadrant b{font-size:.86rem}.quadrant span{font-size:.75rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head>
+<body>
+<header><div class="brand"><div class="mark" aria-hidden="true">V</div><div><strong>proAM Labs · VERITAS</strong><small>Project continuity · Review candidate v0.1</small></div></div><span class="pill">STATIC MOCKUP · SYNTHETIC DATA</span></header>
+<main>
+<div class="eyebrow">Return · Recognize · Resume</div>
+<h1>Find the work you were doing.</h1>
+<p class="lead muted">Browse your projects by name, even if you cannot remember the title. A short description, status and optional image can help you recognize the right one. Nothing here connects to personal files.</p>
+<div class="layout">
+<section class="card" aria-labelledby="choose-title">
+<div class="eyebrow">Change gears</div>
+<h2 id="choose-title">Your projects</h2>
+<p class="hint">This demo models a future inventory populated from authorized Parent Project folder names. All titles below are invented examples.</p>
+<label for="project-search">Search previous projects (optional)</label>
+<input id="project-search" type="search" placeholder="Or leave blank and browse everything" autocomplete="off">
+<label for="project-select">Parent Project folders — browse and choose</label>
+<select id="project-select" aria-describedby="inventory-hint"><option>Loading synthetic projects…</option></select>
+<p id="inventory-hint" class="hint" role="status">Demonstration inventory · 5 example projects · no connected Drive account</p>
+<div class="divider"></div>
+<h3 id="current-name">Choose a project</h3>
+<div class="rows"><span id="source-pill" class="status warn">Source: NOT VERIFIED</span><span id="coverage-pill" class="status warn">Coverage: NOT VERIFIED</span></div>
+<div class="preview">
+<div class="art" id="preview-art"><span class="emptyart">No preview image</span></div>
+<div><p id="project-desc">Choose a project from the dropdown to see its description and available visual assets.</p><div class="asset-label" id="visual-status">Optional artwork · none required</div><button class="subtle" id="open-preview" type="button" hidden>Enlarge preview</button></div>
+</div>
+<div class="meta">
+<div><small>Notebook connection</small><strong id="notebook-state">NOT VERIFIED</strong></div>
+<div><small>Derivative work</small><strong id="derivative-state">NOT VERIFIED</strong></div>
+<div><small>Last verified activity</small><strong id="last-state">NOT VERIFIED</strong></div>
+<div><small>Current project</small><strong id="selection-state">NOT SELECTED</strong></div>
+</div>
+<details class="details"><summary>What is this list based on?</summary><p>The future connected Veritas inventory must read real, authorized Parent Project folders and preserve manifest/coverage qualifiers. This mockup uses only five synthetic examples, with no Google Drive, Notebook, cloud, Supabase or model connection.</p></details>
+</section>
+<section class="card" aria-labelledby="next-title">
+<div class="eyebrow">Continue the selected project</div><h2 id="next-title">What would you like to do next?</h2>
+<p class="hint">The accepted four mutually exclusive Field Note choices remain. Each action has a separate readiness check; a project's existing publication image never makes Notebook operations READY.</p>
+<div class="notice" role="status" id="context-status">Select a project from the dropdown. All operations remain demonstration-only.</div>
+<div class="quadrants" id="quadrants" role="radiogroup" aria-label="Choose one Field Note path">
+<button class="quadrant" type="button" role="radio" aria-checked="false" data-option="new"><b>＋ Create new Notebook</b><span>Create a destination for the selected source.</span><strong class="gate">HOLD · Provider not connected</strong></button>
+<button class="quadrant" type="button" role="radio" aria-checked="false" data-option="existing"><b>▤ Add to existing Notebook</b><span>Use a verified destination without duplicate sources.</span><strong class="gate">HOLD · Inventory unavailable</strong></button>
+<button class="quadrant" type="button" role="radio" aria-checked="false" data-option="preserve"><b>▣ Preserve Field Note only</b><span>Keep the original context, without forcing a Notebook.</span><strong class="gate">REVIEW PATH · No writes</strong></button>
+<button class="quadrant" type="button" role="radio" aria-checked="false" data-option="review"><b>⌕ Review / improve first</b><span>Revisit observations and existing working material.</span><strong class="gate">REVIEW PATH · No writes</strong></button>
+</div>
+<div class="notice" role="status" id="choice-status">No path selected. Choosing an option only previews its meaning; it does not send a request.</div>
+<div class="rows"><button id="switch-project" type="button">Change project</button><button id="clear-search" type="button" class="subtle">Show all folders</button></div>
+<details class="details"><summary>Origination → Processing → Derivatives → Delivery</summary><p>Veritas will eventually link existing source exports, manifests, working material, Notebook references, article banners, audio projects, and delivery receipts beneath one logical Parent Project. This mockup does not claim those relationships have been resolved.</p></details>
+</section>
+</div>
+<footer>REVIEW ONLY · No provider reads, real folder listing, identity binding, content processing, Notebook creation, audio production or publication. Preserves existing Athena/POS-Lite v0.4.3 independently.</footer>
+</main>
+<dialog id="preview-dialog"><h2>Existing project artwork — synthetic example</h2><img src="./sample-cover.svg" alt="Synthetic illustrated project cover with abstract layered lines and a circular focus motif"><p>Review fixture only. Future previews must use authenticated, provenance-qualified asset references.</p><button type="button" id="close-preview">Close preview</button></dialog>
+<script>
+(function(){
+'use strict';
+var examples=[
+ {id:'demo-ops',name:'Team Operations Review',desc:'Exploring how a team can divide responsibilities, preserve decisions and independently verify completed work.',source:'PRESERVED',coverage:'PARTIAL',notebook:'NOT VERIFIED',derivative:'Cover illustration · audio proposed',last:'Example: recent',cover:true},
+ {id:'demo-reflection',name:'Career Direction Notes',desc:'Reflecting on work experience, emerging strengths and the next useful professional step.',source:'NOT VERIFIED',coverage:'NOT VERIFIED',notebook:'NOT VERIFIED',derivative:'Example publication draft',last:'Example: this month',cover:false},
+ {id:'demo-morning',name:'Morning Recognition Study',desc:'Preserving a reflective discussion and exploring which observations deserve further review.',source:'PRESERVED',coverage:'PARTIAL',notebook:'NOT VERIFIED',derivative:'No derivatives verified',last:'Example: last week',cover:false},
+ {id:'demo-neighborhood',name:'Neighborhood Project',desc:'Early ideas for a local community initiative, with several possible directions.',source:'NOT VERIFIED',coverage:'NOT VERIFIED',notebook:'NOT VERIFIED',derivative:'No derivatives verified',last:'Example: older',cover:false},
+ {id:'demo-learning',name:'Learning Project',desc:'A personal learning plan with working notes and a draft outline.',source:'PRESERVED',coverage:'PARTIAL',notebook:'NOT VERIFIED',derivative:'Working outline only',last:'Example: last month',cover:false}
+];
+var $=function(id){return document.getElementById(id)};
+var chosen=examples[0].id,path=null;
+function current(){return examples.find(function(p){return p.id===chosen})}
+function fillList(){
+ var q=$('project-search').value.toLowerCase().trim(),found=examples.filter(function(p){return p.name.toLowerCase().includes(q)});
+ $('project-select').replaceChildren();
+ if(!found.length){var empty=document.createElement('option');empty.value='';empty.textContent='No matching example projects';$('project-select').append(empty);$('project-select').disabled=true}
+ else{found.forEach(function(p){var opt=document.createElement('option');opt.value=p.id;opt.textContent=p.name;$('project-select').append(opt)});$('project-select').disabled=false}
+ if(found.length&&!found.some(function(p){return p.id===chosen})){var hint=document.createElement('option');hint.value='';hint.textContent='Choose a matching project';hint.selected=true;$('project-select').insertBefore(hint,$('project-select').firstChild)}
+ $('project-select').value=found.some(function(p){return p.id===chosen})?chosen:'';
+ $('inventory-hint').textContent='Synthetic preview only · '+found.length+' of '+examples.length+' example folders shown · no provider connection';
+}
+function paint(){
+ var p=current();if(!p)return;
+ $('current-name').textContent=p.name;$('source-pill').textContent='Source: '+p.source;$('coverage-pill').textContent='Coverage: '+p.coverage;
+ $('project-desc').textContent=p.desc;$('notebook-state').textContent=p.notebook;$('derivative-state').textContent=p.derivative;$('last-state').textContent=p.last;$('selection-state').textContent='ACTIVE (DEMO)';
+ $('preview-art').replaceChildren();
+ if(p.cover){var img=document.createElement('img');img.src='./sample-cover.svg';img.alt='Synthetic banner-style sample illustration; not a real project image';img.addEventListener('click',showPreview);$('preview-art').append(img);$('visual-status').textContent='Example cover · synthetic illustration';$('open-preview').hidden=false}
+ else{var txt=document.createElement('span');txt.className='emptyart';txt.textContent='No image available';$('preview-art').append(txt);$('visual-status').textContent='No qualified preview image · selection unaffected';$('open-preview').hidden=true}
+ $('context-status').textContent='Selected: '+p.name+'. Source '+p.source+' / Coverage '+p.coverage+'. Notebook NOT VERIFIED. No project source or Notebook was accessed.';
+ path=null;document.querySelectorAll('[data-option]').forEach(function(b){b.setAttribute('aria-checked','false')});
+ $('choice-status').textContent='No path selected. Project switching cleared the previous path; no execution eligibility is inherited.';
+}
+function switchTo(id){
+ if(!examples.some(function(p){return p.id===id}))return;
+ chosen=id;fillList();paint();
+}
+$('project-search').addEventListener('input',fillList);
+$('project-select').addEventListener('change',function(){switchTo(this.value)});
+$('clear-search').addEventListener('click',function(){$('project-search').value='';fillList();$('project-select').focus()});
+$('switch-project').addEventListener('click',function(){$('project-search').value='';fillList();$('project-select').focus()});
+var choices=Array.prototype.slice.call(document.querySelectorAll('[data-option]'));
+choices.forEach(function(b,i){
+ b.tabIndex=i===0?0:-1;
+ b.addEventListener('click',function(){choose(b)});
+ b.addEventListener('keydown',function(e){
+  if(!['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+  e.preventDefault();var next=e.key==='Home'?0:e.key==='End'?choices.length-1:(i+(e.key==='ArrowRight'||e.key==='ArrowDown'?1:-1)+choices.length)%choices.length;
+  choose(choices[next]);choices[next].focus();
+ })
+});
+function choose(b){
+ path=b.dataset.option;choices.forEach(function(x){x.setAttribute('aria-checked',String(x===b));x.tabIndex=x===b?0:-1});
+ var label=b.querySelector('b').textContent;
+ $('choice-status').textContent='Selected: '+label+'. Preview only — no Work request, Notebook operation, publication or authorization occurred.';
+}
+function showPreview(){if(typeof $('preview-dialog').showModal==='function')$('preview-dialog').showModal()}
+$('open-preview').addEventListener('click',showPreview);
+$('close-preview').addEventListener('click',function(){$('preview-dialog').close()});
+fillList();paint();
+}());
+</script>
+</body></html>
