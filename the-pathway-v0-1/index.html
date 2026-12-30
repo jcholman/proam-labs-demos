@@ -16,6 +16,16 @@ main{padding:18px 0 28px}.panel{background:var(--proam-surface);border:1px solid
 @media(max-width:760px){.wrap{width:min(100% - 30px,620px)}.header{min-height:64px}.journey{margin-top:7px;min-height:34px}.panel{padding:22px}.orientation{grid-template-columns:1fr;gap:23px;padding:22px;min-height:0}.copy .lead{font-size:16px;margin-bottom:10px}.pilot-note{margin-top:12px;padding:10px 11px;font-size:13px}.dial-wrap h2{font-size:24px}.dial{width:min(100%,312px)}.porch{padding:29px 22px;min-height:0}.single{margin:0}.actions{flex-direction:column;align-items:stretch}.actions .btn{width:100%}.composer .actions{align-items:stretch}.composer .actions .text-button{text-align:center}.foot{gap:10px}.foot p{font-size:11px}h1{font-size:45px}h2{font-size:30px}main{padding:12px 0 20px}.wordmark{font-size:25px}.utterance{max-width:96%}}
 @media(max-width:360px){.wrap{width:calc(100% - 22px)}.panel{padding:18px 13px}.sector{font-size:13px}.sector .icon{font-size:20px}.hub{font-size:16px;border-width:5px}.hub small{font-size:8px}.theme-toggle{padding:8px 10px}.wordmark{font-size:23px}.dial{padding:6px}.foot{flex-wrap:wrap}.foot button{margin:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep labels fully within the circular sectors at touch-screen sizes. */
+.sector{padding:0!important}
+.sector .icon,.sector .label{position:absolute;left:54%;transform:translate(-50%,-50%);margin:0}
+.sector:nth-child(even) .icon,.sector:nth-child(even) .label{left:46%}
+.sector .icon{top:30%}
+.sector .label{top:55%;width:112px;max-width:90%;font-size:clamp(12px,3.6vw,15px)}
+.sector:nth-child(n+3) .icon{top:22%}
+.sector:nth-child(n+3) .label{top:47%}
+@media(max-width:360px){.sector .label{width:90px;font-size:12px}.sector .icon{font-size:19px}}
 </style>
 </head>
 <body>
@@ -51,7 +61,7 @@ function action(name,label,primary=false,extra=''){return '<button type="button"
 function textAction(name,label){return '<button type="button" class="text-button" data-action="'+name+'">'+esc(label)+'</button>'}
 function sector(key,symbol,lines){return '<button type="button" class="sector" data-interest="'+key+'" aria-pressed="'+(state.interest===key)+'"><span class="icon" aria-hidden="true">'+symbol+'</span><span class="label">'+lines+'</span></button>'}
 function orientation(){
- return '<section class="panel orientation"><div class="copy"><p class="kicker">A different way of seeing</p>'+heading('The Pathway')+'<p class="lead">You don’t have to know where you’re going to begin. Let’s explore what matters to you.</p><p class="pilot-note"><strong>About this preview:</strong> proAM Labs is designed around people, not just work. This first experience explores professional development. Every starting interest is welcome.</p></div><div class="dial-wrap"><h2>What matters to you right now?</h2><p class="subtle">Choose one area to begin.</p><div class="dial"><div class="quadrants" role="group" aria-label="Areas of interest">'+sector('health','♡','Health &amp;<br>wellbeing')+sector('professional','↗','Professional')+sector('care','◎','Caregiving &amp;<br>community')+sector('learning','✧','Learning &amp;<br>interests')+'</div><div aria-hidden="true" class="hub">Your<br>purpose<small>At the center</small></div></div><button class="btn small" data-interest="unsure" aria-pressed="'+(state.interest==='unsure')+'" type="button">I’m not sure yet</button></div></section>';
+ return '<section class="panel orientation"><div class="copy"><p class="kicker">A different way of seeing</p>'+heading('The Pathway')+'<p class="lead">You don’t have to know where you’re going to begin. Let’s explore what matters to you.</p><p class="pilot-note"><strong>About this preview:</strong> proAM Labs is designed around people, not just work. This first experience explores professional development. Every starting interest is welcome.</p></div><div class="dial-wrap"><h2>What matters to you right now?</h2><p class="subtle">Choose one area to begin.</p><div class="dial"><div class="quadrants" role="group" aria-label="Areas of interest">'+sector('health','♡','Health &amp;<br>wellbeing')+sector('professional','↗','Professional')+sector('care','◎','Caregiving<br>&amp; community')+sector('learning','✧','Learning<br>&amp; interests')+'</div><div aria-hidden="true" class="hub">Your<br>purpose<small>At the center</small></div></div><button class="btn small" data-interest="unsure" aria-pressed="'+(state.interest==='unsure')+'" type="button">I’m not sure yet</button></div></section>';
 }
 function porch(){
  let initial=NAMES[state.interest];
