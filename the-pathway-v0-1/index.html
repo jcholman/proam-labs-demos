@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f5f1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="The Pathway — a proAM Labs experiential continuity demonstration.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>The Pathway · proAM Labs</title>
+<style>
+:root{--proam-paper:#f6f5f1;--proam-ink:#132a42;--proam-muted:#596875;--proam-accent:#b68c40;--proam-action:#132a42;--proam-action-ink:#fff;--proam-focus:#875c14;--proam-surface:#fff;--proam-line:#d5dcd9;--proam-soft:#eceae2;--proam-halo:#b68c401a;--proam-ring:#c3c4bb;--proam-q1:#e9e0cf;--proam-q2:#d8e6eb;--proam-q3:#dae5df;--proam-q4:#e6e0e9;--proam-grid:#8a806209;--proam-shadow:0 16px 48px #132a4210;color-scheme:light}
+html[data-theme=night]{--proam-paper:#051021;--proam-ink:#fff;--proam-muted:#aab8d1;--proam-accent:#64ffda;--proam-action:#64ffda;--proam-action-ink:#0b151f;--proam-focus:#64ffda;--proam-surface:#0b151f;--proam-line:#34475a;--proam-soft:#111f30;--proam-halo:#64ffda18;--proam-ring:#50697a;--proam-q1:#37382e;--proam-q2:#193d49;--proam-q3:#274341;--proam-q4:#373749;--proam-grid:#64ffda09;--proam-shadow:0 18px 60px #0006;color-scheme:dark}
+*{box-sizing:border-box}html{min-height:100%;scroll-padding-top:16px}body{margin:0;min-height:100svh;background:var(--proam-paper);color:var(--proam-ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}button,textarea{font:inherit}button,a{color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,textarea:focus-visible{outline:3px solid var(--proam-focus);outline-offset:3px}a{font-weight:600;text-underline-offset:3px}button:disabled{opacity:.45;cursor:not-allowed}button:disabled:hover{transform:none}p,h1,h2,h3{margin-top:0}p:last-child{margin-bottom:0}.wrap{width:min(100% - 44px,1040px);margin:auto}.header{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:74px;border-bottom:1px solid var(--proam-line)}.wordmark{display:flex;align-items:center;gap:10px;font:500 27px/1 "EB Garamond",Georgia,serif;letter-spacing:-.7px}.mark{display:block;width:5px;height:30px;background:var(--proam-accent);border-radius:2px}.theme-toggle{min-height:44px;border:1px solid var(--proam-line);border-radius:28px;background:var(--proam-surface);padding:8px 14px;font-size:13px;white-space:nowrap}.theme-toggle:hover{border-color:var(--proam-accent)}.journey{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-height:44px;margin-top:15px;color:var(--proam-muted);font-size:12px}.journey span[aria-current=step]{color:var(--proam-ink);font-weight:700}.journey .dot{width:4px;height:4px;border-radius:50%;background:var(--proam-accent)}
+main{padding:18px 0 28px}.panel{background:var(--proam-surface);border:1px solid var(--proam-line);border-radius:20px;box-shadow:var(--proam-shadow);min-width:0;padding:30px}.orientation{display:grid;grid-template-columns:1fr 1fr;gap:34px;align-items:center;min-height:500px;padding:36px}.copy{max-width:470px}.kicker{font-size:13px;font-weight:650;color:var(--proam-muted);margin:0 0 10px;letter-spacing:.06em;text-transform:uppercase}h1,h2{font:500 clamp(36px,5.1vw,61px)/1.06 "EB Garamond",Georgia,serif;letter-spacing:-.04em;margin-bottom:15px}h2{font-size:clamp(28px,4vw,40px)}h3{font-size:16px;margin-bottom:6px;line-height:1.3}.lead{font-size:18px;line-height:1.55;color:var(--proam-muted);margin-bottom:18px}.subtle{color:var(--proam-muted);font-size:14px}.pilot-note{font-size:14px;padding:12px 14px;border-left:3px solid var(--proam-accent);background:var(--proam-halo);margin:20px 0 0;line-height:1.45}.dial-wrap{text-align:center;min-width:0}.dial-wrap h2{font-size:25px;letter-spacing:-.02em;margin:0 0 6px}.dial-wrap .subtle{margin:0 0 14px}.dial{position:relative;width:min(100%,338px);aspect-ratio:1;margin:0 auto 16px;padding:7px;border:1px solid var(--proam-ring);background:var(--proam-surface);border-radius:50%;box-shadow:0 0 0 5px var(--proam-halo),0 12px 24px #00000012}.quadrants{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:100%;width:100%;border-radius:50%;overflow:hidden;background:var(--proam-surface)}.sector{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;line-height:1.12;font-weight:650;font-size:15px;border:0;text-align:center;background:var(--proam-q1);padding:6px 14px}.sector:nth-child(2){background:var(--proam-q2)}.sector:nth-child(3){background:var(--proam-q3)}.sector:nth-child(4){background:var(--proam-q4)}.sector:nth-child(1),.sector:nth-child(3){padding-right:18%;padding-left:0}.sector:nth-child(2),.sector:nth-child(4){padding-left:18%;padding-right:0}.sector:nth-child(-n+2){padding-top:6%;padding-bottom:20%}.sector:nth-child(n+3){padding-top:20%;padding-bottom:6%}.sector:focus-visible{outline-offset:-5px}.sector:hover,.sector[aria-pressed=true]{box-shadow:inset 0 0 0 3px var(--proam-focus)}.sector .icon{font-size:24px;font-weight:400;line-height:1}.sector .label{display:block;max-width:112px}.hub{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:33%;height:33%;border-radius:50%;border:7px solid var(--proam-surface);background:var(--proam-paper);box-shadow:0 0 0 1px var(--proam-ring),0 4px 12px #0002;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;font:500 20px/1.05 "EB Garamond",Georgia,serif;letter-spacing:-.03em}.hub small{font:500 9px/1.3 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--proam-muted);margin-top:5px}.btn{border:1px solid var(--proam-line);background:var(--proam-surface);border-radius:11px;padding:12px 16px;min-height:48px;font-weight:650;font-size:15px;text-align:center;line-height:1.25;transition:background .14s,border-color .14s,transform .14s;display:inline-flex;justify-content:center;align-items:center;text-decoration:none}.btn:hover{border-color:var(--proam-accent)}.btn.primary{background:var(--proam-action);border-color:var(--proam-action);color:var(--proam-action-ink)}.btn.primary:hover:not(:disabled){opacity:.92}.btn.small{min-height:44px;padding:8px 16px;border-radius:24px;font-size:14px}.text-button{min-height:44px;border:0;background:none;text-align:left;text-decoration:underline;text-underline-offset:3px;font-size:14px;font-weight:600;color:var(--proam-muted);padding:8px 0}.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:20px}.actions .btn{min-width:140px}.single{max-width:740px;margin:auto}.porch{background-image:linear-gradient(var(--proam-grid) 1px,transparent 1px),linear-gradient(90deg,var(--proam-grid) 1px,transparent 1px);background-size:30px 30px;padding:44px;min-height:420px;display:flex;align-items:center}.porch-inner{max-width:590px}.ack{display:inline-flex;align-items:center;gap:8px;border-radius:50px;background:var(--proam-halo);padding:6px 12px;margin-bottom:19px;font-size:13px;font-weight:650}.ack:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--proam-accent)}.divider{border-top:1px solid var(--proam-line);margin-top:20px;padding-top:15px}.identity{display:flex;align-items:center;gap:10px;margin-bottom:14px}.avatar{width:38px;height:38px;border-radius:50%;background:var(--proam-halo);border:1px solid var(--proam-accent);display:grid;place-items:center;color:var(--proam-ink);font:24px Georgia,serif;flex-shrink:0}.identity strong{display:block;line-height:1.2}.identity small{display:block;color:var(--proam-muted);font-size:12px;margin-top:3px}.dialogue{display:grid;gap:15px;margin:16px 0}.utterance{border-radius:12px;max-width:92%;padding:13px 15px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--proam-soft);font-size:15px;line-height:1.5}.utterance.you{background:var(--proam-halo);border:1px solid var(--proam-accent);justify-self:end}.utterance strong{font-size:11px;color:var(--proam-muted);display:block;margin-bottom:4px}.composer label{display:block;font-size:14px;font-weight:650;margin:0 0 6px}textarea{width:100%;resize:vertical;min-height:110px;padding:12px;border:1px solid var(--proam-line);border-radius:11px;background:var(--proam-paper);color:var(--proam-ink);line-height:1.5;font-size:16px}textarea::placeholder{color:var(--proam-muted);opacity:.9}.composer .actions{justify-content:space-between;gap:6px;margin-top:8px}.record{padding:13px 16px;border:1px solid var(--proam-line);border-radius:12px;background:var(--proam-paper);margin:16px 0}.record dl{margin:0;display:grid;gap:12px}.record dt{font-size:12px;color:var(--proam-muted);margin-bottom:2px}.record dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap}.record dd strong{font-weight:600}.record-area{min-height:230px;font-size:14px}.message{min-height:24px;color:var(--proam-muted);font-size:13px;margin-top:10px;white-space:pre-wrap}.message.error{color:var(--proam-ink);border-left:3px solid var(--proam-accent);padding-left:8px}.foot{padding:17px 0 22px;display:flex;justify-content:space-between;gap:20px;align-items:flex-start;border-top:1px solid var(--proam-line);font-size:12px;color:var(--proam-muted)}.foot p{max-width:740px;line-height:1.45;margin:0}.foot button{white-space:nowrap;flex-shrink:0;margin-top:-13px}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.wrap{width:min(100% - 30px,620px)}.header{min-height:64px}.journey{margin-top:7px;min-height:34px}.panel{padding:22px}.orientation{grid-template-columns:1fr;gap:23px;padding:22px;min-height:0}.copy .lead{font-size:16px;margin-bottom:10px}.pilot-note{margin-top:12px;padding:10px 11px;font-size:13px}.dial-wrap h2{font-size:24px}.dial{width:min(100%,312px)}.porch{padding:29px 22px;min-height:0}.single{margin:0}.actions{flex-direction:column;align-items:stretch}.actions .btn{width:100%}.composer .actions{align-items:stretch}.composer .actions .text-button{text-align:center}.foot{gap:10px}.foot p{font-size:11px}h1{font-size:45px}h2{font-size:30px}main{padding:12px 0 20px}.wordmark{font-size:25px}.utterance{max-width:96%}}
+@media(max-width:360px){.wrap{width:calc(100% - 22px)}.panel{padding:18px 13px}.sector{font-size:13px}.sector .icon{font-size:20px}.hub{font-size:16px;border-width:5px}.hub small{font-size:8px}.theme-toggle{padding:8px 10px}.wordmark{font-size:23px}.dial{padding:6px}.foot{flex-wrap:wrap}.foot button{margin:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="header">
+  <div class="wordmark"><span class="mark" aria-hidden="true"></span>proAM Labs</div>
+  <button id="theme" class="theme-toggle" type="button" aria-label="Switch to Night-time" aria-pressed="false">☼ &nbsp; Day-time</button>
+</header>
+<nav class="journey" aria-label="Experience stages">
+  <span data-stage="orientation" aria-current="step">Orientation</span><span aria-hidden="true" class="dot"></span>
+  <span data-stage="porch">Front Porch</span><span aria-hidden="true" class="dot"></span>
+  <span data-stage="conversation">Conversation</span><span aria-hidden="true" class="dot"></span>
+  <span data-stage="review">Understanding</span>
+</nav>
+<main id="main"></main>
+<footer class="foot"><p><strong>Basic Demo · v0.1</strong> — Scripted conversation, not a live AI service. No account, network inference or cloud record is created. Use fictional or non-sensitive context. Only your explicit Genesis handoff uses browser session storage.</p><button class="text-button" type="button" id="reset">Start over</button></footer>
+</div>
+<script>
+'use strict';
+const GENESIS='../genesis-v0-4-6-preview/';
+const HANDOFF_KEY='proam.genesis.frontPorch.handoff.v0.1';
+const NAMES={health:'Health & wellbeing',professional:'Professional',care:'Caregiving & community',learning:'Learning & interests',unsure:'Still exploring'};
+const START_PROMPT='Tell me a little about yourself and what brought you here today.';
+const NEXT_PROMPT='What would you like to understand better or move toward? It is okay if you are still figuring that out.';
+const MAX_LENGTH=4000;
+let state=fresh(), theme='day';
+function fresh(){return {step:'orientation',interest:null,accepted:false,answers:[],draft:'',reviewText:null,deferred:false}}
+const main=document.getElementById('main');
+const esc=v=>String(v??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+function stage(s){return s==='deferred'?'porch':s}
+function heading(text,level=1){return '<h'+level+' id="page-title" tabindex="-1">'+esc(text)+'</h'+level+'>'}
+function action(name,label,primary=false,extra=''){return '<button type="button" data-action="'+name+'" class="btn'+(primary?' primary':'')+'" '+extra+'>'+esc(label)+'</button>'}
+function textAction(name,label){return '<button type="button" class="text-button" data-action="'+name+'">'+esc(label)+'</button>'}
+function sector(key,symbol,lines){return '<button type="button" class="sector" data-interest="'+key+'" aria-pressed="'+(state.interest===key)+'"><span class="icon" aria-hidden="true">'+symbol+'</span><span class="label">'+lines+'</span></button>'}
+function orientation(){
+ return '<section class="panel orientation"><div class="copy"><p class="kicker">A different way of seeing</p>'+heading('The Pathway')+'<p class="lead">You don’t have to know where you’re going to begin. Let’s explore what matters to you.</p><p class="pilot-note"><strong>About this preview:</strong> proAM Labs is designed around people, not just work. This first experience explores professional development. Every starting interest is welcome.</p></div><div class="dial-wrap"><h2>What matters to you right now?</h2><p class="subtle">Choose one area to begin.</p><div class="dial"><div class="quadrants" role="group" aria-label="Areas of interest">'+sector('health','♡','Health &amp;<br>wellbeing')+sector('professional','↗','Professional')+sector('care','◎','Caregiving &amp;<br>community')+sector('learning','✧','Learning &amp;<br>interests')+'</div><div aria-hidden="true" class="hub">Your<br>purpose<small>At the center</small></div></div><button class="btn small" data-interest="unsure" aria-pressed="'+(state.interest==='unsure')+'" type="button">I’m not sure yet</button></div></section>';
+}
+function porch(){
+ let initial=NAMES[state.interest];
+ const pro=state.interest==='professional';
+ const explanation=pro?'You chose to explore your professional possibilities. There is no need to decide on a particular career, business or project before we talk.':state.interest==='unsure'?'Not knowing yet is a meaningful starting point. Our current preview explores professional development, if you would like to look at that together.':'Thank you for sharing this interest. It helps us understand you. Our current preview focuses on professional development, but your initial interest remains part of your starting context.';
+ return '<section class="panel single porch"><div class="porch-inner"><p class="kicker">The Front Porch · candidate</p><span class="ack">Recognized: '+esc(initial)+'</span>'+heading('Welcome. Let’s talk.')+'<p class="lead">'+esc(explanation)+'</p><p>In the next step, you can tell us what brought you here. We’ll begin to understand your intentions, not decide your purpose for you.</p><div class="actions">'+action('begin','Begin conversation',true)+action('defer','Not now')+'</div><div class="divider">'+textAction('orientation','Change my starting interest')+'</div></div></section>';
+}
+function utterance(role,text){return '<div class="utterance'+(role==='You'?' you':'')+'"><strong>'+esc(role)+'</strong>'+esc(text)+'</div>'}
+function opening(){return state.interest==='professional'?'You’re interested in your professional possibilities. '+START_PROMPT:state.interest==='unsure'?'You’re still exploring, and that’s welcome. '+START_PROMPT:'You first expressed an interest in '+NAMES[state.interest]+'. We can keep that in mind as we explore your professional possibilities. '+START_PROMPT}
+function conversation(){
+ const count=state.answers.length;
+ let h='<section class="panel single"><div class="identity"><span class="avatar" aria-hidden="true">Ψ</span><span><strong>Athena</strong><small>Guided conversation · scripted demo</small></span></div>'+heading('Let’s begin.',2)+'<div class="dialogue" aria-label="Conversation">'+utterance('Athena · demo',opening());
+ if(count>0){h+=utterance('You',state.answers[0]);h+=utterance('Athena · demo','Thank you. I’ve kept your words as the starting point, without assigning a pathway to you. '+NEXT_PROMPT);}
+ if(count>1){h+=utterance('You',state.answers[1])+utterance('Athena · demo','We have a starting point. Review what you shared before deciding whether to take it into Genesis. This is not yet a qualified intention or plan.');}
+ h+='</div>';
+ if(count<2){h+='<div class="composer"><label for="reply">'+(count===0?'Your starting context':'What would you like to understand? (optional)')+'</label><textarea id="reply" maxlength="1200" placeholder="'+(count===0?'A sentence or two is enough.':'Share a thought, or review what you have already told us.')+'">'+esc(state.draft)+'</textarea><div class="actions">'+(count===0?textAction('unsureAnswer','I’m still figuring it out'):textAction('review','Skip for now'))+action('send',count===0?'Continue conversation':'Review my starting point',true,state.draft.trim()?'':'disabled')+'</div></div>'}
+ else h+='<div class="actions">'+action('review','Review my starting point',true)+'</div>';
+ h+='<div class="divider">'+textAction('backPorch','Back to Front Porch')+'</div></section>';return h;
+}
+function makeRecord(){
+ return ['The Pathway — Initial context','Source: proAM Labs Basic Demo / The Pathway v0.1','Initial area of interest: '+NAMES[state.interest],'Professional preview: voluntarily chosen by participant','','Participant — What brought me here:',state.answers[0]||'Still exploring.',...(state.answers[1]?['','Participant — What I hope to understand:',state.answers[1]]:[]),'','Status: Participant-authored starting context for review. Scripted demo; no AI inference, qualification, plan or execution authorization.'].join('\n')
+}
+function review(){
+ let content=state.reviewText??makeRecord();
+ return '<section class="panel single"><p class="kicker">Your starting context</p>'+heading('Here is what we understood.',2)+'<p class="lead">You can correct this context before deciding whether to bring it into Genesis. It does not determine your pathway.</p><label for="record" class="subtle"><strong>Review and edit your context</strong></label><textarea class="record-area" id="record" maxlength="'+MAX_LENGTH+'">'+esc(content)+'</textarea><p class="subtle">Nothing has been saved to Genesis. Opening Genesis transfers the text only in this browser tab, for its existing review-before-placement step. Saving remains your choice.</p><div class="actions">'+action('genesis','Open in Genesis',true,content.trim()?'':'disabled')+action('copy','Copy context')+action('deferReview','Not now')+'</div><div id="status" class="message" role="status" aria-live="polite"></div><div class="divider">'+textAction('conversation','Return to conversation')+'</div></section>';
+}
+function deferred(){
+ return '<section class="panel single porch"><div class="porch-inner"><p class="kicker">Your choice</p><span class="ack">Recognized: '+esc(NAMES[state.interest])+'</span>'+heading('Thank you for stopping by.')+'<p class="lead">You don’t have to pursue a professional experience today. Your initial interest is meaningful, even if it is outside the current preview.</p><p>Nothing has been sent or durably saved. You may return to the experience or start over whenever you’re ready.</p><div class="actions">'+action('resume','Return to my starting point',true)+action('reset','Start over')+'</div></div></section>';
+}
+function render(focus=true){
+ document.querySelectorAll('[data-stage]').forEach(e=>{if(e.dataset.stage===stage(state.step)) e.setAttribute('aria-current','step');else e.removeAttribute('aria-current')});
+ main.innerHTML={orientation,porch,conversation,review,deferred}[state.step]();
+ if(focus){const h=document.getElementById('page-title');if(h)h.focus({preventScroll:true});window.scrollTo(0,0)}
+}
+function transition(s){state.step=s;render()}
+function status(text,error=false){const el=document.getElementById('status');if(!el)return;el.textContent=text;el.classList.toggle('error',error)}
+function reset(){if((state.answers.length||state.draft.trim()||state.reviewText)&&!window.confirm('Clear this demo conversation and start over?'))return;state=fresh();render()}
+function acceptMessage(message){const text=message.trim();if(!text||state.answers.length>=2)return;state.answers.push(text.slice(0,1200));state.draft='';state.reviewText=null;if(state.answers.length===2){state.step='review'}render()}
+function openGenesis(){
+ const field=document.getElementById('record');const text=field.value.trim();if(!text||text.length>MAX_LENGTH){status('Please provide context of 1–4,000 characters.',true);return}
+ try{
+ const old=sessionStorage.getItem(HANDOFF_KEY);
+ if(old){status('Another Genesis handoff is already waiting in this tab. We will not overwrite it. Copy your context, review the existing handoff in Genesis, then return here if needed.',true);const link=document.createElement('a');link.href=GENESIS;link.textContent=' Open Genesis to review the existing handoff.';document.getElementById('status').appendChild(link);return}
+ const packet={schema:'proam.front-porch-to-genesis.v0.1',text,at:Date.now(),source:'the-pathway-v0-1'};
+ sessionStorage.setItem(HANDOFF_KEY,JSON.stringify(packet));
+ const saved=JSON.parse(sessionStorage.getItem(HANDOFF_KEY)||'null');
+ if(!saved||saved.text!==text||saved.source!==packet.source)throw new Error('readback');
+ window.location.assign(GENESIS);
+ }catch(e){status('Browser-local transfer is unavailable. Copy the context and open Genesis to paste it manually.',true);const link=document.createElement('a');link.href=GENESIS;link.textContent=' Open Genesis.';document.getElementById('status').appendChild(link)}
+}
+async function copyContext(){
+ const field=document.getElementById('record');
+ try{await navigator.clipboard.writeText(field.value);status('Context copied. It has not been sent to Genesis.')}
+ catch(e){field.focus();field.select();status('Context selected. Use your browser’s Copy command.')}
+}
+main.addEventListener('click',e=>{
+ const i=e.target.closest('[data-interest]');
+ if(i){
+ if(state.interest!==i.dataset.interest){
+ if((state.answers.length||state.draft.trim()||state.reviewText)&&!window.confirm('Changing the initial interest will clear this demo conversation. Continue?'))return;
+ state=fresh();state.interest=i.dataset.interest;
+ }
+ transition('porch');return;
+ }
+ const a=e.target.closest('[data-action]');if(!a)return;
+ switch(a.dataset.action){
+  case 'orientation':transition('orientation');break;
+  case 'begin':state.accepted=true;state.deferred=false;transition('conversation');break;
+  case 'defer':state.deferred=true;transition('deferred');break;
+  case 'deferReview':state.deferred=true;transition('deferred');break;
+  case 'resume':state.deferred=false;transition(state.answers.length?'review':'porch');break;
+  case 'backPorch':transition('porch');break;
+  case 'send':acceptMessage(state.draft);break;
+  case 'unsureAnswer':acceptMessage('I’m still figuring it out.');break;
+  case 'review':if(state.answers.length)transition('review');break;
+  case 'conversation':transition('conversation');break;
+  case 'genesis':openGenesis();break;
+  case 'copy':copyContext();break;
+  case 'reset':reset();break;
+ }
+});
+main.addEventListener('input',e=>{
+ if(e.target.id==='reply'){state.draft=e.target.value;const b=main.querySelector('[data-action=send]');if(b)b.disabled=!state.draft.trim()}
+ if(e.target.id==='record'){state.reviewText=e.target.value;const b=main.querySelector('[data-action=genesis]');if(b)b.disabled=!state.reviewText.trim()}
+});
+document.getElementById('theme').addEventListener('click',()=>{
+ theme=theme==='day'?'night':'day';document.documentElement.dataset.theme=theme;
+ const t=document.getElementById('theme');t.textContent=theme==='day'?'☼  Day-time':'☾  Night-time';t.setAttribute('aria-pressed',String(theme==='night'));t.setAttribute('aria-label','Switch to '+(theme==='day'?'Night-time':'Day-time'));
+ document.querySelector('meta[name=theme-color]').setAttribute('content',theme==='day'?'#f6f5f1':'#051021');
+});
+document.getElementById('reset').addEventListener('click',reset);
+render(false);
+</script>
+</body>
+</html>
