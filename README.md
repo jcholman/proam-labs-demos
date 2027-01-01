@@ -16,6 +16,10 @@ Compare the existing public-benefit website with the strategic refinement: inter
 
 **Assessment only · not PREVIEW or PRODUCTION.** The opportunity marketplace, protective capabilities and institutional observatory are concepts for evaluation, not operational services. No campaign activation, participant provisioning or established institutional partnership is represented. Baseline: [pinned SHOWCASE source](https://github.com/jcholman/proam-labs-demos/tree/35d59ff4ab9011b30af0e4263e7b98c5a306e7cd/showcase). Candidate acceptance and release authority remain with Alpha.
 
+## DEV REVIEW · The Pathway v0.1 — From Curiosity to Conversation
+
+[**Explore The Pathway v0.1**](https://jcholman.github.io/proam-labs-demos/the-pathway-v0-1/) — Begin with what matters to you using the Orientation Dial, choose whether to explore the professional pilot, and experience a guided, scripted Athena admissions conversation. Review your starting context and optionally transfer it into Genesis. No predefined pathway, account or live AI is required. **Basic Demo · browser-local only.**
+
 ## DEV REVIEW · SignalTracer — Participant Onboarding v1.0
 
 [**Begin Participant Onboarding v1.0**](https://jcholman.github.io/proam-labs-demos/qa/participant-onboarding-v1-0/) — Experience the three-stage design: **Your Astrolab → Your World View → Your Personalized Intelligence**. Choose and weight professional perspectives; explore up to five industries and conditional interests, select intelligence considerations and geographic scope, review your orientation, and choose illustrative briefing and consent preferences. Continue directly to [Your Daily Edge · Alpha example](https://jcholman.github.io/proam-labs-demos/qa/daily-edge-v1-0/).
